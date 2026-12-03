@@ -40,6 +40,7 @@ Vixor is free, with no ads, no account and no locked features, and it will stay 
 - Fuzzing: the code that reads untrusted files (archives, documents) is fed with random and malformed files to see if it breaks.
 - Stress tests for copying and deleting, because losing a user's data is the worst possible bug.
 - More than ten audit rounds of the whole program (errors, data safety, untrusted files, threads, logic, performance). Every finding was rated by severity and written down with how it was checked, and nothing was called fixed until it had been run.
+- The latest round (A13, December 2026) looked only for ways to lose or damage files: more than a thousand random moves between drives, 582 injected failures (short writes, a source that changes, a process killed halfway), disks filled on purpose, hostile archives, and a USB stick pulled out in the middle of a move. It found 48 problems, all fixed or accepted, each with a test that fails without the fix.
 - Every change tried by hand in the real app before it was committed.
 
 </details>
@@ -78,7 +79,7 @@ Vixor is free, with no ads, no account and no locked features, and it will stay 
 | <kbd>🎵 Audio tags</kbd> | Identify songs by their sound, find covers online, rename from tags. |
 | <kbd>🔁 Converters</kbd> | Pictures, audio, PDF, documents and data into other formats, in one click. |
 | <kbd>📄 PDF tools</kbd> | Merge, split, rotate and extract pages. PDF to Word and Excel. |
-| <kbd>🗜 Archives</kbd> | Browse and extract ZIP, 7z, RAR and tar. Create ZIP and 7z with AES-256. |
+| <kbd>🗜 Archives</kbd> | Browse ZIP. Extract ZIP, 7z, RAR and tar. Create ZIP and 7z with AES-256. |
 
 ## Browse
 
@@ -108,8 +109,8 @@ Vixor is free, with no ads, no account and no locked features, and it will stay 
 | <kbd>Inside archives</kbd> | See what a ZIP, 7z, RAR or ISO holds without extracting. |
 | <kbd>Folder map</kbd> | A folder's structure as a tree with sizes. |
 | <kbd>Hex</kbd> | The bytes of any file. |
-| <kbd>Own window</kbd> | Move the preview to another screen; it follows the selection. |
-| <kbd>DNA files</kbd> | Sequence counts of FASTA and FASTQ files, and AB1 chromatograms with bases and quality. |
+| <kbd>Own window</kbd> | Move the preview to another screen; it follows the selection, and opens again at once after you close it. |
+| <kbd>DNA files</kbd> | FASTA and FASTQ records as cards, with a band of statistics (GC, N50, quality) on a solid-state drive, and AB1 chromatograms with bases and quality. |
 
 ## Find and organize
 
@@ -133,11 +134,11 @@ Vixor is free, with no ads, no account and no locked features, and it will stay 
 | <kbd>Advanced paste</kbd> | Paste only newer, only changed, or verified. |
 | <kbd>Edit dates</kbd> | Change created, modified and accessed dates of many files at once. |
 | <kbd>Drag & drop</kbd> | Between panels, tabs, the sidebar and other programs. |
-| <kbd>Context menu</kbd> | Searchable, with favorites. Three styles, Windows 11 included. |
+| <kbd>Context menu</kbd> | Searchable, with pinned commands. Three styles, Windows 11 included. |
 | <kbd>Recycle Bin</kbd> | Browse it, restore files, see where they came from. |
 | <kbd>Clean up</kbd> | Find and remove empty files and folders. |
 | <kbd>Unlock file</kbd> | See which program holds a file, and close it. |
-| <kbd>Checksums</kbd> | MD5, SHA-1, SHA-256, CRC-32, xxHash64. Create and verify. |
+| <kbd>Checksums</kbd> | MD5, SHA-1, SHA-256, SHA-384, SHA-512, CRC-32, xxHash64. Create and verify. |
 | <kbd>Split & join</kbd> | Cut big files into parts and put them back together. |
 | <kbd>Print list</kbd> | A folder's contents to the printer, PDF, Excel, CSV or HTML. |
 | <kbd>Text statistics</kbd> | Lines, words, encoding and line endings of many text files at once. |
@@ -164,6 +165,10 @@ Vixor is free, with no ads, no account and no locked features, and it will stay 
 | <kbd>Profiles</kbd> | Save, load and share your whole setup. |
 | <kbd>Keyboard first</kbd> | Vim keys, type to filter, every command with a key. |
 | <kbd>Explorer menu</kbd> | "Open in Vixor" in the File Explorer menu (optional). |
+| <kbd>Instead of Explorer</kbd> | Optional: Vixor opens the folders that other programs open, and Win+E. |
+| <kbd>Backup</kbd> | Your tags, comments, workspaces, settings and shortcuts in one file, by hand or automatically. |
+| <kbd>Frosted glass</kbd> | Windows and menus that blur what is behind them. |
+| <kbd>Shortcuts and tips</kbd> | A window with every key and what is special about the program, searchable. |
 
 </details>
 
@@ -174,7 +179,7 @@ Vixor is distributed with an installer, on the [Releases](https://github.com/edu
 **Check your download.** Every release lists the **SHA-256** of its installer. After downloading, compare it with the one on the Releases page. In PowerShell:
 
 ```powershell
-Get-FileHash .\Vixor-Setup.exe -Algorithm SHA256
+Get-FileHash .\Vixor-0.9.2-beta-Setup.exe -Algorithm SHA256
 ```
 
 If the two values are not identical, do not run the file. Delete it and download it again from this page.
@@ -185,7 +190,17 @@ If the two values are not identical, do not run the file. Delete it and download
 > [!NOTE]
 > **Windows SmartScreen may warn you the first time.** You may see "Windows protected your PC" when you run the installer. This happens because Vixor is a new program from an independent developer and is not yet signed with a code-signing certificate, not because anything was found in it. If you downloaded it from this page, choose **More info** and then **Run anyway**.
 
-**Vixor is a beta (version 0.9.0). Use it at your own risk.** It has been tested carefully, but it copies, moves, renames, deletes and can even format files and drives, so expect rough edges, review each operation before you confirm it, and keep a backup of anything that matters. Vixor is provided "as is", without warranty, as the [license](LICENSE.md) explains. If you find a problem, please [open an issue](https://github.com/edukode-lab/Vixor/issues).
+**Vixor is a beta (version 0.9.2). Use it at your own risk.** It has been tested carefully, but it copies, moves, renames, deletes and can even format files and drives, so expect rough edges, review each operation before you confirm it, and keep a backup of anything that matters. Vixor is provided "as is", without warranty, as the [license](LICENSE.md) explains. If you find a problem, please [open an issue](https://github.com/edukode-lab/Vixor/issues).
+
+### What the installer does
+
+<p align="center"><img src="res/readme/showcase-installer.png" alt="The Vixor installer: the welcome and license pages, in the light and dark modes of Windows" width="100%"></p>
+
+- It installs Vixor for the whole computer in Program Files (Windows asks for administrator permission once) and adds a Start menu shortcut. Two options are offered: a desktop shortcut, and "Open in Vixor" in the right-click menu of folders and drives.
+- A newer installer updates an installed Vixor in place; if Vixor is running (or its background copy), the installer closes it first and starts it again afterwards.
+- It does **not** make Vixor the program that opens your folders, does not take over Win+E and does not start with Windows. Those are switches inside Vixor, off until you turn them on, and Vixor can put Windows back as it was.
+- Uninstalling turns off what those switches changed, removes the menu entries and asks whether to delete your data in `%APPDATA%\Vixor` (settings, tags, comments, workspaces, saved searches, saved passwords and the undo of synchronizations). The default answer keeps it.
+- The installer follows the light or dark mode of Windows.
 
 ## Technical details
 
@@ -196,7 +211,7 @@ If the two values are not identical, do not run the file. Delete it and download
 - **Safe copy:** files are never left half-written, even after a crash, and temporary files are cleaned up at the next start.
 - **Archives:** reads ZIP, 7z, RAR and tar (gzip, xz, bzip2, zstd). Makes ZIP and 7z (with AES-256 passwords) and tar. RAR can only be read.
 - **Audio:** reads WAV, FLAC, MP3 and Ogg Vorbis with its own decoders when Windows cannot open them.
-- **Where it keeps things:** settings, tags, the session and the undo journals are in `%APPDATA%\Vixor`. The optional "Open in Vixor" entry in the File Explorer menu needs administrator rights once, and can be turned off from the same place.
+- **Where it keeps things:** settings, tags, the session and the undo journals are in `%APPDATA%\Vixor`. The optional "Open in Vixor" entry in the File Explorer menu needs administrator rights once, and can be turned off from the same place. **Back Up Vixor Data** (Settings) saves your tags, comments, workspaces, settings and shortcuts in one `.vixorbak` file, by hand, or by itself when Vixor starts and the last one is more than 7 days old; if `store.dat` is found damaged at the start, Vixor keeps a copy of it beside itself before writing anything.
 - **Built with:** libarchive, zlib, xz, zstd, bzip2, UnRAR (read only), PDFium, WebView2, Chromaprint, dr_libs, stb_vorbis and the Inter, Geist, Atkinson Hyperlegible and JetBrains Mono fonts. Thanks to all their authors.
 
 ### Copy speed
@@ -226,7 +241,6 @@ Each of the two audio functions asks for your agreement the first time.
 
 Vixor keeps growing. These are the next things on my list:
 
-- **A customizable context menu:** choose and arrange what appears when you right-click.
 - **Smart folders:** folders that fill themselves from a search.
 - **System icon customization:** change the icons of drives, folders and file types.
 - **An image viewer** for your pictures.
