@@ -8,8 +8,6 @@
 
 Press **Space** to preview almost anything (Office, PDF, pictures, audio, video, books), work with up to four panels that each have their own tabs, and reach every command from the **command palette** (Ctrl+Shift+P). Copies are never left half-written, even after a crash. The everyday jobs that usually send you to another program are already inside: batch rename, find duplicates, compare and synchronize folders, checksums, PDF tools, converters, archives (ZIP, 7z, RAR, tar) and audio tags.
 
-**Built on the best ideas that already exist.** Vixor borrows what each kind of tool does well: the dual panels and keyboard speed of the classic file managers, the Columns view and the quick preview of the macOS Finder, the instant search of the best desktop search tools, and the command palette of modern code editors. It brings them together in one program that feels native on Windows.
-
 **Who is it for?** Anyone who finds Explorer slow or too limited, who handles many files every day (photos, documents, music, backups) and wants to do it without reaching for the mouse or a dozen small utilities.
 
 **What it is not:** a replacement for professional software. The built-in tools do the basic, everyday work; a full PDF editor, a photo editor or a backup suite will go much further.
