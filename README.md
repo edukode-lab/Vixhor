@@ -1,47 +1,24 @@
 <p align="center">
-  <img src="res/banner.png" alt="Vixor, the file manager Windows was missing: its window with the command palette open">
+  <img src="res/banner.png" alt="Vixor: the main window with the command palette open">
 </p>
 
 # Vixor
 
-**A fast, native file manager for Windows with a built-in preview, command palette and everyday tools.** It is a single `.exe` written in C (Win32 + Direct2D/DirectWrite + WIC), with no account and no telemetry. Vixor only goes online when you ask it to: identifying a song or finding its cover (the audio tag tools) sends the sound's fingerprint or a search to AcoustID, MusicBrainz and the Cover Art Archive, and, only if you say yes, once a week it checks GitHub for a newer version. Nothing else leaves your computer. Folders of 10,000 files are drawn in 1–2 ms, and reading a folder never freezes the window.
+**A native file manager for Windows, designed for speed and deep customization.**
 
-Press **Space** to preview almost anything (Office, PDF, pictures, audio, video, books), work with up to four panels that each have their own tabs, and reach every command from the **command palette** (Ctrl+Shift+P). Copies are never left half-written, even after a crash. The everyday jobs that usually send you to another program are already inside: batch rename, find duplicates, compare and synchronize folders, checksums, PDF tools, converters, archives (ZIP, 7z, RAR, tar) and audio tags.
+[Download](#download-and-install) · [Features](#features) · [Privacy](#privacy) · [License](#license)
 
-**Who is it for?** Anyone who finds Explorer slow or too limited, who handles many files every day (photos, documents, music, backups) and wants to do it without reaching for the mouse or a dozen small utilities.
+Vixor is a single executable written in C (Win32, Direct2D/DirectWrite, WIC). It needs no account and has no telemetry; it connects to the internet only when you ask it to (see [Privacy](#privacy)).
 
-**What it is not:** a replacement for professional software. The built-in tools do the basic, everyday work; a full PDF editor, a photo editor or a backup suite will go much further.
+- **Speed.** Folders load in the background, so the window never waits for the disk: 10,000 files are drawn in 1–2 ms. Copying many small files is about three times faster than the Windows copy function in the project's own benchmark (see [Performance](#performance)).
+- **Customization.** Over 160 searchable settings, six color schemes, every shortcut can be changed, Vim keys, a view per folder, and profiles to save and share your whole setup.
+- **Navigation and preview.** Up to four panels with their own tabs, a command palette (Ctrl+Shift+P) that reaches every command, and a preview of almost anything with Space: Office documents, PDF, pictures, audio, video and books.
+- **Safe copying.** Designed not to leave half-written files, even after a crash.
+- **Everyday tools included.** Batch rename, duplicate finder, folder comparison, checksums, PDF tools, converters, archives and audio tags, so they are at hand without opening another program.
 
-**Status:** beta, ready to use.
+**Intended for** people who handle many files every day (photos, documents, music, backups) and want a faster, more configurable alternative to Explorer. It is not a replacement for specialized software such as a full PDF editor, a photo editor or a backup suite.
 
-**Requirements:** Windows 10 or 11, 64-bit. A processor with 2 or more cores and 4 GB of RAM are enough to use it; 4 cores and 8 GB or more are recommended. Vixor uses several threads to keep the window responsive while it reads folders, sizes, thumbnails and previews, so a very old single-core processor will feel slow. Using it on an SSD is highly recommended.
-
-## The story behind Vixor
-
-Like many Windows Explorer users, I always wished for a better response, more built-in utilities and many more ways to make it my own. Several tools already improve on Explorer, but none of them had all the features I wanted in a file manager.
-
-I had this idea for years: one file manager that already does what I kept installing separate tools for. Renaming in batches, finding duplicates, converting files, compressing, previewing, comparing folders. At some point I counted eight or ten different programs on my computer just to look after my files, and having to find, download and update each one was tedious. I never had the skills to build the tool I imagined. With AI, I finally could.
-
-Vixor has taken more than 200 hours. It is 100% vibe coded, but every architecture and design decision was mine, and I reviewed every detail myself, one by one.
-
-I also wanted it to be trustworthy, because a file manager must never lose your files. That is why testing was as much a part of the work as writing the code; you can read how below.
-
-Vixor is free, with no ads, no account and no locked features, and it will stay that way. If it turns out to be useful to you and you would like to support this project, you will find me on [Ko-fi](https://ko-fi.com/edukode). It is never expected: using Vixor and telling me what to improve is already a great way to help.
-
-<details>
-<summary><b>How it was tested</b></summary>
-
-
-- Automated tests run on every build; a single failing check stops it, and compiler warnings count as errors.
-- Static analysis of the whole code before every commit, with no warnings accepted.
-- A debug build with AddressSanitizer, which catches memory errors that normal testing misses.
-- Fuzzing: the code that reads untrusted files (archives, documents) is fed with random and malformed files to see if it breaks.
-- Stress tests for copying and deleting, because losing a user's data is the worst possible bug.
-- More than ten audit rounds of the whole program (errors, data safety, untrusted files, threads, logic, performance). Every finding was rated by severity and written down with how it was checked, and nothing was called fixed until it had been run.
-- The latest round (A13, December 2026) looked only for ways to lose or damage files: more than a thousand random moves between drives, 582 injected failures (short writes, a source that changes, a process killed halfway), disks filled on purpose, hostile archives, and a USB stick pulled out in the middle of a move. It found 48 problems, all fixed or accepted, each with a test that fails without the fix.
-- Every change tried by hand in the real app before it was committed.
-
-</details>
+**Status:** beta (0.9.2). **Requirements:** Windows 10 or 11, 64-bit; see [Technical details](#technical-details).
 
 ## Features
 
@@ -51,13 +28,13 @@ Vixor is free, with no ads, no account and no locked features, and it will stay 
 <p align="center"><img src="res/readme/features-preview.svg" alt="Preview" width="100%"></p>
 <p align="center"><img src="res/readme/features-find.svg" alt="Find and organize" width="100%"></p>
 <p align="center"><img src="res/readme/showcase-tidy.png" alt="Find duplicates and Compare and synchronize" width="100%"></p>
-<p align="center"><img src="res/readme/features-files.svg" alt="Work with files" width="100%"></p>
+<p align="center"><img src="res/readme/features-files.svg" alt="File operations" width="100%"></p>
 <p align="center"><img src="res/readme/showcase-rename-print.png" alt="Batch rename and Print list" width="100%"></p>
 <p align="center"><img src="res/readme/showcase-inspect.png" alt="Text statistics, checksums and Split file" width="100%"></p>
 <p align="center"><img src="res/readme/features-convert.svg" alt="Convert" width="100%"></p>
 <p align="center"><img src="res/readme/showcase-convert.png" alt="Convert pictures and PDF pages" width="100%"></p>
 <p align="center"><img src="res/readme/showcase-music.png" alt="Audio tags and Convert audio" width="100%"></p>
-<p align="center"><img src="res/readme/features-yours.svg" alt="Make it yours" width="100%"></p>
+<p align="center"><img src="res/readme/features-yours.svg" alt="Customization" width="100%"></p>
 
 <details>
 <summary><b>The same list as text</b></summary>
@@ -66,18 +43,18 @@ Vixor is free, with no ads, no account and no locked features, and it will stay 
 
 | | |
 |---|---|
-| <kbd>⚡ Instant</kbd> | 10,000 files drawn in 1–2 ms. Folders load in the background, so the window never waits for the disk. |
-| <kbd>👁 Quick View</kbd> | Press Space to preview almost anything: Office, PDF, pictures, audio, video, books. |
-| <kbd>⌨ Command palette</kbd> | Every command one keystroke away. Every shortcut can be changed. |
-| <kbd>🛡 Safe copy engine</kbd> | Files are never left half-written, even after a crash. Optional verify. |
-| <kbd>🪟 Panel layouts</kbd> | Up to four panels in 11 arrangements, each with its own tabs. |
-| <kbd>🔄 Compare & sync</kbd> | Two folders side by side, three modes, and Undo, even after a restart. |
-| <kbd>👯 Find duplicates</kbd> | Identical files, and similar pictures that were resized or re-saved. |
-| <kbd>⏏ Smart eject</kbd> | Says which program holds the drive, and can close it for you. |
-| <kbd>🎵 Audio tags</kbd> | Identify songs by their sound, find covers online, rename from tags. |
-| <kbd>🔁 Converters</kbd> | Pictures, audio, PDF, documents and data into other formats, in one click. |
-| <kbd>📄 PDF tools</kbd> | Merge, split, rotate and extract pages. PDF to Word and Excel. |
-| <kbd>🗜 Archives</kbd> | Browse ZIP. Extract ZIP, 7z, RAR and tar. Create ZIP and 7z with AES-256. |
+| <kbd>Speed</kbd> | Folders load in the background, so the window never waits for the disk. |
+| <kbd>Customization</kbd> | Over 160 searchable settings, six color schemes, and profiles to save and share your whole setup. |
+| <kbd>Command palette</kbd> | Every command one keystroke away. Every shortcut can be changed. |
+| <kbd>Safe copy engine</kbd> | Designed not to leave half-written files, even after a crash. Optional verify. |
+| <kbd>Quick View</kbd> | Press Space to preview almost anything: Office, PDF, pictures, audio, video, books. |
+| <kbd>Compare & sync</kbd> | Two folders side by side, three modes, and Undo, even after a restart. |
+| <kbd>Find duplicates</kbd> | Identical files, and similar pictures that were resized or re-saved. |
+| <kbd>Smart eject</kbd> | Says which program holds the drive, and can close it for you. |
+| <kbd>Audio tags</kbd> | Identify songs by their sound, find covers online, rename from tags. |
+| <kbd>Converters</kbd> | Pictures, audio, PDF, documents and data into other formats, in one click. |
+| <kbd>PDF tools</kbd> | Merge, split, rotate and extract pages. PDF to Word and Excel. |
+| <kbd>Archives</kbd> | Browse ZIP. Extract ZIP, 7z, RAR and tar. Create ZIP and 7z with AES-256. |
 
 ## Browse
 
@@ -123,7 +100,7 @@ Vixor is free, with no ads, no account and no locked features, and it will stay 
 | <kbd>Folder colors</kbd> | Ten colors or your own, plus 40 glyphs on the folder. |
 | <kbd>Folder contents</kbd> | Big folder icons show what they hold, photos included. |
 
-## Work with files
+## File operations
 
 | | |
 |---|---|
@@ -153,7 +130,7 @@ Vixor is free, with no ads, no account and no locked features, and it will stay 
 | <kbd>Text</kbd> | Line endings, encodings, Base64. |
 | <kbd>Data</kbd> | CSV, TSV, JSON and Markdown tables. SRT ↔ VTT subtitles. |
 
-## Make it yours
+## Customization
 
 | | |
 |---|---|
@@ -206,11 +183,13 @@ If the two values are not identical, do not run the file. Delete it and download
 - **A native Windows program,** written in C with Win32, Direct2D, DirectWrite and WIC. It has no framework to install and needs no Visual C++ redistributable.
 - **PDF pages and searching inside PDFs** use PDFium (the PDF engine of Chrome), shipped beside the program as `pdfium.dll`.
 - **Fast by design:** a folder of 10,000 files is drawn in 1–2 ms, and reading a folder never freezes the window. Folder sizes are calculated in the background, and paths up to 32,767 characters work everywhere.
-- **Safe copy:** files are never left half-written, even after a crash, and temporary files are cleaned up at the next start.
+- **Safe copy:** designed not to leave half-written files, even after a crash, and temporary files are cleaned up at the next start.
 - **Archives:** reads ZIP, 7z, RAR and tar (gzip, xz, bzip2, zstd). Makes ZIP and 7z (with AES-256 passwords) and tar. RAR can only be read.
 - **Audio:** reads WAV, FLAC, MP3 and Ogg Vorbis with its own decoders when Windows cannot open them.
 - **Where it keeps things:** settings, tags, the session and the undo journals are in `%APPDATA%\Vixor`. The optional "Open in Vixor" entry in the File Explorer menu needs administrator rights once, and can be turned off from the same place. **Back Up Vixor Data** (Settings) saves your tags, comments, workspaces, settings and shortcuts in one `.vixorbak` file, by hand, or by itself when Vixor starts and the last one is more than 7 days old; if `store.dat` is found damaged at the start, Vixor keeps a copy of it beside itself before writing anything.
 - **Built with:** libarchive, zlib, xz, zstd, bzip2, UnRAR (read only), PDFium, WebView2, Chromaprint, dr_libs, stb_vorbis and the Inter, Geist, Atkinson Hyperlegible and JetBrains Mono fonts. Thanks to all their authors.
+
+## Performance
 
 ### Copy speed
 
@@ -221,9 +200,9 @@ Measured with Vixor's own benchmark: the same folder copied inside the same SSD,
 | Windows | 40–45 s | 14 MiB/s |
 | Vixor | about 14 s | 43.5 MiB/s |
 
-That is about three times faster. The time counts until the last file is written to the disk. With a few big files Vixor is 15–18 % faster than Windows, and on a hard disk, copying 10,000 small files is about twice as fast. The results depend on your disk, your antivirus and the files; these were measured in my laptop.
+That is about three times faster. The time counts until the last file is written to the disk. With a few big files Vixor is 15–18 % faster than Windows, and on a hard disk, copying 10,000 small files is about twice as fast. The results depend on your disk, your antivirus and the files; these were measured on a single laptop.
 
-### Privacy
+## Privacy
 
 Vixor does not collect or send any data about you. It has no telemetry and no accounts, and everything works offline.
 
@@ -235,18 +214,37 @@ It uses the internet in only three cases, all of them started or accepted by you
 
 Each of the two audio functions asks for your agreement the first time.
 
-## What's coming next
+## About the project
 
-Vixor keeps growing. These are the next things on my list:
+Vixor was developed with two goals: to be fast, and to be customizable in depth. It also includes the tools that used to need separate programs.
+
+It is built with agentic coding: Claude Code writes much of the implementation, while I make the design and architecture decisions, review the changes and test them in the real application.
+
+Because a file manager must not lose data, quality is checked in layers: automated tests on every build, static analysis, AddressSanitizer builds, fuzzing of the file parsers, copy and delete stress tests and repeated audits. See [How it was tested](#how-it-was-tested).
+
+### How it was tested
+
+- Automated tests run on every build; a single failing check stops it, and compiler warnings count as errors.
+- Static analysis of the whole code before every commit, with no warnings accepted.
+- A debug build with AddressSanitizer, which catches memory errors that normal testing misses.
+- Fuzzing: the code that reads untrusted files (archives, documents) is fed with random and malformed files to see if it breaks.
+- Stress tests for copying and deleting, because losing a user's data is the worst possible bug.
+- More than ten audit rounds of the whole program (errors, data safety, untrusted files, threads, logic, performance). Every finding was rated by severity and written down with how it was checked, and nothing was called fixed until it had been run.
+- The latest round (A13, December 2026) looked only for ways to lose or damage files: more than a thousand random moves between drives, 582 injected failures (short writes, a source that changes, a process killed halfway), disks filled on purpose, hostile archives, and a USB stick pulled out in the middle of a move. It found 48 problems, all fixed or accepted, each with a test that fails without the fix.
+- Every change tried by hand in the real app before it was committed.
+
+## Roadmap
+
+Planned next:
 
 - **Smart folders:** folders that fill themselves from a search.
 - **System icon customization:** change the icons of drives, folders and file types.
 - **An image viewer** for your pictures.
 - **More interface languages.**
-- **Network folders**
-- **And more.**
+- **Network folders.**
+- **And more...**
 
-Have an idea? [Open an issue](https://github.com/edukode-lab/Vixor/issues) and tell me.
+Suggestions are welcome: [open an issue](https://github.com/edukode-lab/Vixor/issues).
 
 ## License
 
@@ -255,6 +253,6 @@ Read the full terms in [LICENSE.md](LICENSE.md) (English) or [LICENCIA.md](LICEN
 
 ## Support
 
-If you like Vixor and want to support its development, you can buy me a coffee.
+If Vixor is useful to you, you can support its development on Ko-fi.
 
-<a href="https://ko-fi.com/edukode"><img src="res/support-kofi.svg" alt="Buy me a coffee on Ko-fi" width="220"></a>
+<a href="https://ko-fi.com/edukode"><img src="res/support-kofi.svg" alt="Support Vixor on Ko-fi" width="220"></a>

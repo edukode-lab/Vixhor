@@ -6,7 +6,7 @@
 <rect width="1280" height="568" rx="24" fill="#070b18"/>
 <rect width="1280" height="568" rx="24" fill="url(#g)"/>
 <rect x="40" y="36" width="6" height="36" rx="3" fill="#4fd2e6"/>
-<text x="60" y="66" font-size="32" font-weight="700" fill="#ffffff">Make it yours</text>
+<text x="60" y="66" font-size="32" font-weight="700" fill="#ffffff">Customization</text>
 <rect x="40.0" y="104" width="120" height="38" rx="19" fill="url(#chip)" stroke="#2b3a66"/>
 <circle cx="59.0" cy="123" r="4" fill="#4fd2e6"/>
 <text x="72.0" y="129.5" font-size="18" font-weight="700" fill="#ffffff">Themes</text>
