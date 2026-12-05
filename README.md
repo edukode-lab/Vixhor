@@ -8,7 +8,7 @@
 
 [Download](#download-and-install) · [Features](#features) · [Privacy](#privacy) · [License](#license)
 
-Vixor is a single executable written in C (Win32, Direct2D/DirectWrite, WIC). It needs no account and has no telemetry; it connects to the internet only when you ask it to (see [Privacy](#privacy)).
+Vixor is a native program written in C (Win32, Direct2D/DirectWrite, WIC), with no framework to install. It needs no account and has no telemetry; it connects to the internet only when you ask it to (see [Privacy](#privacy)).
 
 - **Speed.** Folders load in the background, so the window never waits for the disk: 10,000 files are drawn in 1–2 ms. Copying many small files is about three times faster than the Windows copy function in the project's own benchmark (see [Performance](#performance)).
 - **Customization.** Over 160 searchable settings, six color schemes, every shortcut can be changed, Vim keys, a view per folder, and profiles to save and share your whole setup.
