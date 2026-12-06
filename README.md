@@ -10,7 +10,7 @@
 
 Vixor is a native program written in C (Win32, Direct2D/DirectWrite, WIC), with no framework to install. It needs no account and has no telemetry; it connects to the internet only when you ask it to (see [Privacy](#privacy)).
 
-- **Speed.** Folders load in the background, so the window never waits for the disk: 10,000 files are drawn in 1–2 ms. Copying many small files is about three times faster than the Windows copy function in the project's own benchmark (see [Performance](#performance)).
+- **Speed.** Folders load in the background, so the window never waits for the disk: 10,000 files are drawn in 1–2 ms. Copying many small files is about three to four times faster than the Windows copy function in the project's own benchmark (see [Performance](#performance)).
 - **Customization.** Over 160 searchable settings, six color schemes, every shortcut can be changed, Vim keys, a view per folder, and profiles to save and share your whole setup.
 - **Navigation and preview.** Up to four panels with their own tabs, a command palette (Ctrl+Shift+P) that reaches every command, and a preview of almost anything with Space: Office documents, PDF, pictures, audio, video and books.
 - **Safe copying.** Designed not to leave half-written files, even after a crash.
@@ -197,10 +197,10 @@ Measured with Vixor's own benchmark: the same folder copied inside the same SSD,
 
 | Copying 20,000 small files (633 MiB) | Time | Speed |
 |---|---|---|
-| Windows | 40–45 s | 14 MiB/s |
-| Vixor | about 14 s | 43.5 MiB/s |
+| Windows | 40–48 s | 13–16 MiB/s |
+| Vixor | 10–16 s | 39–63 MiB/s |
 
-That is about three times faster. The time counts until the last file is written to the disk. With a few big files Vixor is 15–18 % faster than Windows, and on a hard disk, copying 10,000 small files is about twice as fast. The results depend on your disk, your antivirus and the files; these were measured on a single laptop.
+That is about three to four times faster. The time counts until the last file is written to the disk. With big files Vixor was also faster in the same test. The results depend on your disk, your antivirus and the files; these were measured on a single computer with an NVMe drive (December 2026).
 
 ## Privacy
 
