@@ -170,12 +170,12 @@ https://github.com/user-attachments/assets/0ed83e4a-169e-4159-aade-ae2aaefc6801
 Vixhor is distributed with an installer, on the [Releases](https://github.com/edukode-lab/Vixhor/releases) page of this repository.
 
 > [!NOTE]
-> **Vixor is now called Vixhor.** The current release (0.9.2 beta) was published under the former name, so its files are called `Vixor-0.9.2-beta-…` and the program shows "Vixor". The next release carries the new name and keeps your settings and data.
+> **Vixor is now called Vixhor.** If you installed it under the former name, run the new installer: your settings and data are kept.
 
 **Check your download.** Every release lists the **SHA-256** of its installer. After downloading, compare it with the one on the Releases page. In PowerShell:
 
 ```powershell
-Get-FileHash .\Vixor-0.9.2-beta-Setup.exe -Algorithm SHA256
+Get-FileHash .\Vixhor-0.9.2-beta-Setup.exe -Algorithm SHA256
 ```
 
 If the two values are not identical, do not run the file. Delete it and download it again from this page.
