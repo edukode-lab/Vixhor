@@ -30,7 +30,7 @@
 <rect x="660.0" y="280" width="177" height="38" rx="19" fill="url(#chip)" stroke="#2b3a66"/>
 <circle cx="679.0" cy="299" r="4" fill="#4fd2e6"/>
 <text x="692.0" y="305.5" font-size="18" font-weight="700" fill="#ffffff">Explorer menu</text>
-<text x="666.0" y="346" font-size="20" fill="#b4c2e0">“Open in Vixor” in File Explorer.</text>
+<text x="666.0" y="346" font-size="20" fill="#b4c2e0">“Open in Vixhor” in File Explorer.</text>
 <rect x="40.0" y="368" width="165" height="38" rx="19" fill="url(#chip)" stroke="#2b3a66"/>
 <circle cx="59.0" cy="387" r="4" fill="#4fd2e6"/>
 <text x="72.0" y="393.5" font-size="18" font-weight="700" fill="#ffffff">Frosted glass</text>
@@ -42,7 +42,7 @@
 <rect x="40.0" y="456" width="219" height="38" rx="19" fill="url(#chip)" stroke="#2b3a66"/>
 <circle cx="59.0" cy="475" r="4" fill="#4fd2e6"/>
 <text x="72.0" y="481.5" font-size="18" font-weight="700" fill="#ffffff">Instead of Explorer</text>
-<text x="46.0" y="522" font-size="20" fill="#b4c2e0">Open folders and Win+E in Vixor (optional).</text>
+<text x="46.0" y="522" font-size="20" fill="#b4c2e0">Open folders and Win+E in Vixhor (optional).</text>
 <rect x="660.0" y="456" width="193" height="38" rx="19" fill="url(#chip)" stroke="#2b3a66"/>
 <circle cx="679.0" cy="475" r="4" fill="#4fd2e6"/>
 <text x="692.0" y="481.5" font-size="18" font-weight="700" fill="#ffffff">Shortcuts &amp; tips</text>

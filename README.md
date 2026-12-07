@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="res/banner.png" alt="Vixor: the main window with the command palette open">
+  <img src="res/banner.png" alt="Vixhor: the main window with the command palette open">
 </p>
 
-# Vixor
+# Vixhor
 
 **A native file manager for Windows, designed for speed and deep customization.**
 
 [Download](#download-and-install) · [Features](#features) · [Privacy](#privacy) · [License](#license)
 
-Vixor is a native program written in C (Win32, Direct2D/DirectWrite, WIC), with no framework to install. It needs no account and has no telemetry; it connects to the internet only when you ask it to (see [Privacy](#privacy)).
+Vixhor is a native program written in C (Win32, Direct2D/DirectWrite, WIC), with no framework to install. It needs no account and has no telemetry; it connects to the internet only when you ask it to (see [Privacy](#privacy)).
 
 - **Speed.** Folders load in the background, so the window never waits for the disk: 10,000 files are drawn in 1–2 ms. Copying many small files is about three to four times faster than the Windows copy function in the project's own benchmark (see [Performance](#performance)).
 - **Customization.** Over 160 searchable settings, six color schemes, every shortcut can be changed, Vim keys, a view per folder, and profiles to save and share your whole setup.
@@ -157,8 +157,8 @@ https://github.com/user-attachments/assets/0ed83e4a-169e-4159-aade-ae2aaefc6801
 | <kbd>Settings</kbd> | Over 160 options, all searchable. |
 | <kbd>Profiles</kbd> | Save, load and share your whole setup. |
 | <kbd>Keyboard first</kbd> | Vim keys, type to filter, every command with a key. |
-| <kbd>Explorer menu</kbd> | "Open in Vixor" in the File Explorer menu (optional). |
-| <kbd>Instead of Explorer</kbd> | Optional: Vixor opens the folders that other programs open, and Win+E. |
+| <kbd>Explorer menu</kbd> | "Open in Vixhor" in the File Explorer menu (optional). |
+| <kbd>Instead of Explorer</kbd> | Optional: Vixhor opens the folders that other programs open, and Win+E. |
 | <kbd>Backup</kbd> | Your tags, comments, workspaces, settings and shortcuts in one file, by hand or automatically. |
 | <kbd>Frosted glass</kbd> | Windows and menus that blur what is behind them. |
 | <kbd>Shortcuts and tips</kbd> | A window with every key and what is special about the program, searchable. |
@@ -167,7 +167,10 @@ https://github.com/user-attachments/assets/0ed83e4a-169e-4159-aade-ae2aaefc6801
 
 ## Download and install
 
-Vixor is distributed with an installer, on the [Releases](https://github.com/edukode-lab/Vixor/releases) page of this repository.
+Vixhor is distributed with an installer, on the [Releases](https://github.com/edukode-lab/Vixhor/releases) page of this repository.
+
+> [!NOTE]
+> **Vixor is now called Vixhor.** The current release (0.9.2 beta) was published under the former name, so its files are called `Vixor-0.9.2-beta-…` and the program shows "Vixor". The next release carries the new name and keeps your settings and data.
 
 **Check your download.** Every release lists the **SHA-256** of its installer. After downloading, compare it with the one on the Releases page. In PowerShell:
 
@@ -178,55 +181,55 @@ Get-FileHash .\Vixor-0.9.2-beta-Setup.exe -Algorithm SHA256
 If the two values are not identical, do not run the file. Delete it and download it again from this page.
 
 > [!WARNING]
-> **Download Vixor only from this repository or from well-known, trusted sites.** Unofficial copies, mirrors and files shared by strangers can hide malware. If you are not sure where a file came from, do not run it.
+> **Download Vixhor only from this repository or from well-known, trusted sites.** Unofficial copies, mirrors and files shared by strangers can hide malware. If you are not sure where a file came from, do not run it.
 
 > [!NOTE]
-> **Windows SmartScreen may warn you the first time.** You may see "Windows protected your PC" when you run the installer. This happens because Vixor is a new program from an independent developer and is not yet signed with a code-signing certificate, not because anything was found in it. If you downloaded it from this page, choose **More info** and then **Run anyway**.
+> **Windows SmartScreen may warn you the first time.** You may see "Windows protected your PC" when you run the installer. This happens because Vixhor is a new program from an independent developer and is not yet signed with a code-signing certificate, not because anything was found in it. If you downloaded it from this page, choose **More info** and then **Run anyway**.
 
-**Vixor is a beta (version 0.9.2). Use it at your own risk.** It has been tested carefully, but it copies, moves, renames, deletes and can even format files and drives, so expect rough edges, review each operation before you confirm it, and keep a backup of anything that matters. Vixor is provided "as is", without warranty, as the [license](LICENSE.md) explains. If you find a problem, please [open an issue](https://github.com/edukode-lab/Vixor/issues).
+**Vixhor is a beta (version 0.9.2). Use it at your own risk.** It has been tested carefully, but it copies, moves, renames, deletes and can even format files and drives, so expect rough edges, review each operation before you confirm it, and keep a backup of anything that matters. Vixhor is provided "as is", without warranty, as the [license](LICENSE.md) explains. If you find a problem, please [open an issue](https://github.com/edukode-lab/Vixhor/issues).
 
 ### What the installer does
 
-<p align="center"><img src="res/readme/showcase-installer.png" alt="The Vixor installer: the welcome and license pages, in the light and dark modes of Windows" width="100%"></p>
+<p align="center"><img src="res/readme/showcase-installer.png" alt="The Vixhor installer: the welcome and license pages, in the light and dark modes of Windows" width="100%"></p>
 
-- It installs Vixor for the whole computer in Program Files (Windows asks for administrator permission once) and adds a Start menu shortcut. Two options are offered: a desktop shortcut, and "Open in Vixor" in the right-click menu of folders and drives.
-- A newer installer updates an installed Vixor in place; if Vixor is running (or its background copy), the installer closes it first and starts it again afterwards.
-- It does **not** make Vixor the program that opens your folders, does not take over Win+E and does not start with Windows. Those are switches inside Vixor, off until you turn them on, and Vixor can put Windows back as it was.
+- It installs Vixhor for the whole computer in Program Files (Windows asks for administrator permission once) and adds a Start menu shortcut. Two options are offered: a desktop shortcut, and "Open in Vixhor" in the right-click menu of folders and drives.
+- A newer installer updates an installed Vixhor in place; if Vixhor is running (or its background copy), the installer closes it first and starts it again afterwards.
+- It does **not** make Vixhor the program that opens your folders, does not take over Win+E and does not start with Windows. Those are switches inside Vixhor, off until you turn them on, and Vixhor can put Windows back as it was.
 - Uninstalling turns off what those switches changed, removes the menu entries and asks whether to delete your data in `%APPDATA%\Vixor` (settings, tags, comments, workspaces, saved searches, saved passwords and the undo of synchronizations). The default answer keeps it.
 - The installer follows the light or dark mode of Windows.
 
 ## Technical details
 
-- **Requirements:** Windows 10 or 11, 64-bit. A processor with 2 or more cores and 4 GB of RAM are enough to use it; 4 cores and 8 GB or more are recommended. Vixor uses several threads to keep the window responsive while it reads folders, sizes, thumbnails and previews, so a very old single-core processor will feel slow. Using it on an SSD is recommended. HTML previews use the Microsoft Edge WebView2 Runtime, which comes with Windows 11 and with an up-to-date Windows 10; without it, an HTML file is shown as code.
+- **Requirements:** Windows 10 or 11, 64-bit. A processor with 2 or more cores and 4 GB of RAM are enough to use it; 4 cores and 8 GB or more are recommended. Vixhor uses several threads to keep the window responsive while it reads folders, sizes, thumbnails and previews, so a very old single-core processor will feel slow. Using it on an SSD is recommended. HTML previews use the Microsoft Edge WebView2 Runtime, which comes with Windows 11 and with an up-to-date Windows 10; without it, an HTML file is shown as code.
 - **A native Windows program,** written in C with Win32, Direct2D, DirectWrite and WIC. It has no framework to install and needs no Visual C++ redistributable.
 - **PDF pages and searching inside PDFs** use PDFium (the PDF engine of Chrome), shipped beside the program as `pdfium.dll`.
 - **Fast by design:** a folder of 10,000 files is drawn in 1–2 ms, and reading a folder never freezes the window. Folder sizes are calculated in the background, and paths up to 32,767 characters work everywhere.
 - **Safe copy:** designed not to leave half-written files, even after a crash, and temporary files are cleaned up at the next start.
 - **Archives:** reads ZIP, 7z, RAR and tar (gzip, xz, bzip2, zstd). Makes ZIP and 7z (with AES-256 passwords) and tar. RAR can only be read.
 - **Audio:** reads WAV, FLAC, MP3 and Ogg Vorbis with its own decoders when Windows cannot open them.
-- **Where it keeps things:** settings, tags, the session and the undo journals are in `%APPDATA%\Vixor`. The optional "Open in Vixor" entry in the File Explorer menu needs administrator rights once, and can be turned off from the same place. **Back Up Vixor Data** (Settings) saves your tags, comments, workspaces, settings and shortcuts in one `.vixorbak` file, by hand, or by itself when Vixor starts and the last one is more than 7 days old; if `store.dat` is found damaged at the start, Vixor keeps a copy of it beside itself before writing anything.
+- **Where it keeps things:** settings, tags, the session and the undo journals are in `%APPDATA%\Vixor`. The optional "Open in Vixhor" entry in the File Explorer menu needs administrator rights once, and can be turned off from the same place. **Back Up Vixhor Data** (Settings) saves your tags, comments, workspaces, settings and shortcuts in one `.vixhorbak` file, by hand, or by itself when Vixhor starts and the last one is more than 7 days old; if `store.dat` is found damaged at the start, Vixhor keeps a copy of it beside itself before writing anything.
 - **Built with:** libarchive, zlib, xz, zstd, bzip2, UnRAR (read only), PDFium, WebView2, Chromaprint, dr_libs, stb_vorbis and the Inter, Geist, Atkinson Hyperlegible and JetBrains Mono fonts. Thanks to all their authors.
 
 ## Performance
 
 ### Copy speed
 
-Measured with Vixor's own benchmark: the same folder copied inside the same SSD, with every copy checked against its source afterwards. "Windows" is the system's own copy function, the one File Explorer uses.
+Measured with Vixhor's own benchmark: the same folder copied inside the same SSD, with every copy checked against its source afterwards. "Windows" is the system's own copy function, the one File Explorer uses.
 
 | Copying 20,000 small files (633 MiB) | Time | Speed |
 |---|---|---|
 | Windows | 40–48 s | 13–16 MiB/s |
-| Vixor | 10–16 s | 39–63 MiB/s |
+| Vixhor | 10–16 s | 39–63 MiB/s |
 
-That is about three to four times faster. The time counts until the last file is written to the disk. With big files Vixor was also faster in the same test. The results depend on your disk, your antivirus and the files; these were measured on a single computer with an NVMe drive (December 2026).
+That is about three to four times faster. The time counts until the last file is written to the disk. With big files Vixhor was also faster in the same test. The results depend on your disk, your antivirus and the files; these were measured on a single computer with an NVMe drive (December 2026).
 
 ## Privacy
 
-Vixor does not collect or send any data about you. It has no telemetry and no accounts, and everything works offline.
+Vixhor does not collect or send any data about you. It has no telemetry and no accounts, and everything works offline.
 
 It uses the internet in only three cases, all of them started or accepted by you:
 
-- **Check for updates:** the first time, Vixor asks whether it may look once a week for a newer version. If you accept (or press **Check for updates** in About), it asks GitHub for the list of published versions and tells you if there is a newer one. It sends nothing about you or your files, and it never downloads or installs anything by itself.
+- **Check for updates:** the first time, Vixhor asks whether it may look once a week for a newer version. If you accept (or press **Check for updates** in About), it asks GitHub for the list of published versions and tells you if there is a newer one. It sends nothing about you or your files, and it never downloads or installs anything by itself.
 - **Find cover online** sends the artist and album (or the song title) to MusicBrainz and the Cover Art Archive, and downloads the cover you choose.
 - **Identify** sends an audio fingerprint, never the file, to AcoustID to recognize the song.
 
@@ -234,7 +237,7 @@ Each of the two audio functions asks for your agreement the first time.
 
 ## About the project
 
-Vixor was developed with two goals: to be fast, and to be customizable in depth. It also includes the tools that used to need separate programs.
+Vixhor was developed with two goals: to be fast, and to be customizable in depth. It also includes the tools that used to need separate programs.
 
 It is built with agentic coding: Claude Code writes much of the implementation, while I make the design and architecture decisions, review the changes and test them in the real application.
 
@@ -262,9 +265,9 @@ Planned next:
 - **Network folders.**
 - **And more...**
 
-Suggestions are welcome: [open an issue](https://github.com/edukode-lab/Vixor/issues).
+Suggestions are welcome: [open an issue](https://github.com/edukode-lab/Vixhor/issues).
 
 ## License
 
-Vixor is free for personal, educational and non-profit use. Commercial use needs a commercial license.
+Vixhor is free for personal, educational and non-profit use. Commercial use needs a commercial license.
 Read the full terms in [LICENSE.md](LICENSE.md) (English) or [LICENCIA.md](LICENCIA.md) (Spanish; it prevails if they differ).

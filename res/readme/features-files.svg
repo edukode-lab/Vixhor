@@ -70,5 +70,5 @@
 <rect x="660.0" y="720" width="173" height="38" rx="19" fill="url(#chip)" stroke="#2b3a66"/>
 <circle cx="679.0" cy="739" r="4" fill="#4fd2e6"/>
 <text x="692.0" y="745.5" font-size="18" font-weight="700" fill="#ffffff">Administrator</text>
-<text x="666.0" y="786" font-size="20" fill="#b4c2e0">Edit as admin, restart Vixor as admin.</text>
+<text x="666.0" y="786" font-size="20" fill="#b4c2e0">Edit as admin, restart Vixhor as admin.</text>
 </svg>
