@@ -52,8 +52,7 @@ https://github.com/user-attachments/assets/3a409d3c-a9dd-4a8a-b84f-e43dba96a69f
 
 <p align="center"><b>Panes, tabs and layouts, your way</b></p>
 
-https://github.com/user-attachments/assets/242b71c0-98e2-4106-99b0-b603d0517516
-
+https://github.com/user-attachments/assets/0ed83e4a-169e-4159-aade-ae2aaefc6801
 
 <details>
 <summary><b>The same list as text</b></summary>
