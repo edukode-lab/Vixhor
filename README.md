@@ -268,9 +268,3 @@ Suggestions are welcome: [open an issue](https://github.com/edukode-lab/Vixor/is
 
 Vixor is free for personal, educational and non-profit use. Commercial use needs a commercial license.
 Read the full terms in [LICENSE.md](LICENSE.md) (English) or [LICENCIA.md](LICENCIA.md) (Spanish; it prevails if they differ).
-
-## Support
-
-If Vixor is useful to you, you can support its development on Ko-fi.
-
-<a href="https://ko-fi.com/edukode"><img src="res/support-kofi.svg" alt="Support Vixor on Ko-fi" width="220"></a>
