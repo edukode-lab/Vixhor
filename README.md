@@ -36,6 +36,25 @@ Vixor is a native program written in C (Win32, Direct2D/DirectWrite, WIC), with 
 <p align="center"><img src="res/readme/showcase-music.png" alt="Audio tags and Convert audio" width="100%"></p>
 <p align="center"><img src="res/readme/features-yours.svg" alt="Customization" width="100%"></p>
 
+<h3 align="center">Watch it work</h3>
+
+<p align="center"><b>Quick preview of any file</b></p>
+
+VIDEO: preview.mp4 (drop it here and delete this line)
+
+<p align="center"><b>Compress files into archives</b></p>
+
+VIDEO: compression.mp4 (drop it here and delete this line)
+
+<p align="center"><b>Copy and move files</b></p>
+
+VIDEO: copy.mp4 (drop it here and delete this line)
+
+<p align="center"><b>Panes, tabs and layouts, your way</b></p>
+
+VIDEO: layouts.mp4 (drop it here and delete this line)
+
+
 <details>
 <summary><b>The same list as text</b></summary>
 
