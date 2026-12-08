@@ -40,19 +40,19 @@ Vixhor is a native program written in C (Win32, Direct2D/DirectWrite, WIC), with
 
 <p align="center"><b>Quick preview of most files</b></p>
 
-https://github.com/user-attachments/assets/ebc7cd4a-10c5-441c-be00-7bae9a5d84bf
+https://github.com/user-attachments/assets/31bd9a81-0778-41b6-9d12-30c653f52603
 
 <p align="center"><b>Compress files into archives</b></p>
 
-https://github.com/user-attachments/assets/5e9cb1ae-af05-4618-8428-ce126f372269
+https://github.com/user-attachments/assets/2c1879dd-1032-4d21-a17a-76619b9a8585
 
 <p align="center"><b>Copy and move files</b></p>
 
-https://github.com/user-attachments/assets/3a409d3c-a9dd-4a8a-b84f-e43dba96a69f
+https://github.com/user-attachments/assets/35e337ed-fdbf-4764-9d11-6d857962fe40
 
 <p align="center"><b>Panes, tabs and layouts, your way</b></p>
 
-https://github.com/user-attachments/assets/0ed83e4a-169e-4159-aade-ae2aaefc6801
+https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 
 <details>
 <summary><b>The same list as text</b></summary>
