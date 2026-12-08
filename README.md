@@ -271,3 +271,5 @@ Suggestions are welcome: [open an issue](https://github.com/edukode-lab/Vixhor/i
 
 Vixhor is free for personal, educational and non-profit use. Commercial use needs a commercial license.
 Read the full terms in [LICENSE.md](LICENSE.md) (English) or [LICENCIA.md](LICENCIA.md) (Spanish; it prevails if they differ).
+
+<a href="https://www.producthunt.com/products/vixhor?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-vixhor" target="_blank" rel="noopener noreferrer"><img alt="Vixhor - A free native file manager for Windows | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1350621&amp;theme=dark&amp;t=1796753558483"></a>
