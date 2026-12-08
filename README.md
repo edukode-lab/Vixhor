@@ -11,7 +11,7 @@
 Vixhor is a native program written in C (Win32, Direct2D/DirectWrite, WIC), with no framework to install. It needs no account and has no telemetry; it connects to the internet only when you ask it to (see [Privacy](#privacy)).
 
 - **Speed.** Folders load in the background, so the window never waits for the disk: 10,000 files are drawn in 1–2 ms. Copying many small files is about three to four times faster than the Windows copy function in the project's own benchmark (see [Performance](#performance)).
-- **Customization.** Over 160 searchable settings, six color schemes, every shortcut can be changed, Vim keys, a view per folder, and profiles to save and share your whole setup.
+- **Customization.** Over 160 searchable settings, 25 color schemes, every shortcut can be changed, Vim keys, a view per folder, and profiles to save and share your whole setup.
 - **Navigation and preview.** Up to four panels with their own tabs, a command palette (Ctrl+Shift+P) that reaches every command, and a preview of almost anything with Space: Office documents, PDF, pictures, audio, video and books.
 - **Safe copying.** Designed not to leave half-written files, even after a crash.
 - **Everyday tools included.** Batch rename, duplicate finder, folder comparison, checksums, PDF tools, converters, archives and audio tags, so they are at hand without opening another program.
@@ -62,7 +62,7 @@ https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 | | |
 |---|---|
 | <kbd>Speed</kbd> | Folders load in the background, so the window never waits for the disk. |
-| <kbd>Customization</kbd> | Over 160 searchable settings, six color schemes, and profiles to save and share your whole setup. |
+| <kbd>Customization</kbd> | Over 160 searchable settings, 25 color schemes, and profiles to save and share your whole setup. |
 | <kbd>Command palette</kbd> | Every command one keystroke away. Every shortcut can be changed. |
 | <kbd>Safe copy engine</kbd> | Designed not to leave half-written files, even after a crash. Optional verify. |
 | <kbd>Quick View</kbd> | Press Space to preview almost anything: Office, PDF, pictures, audio, video, books. |
@@ -152,7 +152,7 @@ https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 
 | | |
 |---|---|
-| <kbd>Themes</kbd> | Six color schemes, light and dark, following Windows. |
+| <kbd>Themes</kbd> | 25 color schemes, 13 dark and 12 light, following Windows. |
 | <kbd>Icon styles</kbd> | Nine toolbar icon styles. |
 | <kbd>Settings</kbd> | Over 160 options, all searchable. |
 | <kbd>Profiles</kbd> | Save, load and share your whole setup. |
