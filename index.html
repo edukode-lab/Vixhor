@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vixhor: a native file manager for Windows</title>
+<meta name="description" content="Vixhor is a native file manager for Windows, designed for speed and deep customization. Free for personal use.">
+<link rel="icon" href="res/logo.svg">
+<style>
+:root{--bg:#070e1d;--panel:#0e1930;--line:#1e2f52;--text:#e8eefb;--soft:#9fb2d6;--cyan:#4ec9e6;--blue:#2f6bd0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,sans-serif}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;height:auto;display:block}
+code{font-family:"Cascadia Mono",Consolas,monospace;font-size:.9em;background:#16254a;border-radius:5px;padding:1px 6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(7,14,29,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:26px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:21px;font-weight:600;color:var(--text)}
+.brand img{width:30px}
+header nav{display:flex;gap:24px}
+header nav a{color:var(--soft);font-size:15px}
+.btn{display:inline-block;border-radius:10px;padding:13px 26px;font-weight:600;border:1px solid var(--line);color:var(--text)}
+.btn:hover{text-decoration:none;filter:brightness(1.15)}
+.btn.main{background:linear-gradient(180deg,#3b82e0,#2a5cc0);border-color:#4a8ae6;color:#fff}
+header .btn{padding:7px 18px;font-size:15px}
+.hero{text-align:center;padding:76px 0 52px;background:radial-gradient(900px 420px at 50% 30%,rgba(45,110,150,.38),transparent 70%)}
+.hero .logo{width:112px;margin:0 auto 22px}
+h1{font-size:clamp(32px,5.4vw,56px);line-height:1.12;font-weight:800}
+h1 em{font-style:normal;color:var(--cyan)}
+.lead{font-size:20px;color:var(--soft);margin-top:14px}
+.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.meta{margin-top:18px;font-size:14px;color:var(--soft)}
+section{padding:56px 0;scroll-margin-top:62px}
+h2{font-size:30px;line-height:1.2;margin-bottom:8px}
+h3{font-size:18px;margin-bottom:6px}
+.sub{color:var(--soft);margin-bottom:28px}
+.shot{border-radius:14px;width:100%}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card p{color:var(--soft);font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{font:inherit;font-size:15px;cursor:pointer;color:var(--soft);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:7px 18px}
+.tabs button[aria-selected="true"]{color:#fff;background:var(--blue);border-color:#4a8ae6}
+.pane{display:none}
+.pane.on{display:block}
+video{display:block;width:100%;aspect-ratio:2560/1528;background:#050a15;border:1px solid var(--line);border-radius:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+summary{cursor:pointer;padding:15px 20px;font-weight:600;font-size:17px}
+summary span{color:var(--soft);font-weight:400;font-size:14px;margin-left:6px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;padding:4px 20px 22px}
+dt{font-weight:600;font-size:15px;color:var(--cyan)}
+dd{color:var(--soft);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+table{width:100%;border-collapse:collapse;margin:6px 0 14px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-weight:600;font-size:14px}
+.hash{display:block;word-break:break-all;margin-top:4px;font-size:11.5px}
+.note{border-left:3px solid var(--cyan);background:var(--panel);border-radius:0 10px 10px 0;padding:14px 18px;margin-top:16px;font-size:15px}
+.note.warn{border-color:#e0a63b}
+ul{padding-left:20px;color:var(--soft);font-size:15px}
+li{margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--soft);font-size:14px;text-align:center}
+@media(max-width:820px){
+  header nav{display:none}
+  .cards,.two,dl{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="brand" href="#top"><img src="res/logo.svg" alt="">Vixhor</a>
+  <nav><a href="#features">Features</a><a href="#speed">Speed</a><a href="#privacy">Privacy</a><a href="#license">License</a></nav>
+  <a class="btn main" href="#download">Download</a>
+</div></header>
+
+<div class="hero" id="top"><div class="wrap">
+  <img class="logo" src="res/logo.svg" alt="Vixhor">
+  <h1>A native file manager for <em>Windows</em></h1>
+  <p class="lead">Designed for speed and deep customization.</p>
+  <div class="actions">
+    <a class="btn main" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.2-beta/Vixhor-0.9.2-beta-Setup.exe">Download the installer (8 MB)</a>
+    <a class="btn" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.2-beta/Vixhor-0.9.2-beta-Portable.zip">Portable zip (8 MB)</a>
+  </div>
+  <p class="meta">Version 0.9.2 beta · Windows 10 or 11, 64-bit · Free for personal, educational and non-profit use</p>
+</div></div>
+
+<div class="wrap">
+  <img class="shot" src="res/readme/showcase-overview.png" alt="Panels, tabs and a preview that plays">
+
+  <section id="features">
+    <h2>What it does</h2>
+    <p class="sub">Written in C (Win32, Direct2D), with no framework to install, no account and no telemetry.</p>
+    <div class="cards">
+      <div class="card"><h3>Speed</h3><p>Folders load in the background, so the window never waits for the disk: 10,000 files are drawn in 1–2 ms.</p></div>
+      <div class="card"><h3>Customization</h3><p>Over 160 searchable settings, six color schemes, every shortcut can be changed, Vim keys and a view per folder.</p></div>
+      <div class="card"><h3>Navigation</h3><p>Up to four panels with their own tabs, and a command palette (Ctrl+Shift+P) that reaches every command.</p></div>
+      <div class="card"><h3>Preview</h3><p>Press Space to preview almost anything: Office documents, PDF, pictures, audio, video and books.</p></div>
+      <div class="card"><h3>Safe copying</h3><p>Designed not to leave half-written files, even after a crash.</p></div>
+      <div class="card"><h3>Tools included</h3><p>Batch rename, duplicate finder, folder comparison, checksums, PDF tools, converters, archives and audio tags.</p></div>
+    </div>
+  </section>
+
+  <section class="gallery" id="videos">
+    <h2>Watch it work</h2>
+    <p class="sub">Four recordings of the program, between a minute and a half and two minutes each.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true">Quick preview</button>
+      <button role="tab" aria-selected="false">Compress into archives</button>
+      <button role="tab" aria-selected="false">Copy and move</button>
+      <button role="tab" aria-selected="false">Panes, tabs and layouts</button>
+    </div>
+    <div class="pane on"><video controls playsinline preload="none" poster="videos/preview.jpg" src="videos/preview.mp4"></video></div>
+    <div class="pane"><video controls playsinline preload="none" poster="videos/compression.jpg" src="videos/compression.mp4"></video></div>
+    <div class="pane"><video controls playsinline preload="none" poster="videos/copy.jpg" src="videos/copy.mp4"></video></div>
+    <div class="pane"><video controls playsinline preload="none" poster="videos/layouts.jpg" src="videos/layouts.mp4"></video></div>
+  </section>
+
+  <section class="gallery">
+    <h2>See it</h2>
+    <p class="sub">Tools that usually need separate programs.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true">Duplicates and sync</button>
+      <button role="tab" aria-selected="false">Rename and print</button>
+      <button role="tab" aria-selected="false">Inspect and split</button>
+      <button role="tab" aria-selected="false">Convert</button>
+      <button role="tab" aria-selected="false">Music</button>
+    </div>
+    <div class="pane on"><img class="shot" loading="lazy" src="res/readme/showcase-tidy.png" alt="Find duplicates and Compare and synchronize"></div>
+    <div class="pane"><img class="shot" loading="lazy" src="res/readme/showcase-rename-print.png" alt="Batch rename and Print list"></div>
+    <div class="pane"><img class="shot" loading="lazy" src="res/readme/showcase-inspect.png" alt="Text statistics, checksums and Split file"></div>
+    <div class="pane"><img class="shot" loading="lazy" src="res/readme/showcase-convert.png" alt="Convert pictures and PDF pages"></div>
+    <div class="pane"><img class="shot" loading="lazy" src="res/readme/showcase-music.png" alt="Audio tags and Convert audio"></div>
+  </section>
+
+  <section>
+    <h2>Every feature</h2>
+    <p class="sub">Open a group to read it.</p>
+<details open><summary>Browse <span>9</span></summary><dl><div><dt>Tabs</dt><dd>Drag, pin and lock tabs. The whole session comes back next time.</dd></div><div><dt>7 views</dt><dd>Details, list, icons (32–256 px), tiles, tree, columns and flat.</dd></div><div><dt>Columns view</dt><dd>Cascading columns, as in the macOS Finder.</dd></div><div><dt>Flat view</dt><dd>Every file of every subfolder in one list.</dd></div><div><dt>Tree view</dt><dd>Open folders in place, with guide lines to the item you point at.</dd></div><div><dt>Group by</dt><dd>Category, type, date, size or name, with four header styles.</dd></div><div><dt>Per-folder views</dt><dd>Each folder remembers its view, sort, columns and groups.</dd></div><div><dt>Folder sizes</dt><dd>Real sizes of folders, in the background, per kind of drive.</dd></div><div><dt>Long paths</dt><dd>Paths up to 32,767 characters work everywhere.</dd></div></dl></details>
+<details><summary>Preview <span>12</span></summary><dl><div><dt>Documents</dt><dd>Word, Excel, PowerPoint and PDF, safely out of process.</dd></div><div><dt>Pictures</dt><dd>Zoom, pan, a mini-map, and rotate the file for good.</dd></div><div><dt>Audio player</dt><dd>Cover, tags, waveform and a live glowing spectrum.</dd></div><div><dt>Video</dt><dd>Codec, tracks, subtitles and four frames of the film.</dd></div><div><dt>Books &amp; comics</dt><dd>Read EPUB, CBZ and CBR in the preview.</dd></div><div><dt>Markdown</dt><dd>Rendered, with working links and headings.</dd></div><div><dt>HTML pages</dt><dd>Web pages shown as in Microsoft Edge, through WebView2.</dd></div><div><dt>Inside archives</dt><dd>See what a ZIP, 7z, RAR or ISO holds without extracting.</dd></div><div><dt>Folder map</dt><dd>A folder's structure as a tree with sizes.</dd></div><div><dt>Hex</dt><dd>The bytes of any file.</dd></div><div><dt>Own window</dt><dd>Move the preview to another screen; it follows the selection, and opens again at once after you close it.</dd></div><div><dt>DNA files</dt><dd>FASTA and FASTQ records as cards, with a band of statistics (GC, N50, quality) on a solid-state drive, and AB1 chromatograms with bases and quality.</dd></div></dl></details>
+<details><summary>Find and organize <span>8</span></summary><dl><div><dt>Search</dt><dd>Names or the text inside files, Office documents included. Results as they are found.</dd></div><div><dt>Query syntax</dt><dd><code>ext:pdf size:&gt;10MB modified:&lt;7d tag:work</code>, with suggestions.</dd></div><div><dt>Advanced search</dt><dd>A simple form that builds the query for you, regular expressions included. Save searches.</dd></div><div><dt>Tags</dt><dd>Colors and words, kept even when files are renamed or moved.</dd></div><div><dt>Workspaces</dt><dd>Collect files from anywhere into one virtual folder.</dd></div><div><dt>Comments</dt><dd>A note on any file or folder, in its own column.</dd></div><div><dt>Folder colors</dt><dd>Ten colors or your own, plus 40 glyphs on the folder.</dd></div><div><dt>Folder contents</dt><dd>Big folder icons show what they hold, photos included.</dd></div></dl></details>
+<details><summary>File operations <span>14</span></summary><dl><div><dt>Undo / Redo</dt><dd>Rename, move, copy, create and delete, all undoable.</dd></div><div><dt>Batch rename</dt><dd>15 kinds of steps, EXIF and regex, a live preview and templates.</dd></div><div><dt>Advanced paste</dt><dd>Paste only newer, only changed, or verified.</dd></div><div><dt>Edit dates</dt><dd>Change created, modified and accessed dates of many files at once.</dd></div><div><dt>Drag &amp; drop</dt><dd>Between panels, tabs, the sidebar and other programs.</dd></div><div><dt>Context menu</dt><dd>Searchable, with pinned commands. Three styles, Windows 11 included.</dd></div><div><dt>Recycle Bin</dt><dd>Browse it, restore files, see where they came from.</dd></div><div><dt>Clean up</dt><dd>Find and remove empty files and folders.</dd></div><div><dt>Unlock file</dt><dd>See which program holds a file, and close it.</dd></div><div><dt>Checksums</dt><dd>MD5, SHA-1, SHA-256, SHA-384, SHA-512, CRC-32, xxHash64. Create and verify.</dd></div><div><dt>Split &amp; join</dt><dd>Cut big files into parts and put them back together.</dd></div><div><dt>Print list</dt><dd>A folder's contents to the printer, PDF, Excel, CSV or HTML.</dd></div><div><dt>Text statistics</dt><dd>Lines, words, encoding and line endings of many text files at once.</dd></div><div><dt>Passwords</dt><dd>Remember the password of an archive or a PDF and it opens by itself next time. A lock on protected files; remove a PDF password you know.</dd></div></dl></details>
+<details><summary>Convert <span>6</span></summary><dl><div><dt>Pictures</dt><dd>Resize, and convert to JPEG, PNG, BMP, TIFF, GIF or ICO.</dd></div><div><dt>To PDF</dt><dd>Pictures or text files into PDF.</dd></div><div><dt>From PDF</dt><dd>PDF to Word, Excel, text, PNG or JPEG.</dd></div><div><dt>Audio</dt><dd>To WAV, FLAC, MP3 or M4A. Change the volume.</dd></div><div><dt>Text</dt><dd>Line endings, encodings, Base64.</dd></div><div><dt>Data</dt><dd>CSV, TSV, JSON and Markdown tables. SRT ↔ VTT subtitles.</dd></div></dl></details>
+<details><summary>Customization <span>10</span></summary><dl><div><dt>Themes</dt><dd>Six color schemes, light and dark, following Windows.</dd></div><div><dt>Icon styles</dt><dd>Nine toolbar icon styles.</dd></div><div><dt>Settings</dt><dd>Over 160 options, all searchable.</dd></div><div><dt>Profiles</dt><dd>Save, load and share your whole setup.</dd></div><div><dt>Keyboard first</dt><dd>Vim keys, type to filter, every command with a key.</dd></div><div><dt>Explorer menu</dt><dd>"Open in Vixhor" in the File Explorer menu (optional).</dd></div><div><dt>Instead of Explorer</dt><dd>Optional: Vixhor opens the folders that other programs open, and Win+E.</dd></div><div><dt>Backup</dt><dd>Your tags, comments, workspaces, settings and shortcuts in one file, by hand or automatically.</dd></div><div><dt>Frosted glass</dt><dd>Windows and menus that blur what is behind them.</dd></div><div><dt>Shortcuts and tips</dt><dd>A window with every key and what is special about the program, searchable.</dd></div></dl></details>
+
+  </section>
+
+  <section id="speed">
+    <h2>Copy speed</h2>
+    <p class="sub">Vixhor's own benchmark: the same folder copied inside the same SSD, every copy checked against its source.</p>
+    <table>
+      <tr><th>Copying 20,000 small files (633 MiB)</th><th>Time</th><th>Speed</th></tr>
+      <tr><td>Windows</td><td>40–48 s</td><td>13–16 MiB/s</td></tr>
+      <tr><td>Vixhor</td><td>10–16 s</td><td>39–63 MiB/s</td></tr>
+    </table>
+    <p class="sub">"Windows" is the system's own copy function, the one File Explorer uses. Results depend on your disk, your antivirus and the files; these were measured on a single computer with an NVMe drive (December 2026).</p>
+  </section>
+
+  <section id="download">
+    <h2>Download</h2>
+    <p class="sub">Version 0.9.2 beta. All releases are on <a href="https://github.com/edukode-lab/Vixhor/releases">GitHub</a>.</p>
+    <div class="two">
+      <div class="card">
+        <h3>Installer</h3>
+        <p>Adds a Start menu shortcut, can add "Open in Vixhor" to the right-click menu. Uninstalling undoes it and asks whether to delete your data.</p>
+        <p style="margin-top:14px"><a class="btn main" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.2-beta/Vixhor-0.9.2-beta-Setup.exe">Vixhor-0.9.2-beta-Setup.exe</a></p>
+        <p style="margin-top:14px">SHA-256</p>
+        <code class="hash">0F2155BA9885491E457A5232913101561560236623F24B3E9E0361DAB4210082</code>
+      </div>
+      <div class="card">
+        <h3>Portable</h3>
+        <p>No installer: unzip it and run <code>Vixhor.exe</code>. Settings are still kept in <code>%APPDATA%\Vixor</code>.</p>
+        <p style="margin-top:14px"><a class="btn" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.2-beta/Vixhor-0.9.2-beta-Portable.zip">Vixhor-0.9.2-beta-Portable.zip</a></p>
+        <p style="margin-top:14px">SHA-256</p>
+        <code class="hash">358A9034F7BDDC8405C0FE21E1429E107810DEB4BDB7206F4C5CE449C4066A6B</code>
+      </div>
+    </div>
+    <div class="note"><b>Check your download</b> in PowerShell, and compare the value with the one above:<br><code>Get-FileHash .\Vixhor-0.9.2-beta-Setup.exe -Algorithm SHA256</code></div>
+    <div class="note"><b>Windows SmartScreen may warn you the first time.</b> Vixhor is a new program from an independent developer and is not yet signed with a code-signing certificate. If you downloaded it from the official page, choose <b>More info</b> and then <b>Run anyway</b>.</div>
+    <div class="note warn"><b>This is a beta. Use it at your own risk.</b> It copies, moves, renames, deletes and can even format files and drives: review each operation before you confirm it and keep a backup of anything that matters. Download it only from the official page or well-known, trusted sites. Found a problem? <a href="https://github.com/edukode-lab/Vixhor/issues">Open an issue</a>.</div>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy</h2>
+    <p class="sub">Vixhor does not collect or send any data about you. It has no telemetry and no accounts, and everything works offline. It uses the internet in only three cases, all started or accepted by you:</p>
+    <ul>
+      <li><b>Check for updates:</b> if you accept, it asks GitHub once a week for the list of published versions. It never downloads or installs anything by itself.</li>
+      <li><b>Find cover online</b> sends the artist and album (or the song title) to MusicBrainz and the Cover Art Archive.</li>
+      <li><b>Identify</b> sends an audio fingerprint, never the file, to AcoustID to recognize the song.</li>
+    </ul>
+  </section>
+
+  <section id="license">
+    <h2 style="margin-bottom:24px">License and support</h2>
+    <div class="two">
+      <div class="card">
+        <h3>Free for non-commercial use</h3>
+        <p>Free for personal, educational and non-profit use. Commercial use needs a commercial license (30 days to evaluate). Read the <a href="https://github.com/edukode-lab/Vixhor/blob/main/LICENSE.md">license</a> or the <a href="https://github.com/edukode-lab/Vixhor/blob/main/LICENCIA.md">licencia en español</a>.</p>
+      </div>
+      <div class="card">
+        <h3>Support</h3>
+        <p>If Vixhor is useful to you, you can support its development.</p>
+        <p style="margin-top:14px"><a class="btn" href="https://ko-fi.com/edukode">Support on Ko-fi</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer><div class="wrap">© 2026 Eduardo Tovar Luque (edukode) · <a href="https://github.com/edukode-lab/Vixhor">GitHub</a></div></footer>
+
+<script>
+document.querySelectorAll('.gallery').forEach(function (gallery) {
+  var tabs = gallery.querySelectorAll('.tabs button'), panes = gallery.querySelectorAll('.pane');
+  tabs.forEach(function (tab, i) {
+    tab.onclick = function () {
+      gallery.querySelectorAll('video').forEach(function (v) { v.pause(); });
+      tabs.forEach(function (t, j) { t.setAttribute('aria-selected', i === j); panes[j].classList.toggle('on', i === j); });
+    };
+  });
+});
+</script>
+</body>
+</html>

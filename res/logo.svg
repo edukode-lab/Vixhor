@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 50 985 925" width="985" height="925">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4479d3"/>
+      <stop offset="0.45" stop-color="#3068c6"/>
+      <stop offset="1" stop-color="#2850b4"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#43b0da"/>
+      <stop offset="0.5" stop-color="#3a9fd0"/>
+      <stop offset="1" stop-color="#3084c0"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4fd2e6"/>
+      <stop offset="1" stop-color="#45c9e1"/>
+    </linearGradient>
+    <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#40c2dd"/>
+      <stop offset="1" stop-color="#3bbadb"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="125%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="7"/>
+      <feOffset dy="9" result="b"/>
+      <feFlood flood-color="#0b1f5c" flood-opacity="0.42"/>
+      <feComposite in2="b" operator="in"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- back layer: outer V with its two side spikes, open on top -->
+  <path fill="url(#g1)" d="M25 57 L277 160 L357 297 L668 297 L748 160 L1000 57 L880 255 L947 235 L512 969 L78 235 L145 255 Z"/>
+  <path fill="none" stroke="#7fa6ec" stroke-opacity="0.75" stroke-width="2" stroke-linejoin="round" d="M28 59 L277 160 L357 297 L668 297 L748 160 L997 59"/>
+  <!-- middle layer -->
+  <g filter="url(#sh)">
+    <path fill="url(#g2)" d="M113 130 L245 182 L331 333 L694 333 L780 182 L912 130 L800 330 L857 308 L512 896 L168 308 L225 330 Z"/>
+  </g>
+  <path fill="none" stroke="#8fd3f0" stroke-opacity="0.8" stroke-width="2" stroke-linejoin="round" d="M115 131 L245 182 L331 333 L694 333 L780 182 L910 131"/>
+  <!-- groove between the trapezoid and the triangle: same width all along -->
+  <path fill="#2a67a6" d="M347.5 529 L472 567.5 L512.5 504 L553 567.5 L677.5 529 L656 557.5 L544 595 L512.5 544 L481 595 L369 557.5 Z"/>
+  <!-- light trapezoid -->
+  <g filter="url(#sh)">
+    <path fill="url(#g3)" d="M247 351 L778 351 L677.5 529 L553 567.5 L512.5 504 L472 567.5 L347.5 529 Z"/>
+  </g>
+  <path fill="none" stroke="#9ff0fa" stroke-opacity="0.9" stroke-width="2" d="M247 351 L778 351"/>
+  <!-- small triangle -->
+  <g filter="url(#sh)">
+    <path fill="url(#g4)" d="M369 557.5 L481 595 L512.5 544 L544 595 L656 557.5 L512.5 800 Z"/>
+  </g>
+  <path fill="none" stroke="#8fe6f5" stroke-opacity="0.8" stroke-width="2" stroke-linejoin="round" d="M369 557.5 L481 595 L512.5 544 L544 595 L656 557.5"/>
+</svg>
