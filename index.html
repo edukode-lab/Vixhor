@@ -86,7 +86,8 @@ h3{font-size:21px;margin-bottom:6px;line-height:1.3}
 .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
 .s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}
 .tall{grid-row:span 2;display:flex;flex-direction:column}
-.tall img{margin:22px auto 0;border-radius:12px;border:1px solid var(--line);width:100%;max-width:560px}
+.tall p{margin-bottom:22px}
+.tall img{margin:auto;border-radius:12px;border:1px solid var(--line);width:100%;max-width:640px}
 .big{font-size:54px;line-height:1.1;font-weight:800;margin-bottom:8px}
 .keys{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
 kbd{font:600 14px "Segoe UI",sans-serif;min-width:40px;text-align:center;padding:8px 12px;border-radius:9px;border:1px solid var(--line2);border-bottom-width:3px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}
@@ -156,6 +157,86 @@ footer{border-top:1px solid var(--line);margin-top:96px;padding:34px 0 44px;colo
 .js .rise{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
 .js .rise.seen{opacity:1;transform:none}
 
+/* small live pictures in the bento cards (shown with JavaScript; the cards read the same without them) */
+.mini{display:none;position:relative;margin-top:18px;border:1px solid var(--line);border-radius:14px;background:rgba(5,9,20,.55);overflow:hidden;font-size:12.5px}
+.js .mini{display:block}
+.ml{height:112px}
+.ml-rows div{display:flex;align-items:center;gap:8px;height:22px;padding:0 12px;color:var(--soft);white-space:nowrap}
+.ml-rows div i{width:11px;height:13px;border-radius:2px;background:#3a4a6e;flex:none}
+.ml-rows div:nth-child(5n+2) i{background:#2f8fbf}.ml-rows div:nth-child(7n+3) i{background:#6a5ce8}
+.ml-rows div span{margin-left:auto;opacity:.6;font-variant-numeric:tabular-nums}
+.ml::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#0b1020);pointer-events:none}
+.ml-rows{padding-top:2px}
+.ml.loading .ml-rows{visibility:hidden}
+.ml-skel{display:none;position:absolute;inset:0;padding:8px 12px}
+.ml.loading .ml-skel{display:grid;gap:10px;align-content:start}
+.ml-skel b{height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.1),rgba(255,255,255,.04)) 0 0/200% 100%;animation:shimmer 1s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.ml-badge{position:absolute;z-index:1;right:10px;bottom:10px;padding:3px 10px;border-radius:99px;font-weight:600;color:#06121a;background:var(--cyan);box-shadow:0 0 18px rgba(82,214,238,.45);transition:transform .4s cubic-bezier(.3,1.7,.5,1),opacity .15s}
+.ml.loading .ml-badge{opacity:0;transform:scale(.5)}
+.mp-in{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-bottom:1px solid var(--line);color:var(--text)}
+.mp-in svg{width:13px;height:13px;fill:none;stroke:var(--soft);stroke-width:2.2;stroke-linecap:round}
+.mp-in .ph{color:var(--soft);opacity:.7}
+.caret{width:1.5px;height:15px;background:var(--cyan);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.mp-list{list-style:none;padding:5px}
+.mp-list li{height:24px;line-height:24px;padding:0 9px;text-overflow:ellipsis;border-radius:7px;color:var(--soft);white-space:nowrap;overflow:hidden}
+.mp-list li.sel{background:rgba(63,127,232,.28);color:var(--text)}
+.mp-list mark{background:none;color:var(--cyan);font-weight:700}
+.keys kbd{transition:background .15s,border-color .15s,transform .15s}
+.keys kbd.down{transform:translateY(2px);border-bottom-width:1px;border-color:var(--cyan);background:rgba(82,214,238,.18)}
+.mt{display:none;grid-template-columns:1fr;gap:12px;padding:12px;margin-top:18px}
+.js .mt{display:grid}
+.mt-shot{position:relative;aspect-ratio:720/448;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0b1020}
+.mt-shot img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .45s}
+.mt-shot img.off{opacity:0}
+.mt-name{font-weight:700;font-size:15px}
+.mt-kind{color:var(--soft);font-size:13px;margin-left:6px}
+.mt-dots{margin-top:8px;display:grid;gap:6px}
+.mt-dots div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.mt-dots small{width:44px;font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.mt-dots button{width:15px;height:15px;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);cursor:pointer;padding:0;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);transition:transform .15s}
+.mt-dots button:hover{transform:scale(1.2)}
+.mt-dots button[aria-pressed="true"]{outline:2px solid var(--cyan);outline-offset:2px}
+.eng{display:none;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;margin-top:22px;padding:42px 22px 34px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at 50% 0,rgba(63,127,232,.12),transparent 70%),rgba(5,9,20,.55)}
+.js .eng{display:grid}
+.eng-file{display:grid;justify-items:center;gap:7px;min-width:104px;text-align:center;font-size:13.5px;color:var(--soft)}
+.eng-doc{position:relative;width:66px;height:84px;border-radius:8px 20px 8px 8px;border:1.5px solid var(--line2);background:rgba(255,255,255,.03);overflow:hidden;transition:box-shadow .3s,border-color .3s}
+.eng-doc::after{content:"";position:absolute;left:13px;right:13px;top:22px;height:32px;background:repeating-linear-gradient(rgba(255,255,255,.5) 0 2px,transparent 2px 7px);opacity:.35}
+.src .eng-doc{background:linear-gradient(0deg,#3f6fe6,#6a5ce8)}
+.eng-fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#2f9fd8,#52d6ee)}
+.eng.copying .eng-fill{height:100%;transition:height 1.9s linear}
+.eng.flush .eng-fill,.eng.done .eng-fill{height:100%}
+.eng-name{color:var(--text);font-weight:600;transition:opacity .3s}
+.dst .eng-name{opacity:.35}
+.eng.done .dst .eng-name{opacity:1}
+.eng-tag{font-size:11px;border-radius:99px;padding:1px 9px;background:rgba(255,255,255,.06);color:var(--soft);white-space:nowrap;transition:background .3s,color .3s}
+.eng.copying .dst .eng-tag,.eng.flush .dst .eng-tag{background:rgba(224,166,59,.16);color:#e8b45a}
+.eng.done .dst .eng-tag{background:rgba(82,214,238,.16);color:var(--cyan)}
+.eng.flush .dst .eng-doc{border-color:var(--cyan);box-shadow:0 0 0 5px rgba(82,214,238,.16),0 0 26px rgba(82,214,238,.35)}
+.eng.done .dst .eng-doc{border-color:var(--cyan)}
+.eng-pipe{display:grid;gap:10px;text-align:center;font-size:13px;color:var(--soft)}
+.eng-tube{position:relative;height:18px;border-radius:9px;background:rgba(255,255,255,.05);overflow:hidden}
+.eng-tube i{position:absolute;top:4px;left:-24px;width:22px;height:10px;border-radius:3px;background:var(--cyan);box-shadow:0 0 10px rgba(82,214,238,.6);opacity:0}
+.eng.copying .eng-tube i{opacity:1;animation:chunk .8s linear infinite}
+.eng-tube i:nth-child(2){animation-delay:.16s!important}.eng-tube i:nth-child(3){animation-delay:.32s!important}.eng-tube i:nth-child(4){animation-delay:.48s!important}.eng-tube i:nth-child(5){animation-delay:.64s!important}
+@keyframes chunk{to{left:100%}}
+.eng-say{min-height:1.5em;transition:color .3s}
+.eng.done .eng-say{color:var(--cyan)}
+@media(max-width:600px){.eng{grid-template-columns:1fr;justify-items:center}.eng-pipe{width:100%}}
+.steps{list-style:none;margin-top:22px;display:grid;gap:7px;position:relative}
+.steps li{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--soft)}
+.steps li::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;border:1.5px solid var(--line2);background:center/11px no-repeat}
+.steps li.on{color:var(--text)}
+.steps li.on::before{border-color:var(--cyan);background-color:rgba(82,214,238,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3L9.5 3.8' fill='none' stroke='%2352d6ee' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.steps li.now::before{border-color:var(--cyan);border-right-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.chips.tools span{display:inline-flex;align-items:center;gap:7px;transition:border-color .2s,background .2s,transform .2s}
+.chips.tools span:hover{border-color:var(--line2);background:rgba(82,160,255,.14);transform:translateY(-2px)}
+.chips.tools svg{width:15px;height:15px;fill:none;stroke:var(--cyan);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.js .rise .chips.tools span{opacity:0;transform:translateY(8px)}
+.js .rise.seen .chips.tools span{opacity:1;transform:none;transition:opacity .4s calc(var(--i)*60ms + .2s),transform .4s calc(var(--i)*60ms + .2s),border-color .2s,background .2s}
+
 @media(max-width:900px){
   header nav{display:none}
   .bento,.two,.three,dl{grid-template-columns:1fr}
@@ -212,11 +293,11 @@ h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
     <p class="sub">Written in C (Win32, Direct2D), with no framework to install, no account and no telemetry.</p>
     <div class="bento">
       <div class="card tall s4 rise"><div class="keys"><kbd style="min-width:150px">Space</kbd></div><h3>Preview</h3><p>Press Space to preview almost anything: Office documents, PDF, pictures, audio, video and books.</p><img loading="lazy" src="res/player.webp" width="924" height="548" alt="The audio player of the preview"></div>
-      <div class="card s2 rise"><div class="big grad">1–2 ms</div><h3>Speed</h3><p>Folders load in the background, so the window never waits for the disk: 10,000 files are drawn in 1–2 ms.</p></div>
-      <div class="card s2 rise"><div class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd></div><h3>Navigation</h3><p>Up to four panels with their own tabs, and a command palette that reaches every command.</p></div>
-      <div class="card s3 rise"><div class="big grad"><span data-count="160">160</span>+</div><h3>Customization</h3><p>Searchable settings, and every shortcut can be changed.</p><div class="chips"><span>Six color schemes</span><span>Vim keys</span><span>A view per folder</span></div></div>
-      <div class="card s3 rise"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.500-7-5-7-10V6z"/><path d="M9 12l2.200 2.200L15.500 10"/></svg></div><h3>Safe copying</h3><p>Designed not to leave half-written files, even after a crash.</p></div>
-      <div class="card s6 rise"><h3>Tools included</h3><p>Tools that usually need separate programs.</p><div class="chips"><span>Batch rename</span><span>Duplicate finder</span><span>Folder comparison</span><span>Checksums</span><span>PDF tools</span><span>Converters</span><span>Archives</span><span>Audio tags</span></div></div>
+      <div class="card s2 rise"><div class="big grad">1–2 ms</div><h3>Speed</h3><p>Folders load in the background, so the window never waits for the disk: 10,000 files are drawn in 1–2 ms.</p><div class="mini ml" aria-hidden="true"><div class="ml-skel"><b style="width:70%"></b><b style="width:55%"></b><b style="width:80%"></b><b style="width:62%"></b></div><div class="ml-rows"></div><span class="ml-badge">10,000 files · 1–2 ms</span></div></div>
+      <div class="card s2 rise"><div class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd></div><h3>Navigation</h3><p>Up to four panels with their own tabs, and a command palette that reaches every command.</p><div class="mini mp" aria-hidden="true"><div class="mp-in"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span class="mp-q"></span><i class="caret"></i></div><ul class="mp-list"></ul></div></div>
+      <div class="card s3 rise"><div class="big grad"><span data-count="160">160</span>+</div><h3>Customization</h3><p>Searchable settings, and every shortcut can be changed.</p><div class="chips"><span>25 color schemes</span><span>Vim keys</span><span>A view per folder</span></div><div class="mini mt" aria-hidden="true"><div class="mt-shot"><img alt="" decoding="async" loading="lazy"><img class="off" alt="" decoding="async" loading="lazy"></div><div><span class="mt-name"></span><span class="mt-kind"></span><div class="mt-dots"></div></div></div></div>
+      <div class="card s3 rise"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.500-7-5-7-10V6z"/><path d="M9 12l2.200 2.200L15.500 10"/></svg></div><h3>Safe copying</h3><p>Designed not to leave half-written files, even after a crash.</p><div class="eng" id="eng" aria-hidden="true"><div class="eng-file src"><div class="eng-doc"></div><span class="eng-name">holiday.mp4</span><span class="eng-tag">source</span></div><div class="eng-pipe"><div class="eng-tube"><i></i><i></i><i></i><i></i><i></i></div><span class="eng-say">Ready</span></div><div class="eng-file dst"><div class="eng-doc"><div class="eng-fill"></div></div><span class="eng-name">holiday.mp4</span><span class="eng-tag">copy</span></div></div><ol class="steps" id="steps"><li class="on">Checks the free space first</li><li class="on">Writes a temporary file</li><li class="on">Flushes it to the disk</li><li class="on">Gives it its real name</li></ol></div>
+      <div class="card s6 rise"><h3>Tools included</h3><p>Tools that usually need separate programs.</p><div class="chips tools"><span style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Batch rename</span><span style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>Duplicate finder</span><span style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M10 9h4M14 15h-4"/></svg>Folder comparison</span><span style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/></svg>Checksums</span><span style="--i:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>PDF tools</span><span style="--i:5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg>Converters</span><span style="--i:6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11a1 1 0 01-1 1H5a1 1 0 01-1-1zM3 4h18v4H3zM10 12h4"/></svg>Archives</span><span style="--i:7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Audio tags</span></div></div>
     </div>
   </section>
 
@@ -263,7 +344,7 @@ h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
 <details><summary>Find and organize <span>8</span></summary><dl><div><dt>Search</dt><dd>Names or the text inside files, Office documents included. Results as they are found.</dd></div><div><dt>Query syntax</dt><dd><code>ext:pdf size:&gt;10MB modified:&lt;7d tag:work</code>, with suggestions.</dd></div><div><dt>Advanced search</dt><dd>A simple form that builds the query for you, regular expressions included. Save searches.</dd></div><div><dt>Tags</dt><dd>Colors and words, kept even when files are renamed or moved.</dd></div><div><dt>Workspaces</dt><dd>Collect files from anywhere into one virtual folder.</dd></div><div><dt>Comments</dt><dd>A note on any file or folder, in its own column.</dd></div><div><dt>Folder colors</dt><dd>Ten colors or your own, plus 40 glyphs on the folder.</dd></div><div><dt>Folder contents</dt><dd>Big folder icons show what they hold, photos included.</dd></div></dl></details>
 <details><summary>File operations <span>14</span></summary><dl><div><dt>Undo / Redo</dt><dd>Rename, move, copy, create and delete, all undoable.</dd></div><div><dt>Batch rename</dt><dd>15 kinds of steps, EXIF and regex, a live preview and templates.</dd></div><div><dt>Advanced paste</dt><dd>Paste only newer, only changed, or verified.</dd></div><div><dt>Edit dates</dt><dd>Change created, modified and accessed dates of many files at once.</dd></div><div><dt>Drag &amp; drop</dt><dd>Between panels, tabs, the sidebar and other programs.</dd></div><div><dt>Context menu</dt><dd>Searchable, with pinned commands. Three styles, Windows 11 included.</dd></div><div><dt>Recycle Bin</dt><dd>Browse it, restore files, see where they came from.</dd></div><div><dt>Clean up</dt><dd>Find and remove empty files and folders.</dd></div><div><dt>Unlock file</dt><dd>See which program holds a file, and close it.</dd></div><div><dt>Checksums</dt><dd>MD5, SHA-1, SHA-256, SHA-384, SHA-512, CRC-32, xxHash64. Create and verify.</dd></div><div><dt>Split &amp; join</dt><dd>Cut big files into parts and put them back together.</dd></div><div><dt>Print list</dt><dd>A folder's contents to the printer, PDF, Excel, CSV or HTML.</dd></div><div><dt>Text statistics</dt><dd>Lines, words, encoding and line endings of many text files at once.</dd></div><div><dt>Passwords</dt><dd>Remember the password of an archive or a PDF and it opens by itself next time. A lock on protected files; remove a PDF password you know.</dd></div></dl></details>
 <details><summary>Convert <span>6</span></summary><dl><div><dt>Pictures</dt><dd>Resize, and convert to JPEG, PNG, BMP, TIFF, GIF or ICO.</dd></div><div><dt>To PDF</dt><dd>Pictures or text files into PDF.</dd></div><div><dt>From PDF</dt><dd>PDF to Word, Excel, text, PNG or JPEG.</dd></div><div><dt>Audio</dt><dd>To WAV, FLAC, MP3 or M4A. Change the volume.</dd></div><div><dt>Text</dt><dd>Line endings, encodings, Base64.</dd></div><div><dt>Data</dt><dd>CSV, TSV, JSON and Markdown tables. SRT ↔ VTT subtitles.</dd></div></dl></details>
-<details><summary>Customization <span>10</span></summary><dl><div><dt>Themes</dt><dd>Six color schemes, light and dark, following Windows.</dd></div><div><dt>Icon styles</dt><dd>Nine toolbar icon styles.</dd></div><div><dt>Settings</dt><dd>Over 160 options, all searchable.</dd></div><div><dt>Profiles</dt><dd>Save, load and share your whole setup.</dd></div><div><dt>Keyboard first</dt><dd>Vim keys, type to filter, every command with a key.</dd></div><div><dt>Explorer menu</dt><dd>"Open in Vixhor" in the File Explorer menu (optional).</dd></div><div><dt>Instead of Explorer</dt><dd>Optional: Vixhor opens the folders that other programs open, and Win+E.</dd></div><div><dt>Backup</dt><dd>Your tags, comments, workspaces, settings and shortcuts in one file, by hand or automatically.</dd></div><div><dt>Frosted glass</dt><dd>Windows and menus that blur what is behind them.</dd></div><div><dt>Shortcuts and tips</dt><dd>A window with every key and what is special about the program, searchable.</dd></div></dl></details>
+<details><summary>Customization <span>10</span></summary><dl><div><dt>Themes</dt><dd>25 color schemes, 13 dark and 12 light, following Windows.</dd></div><div><dt>Icon styles</dt><dd>Nine toolbar icon styles.</dd></div><div><dt>Settings</dt><dd>Over 160 options, all searchable.</dd></div><div><dt>Profiles</dt><dd>Save, load and share your whole setup.</dd></div><div><dt>Keyboard first</dt><dd>Vim keys, type to filter, every command with a key.</dd></div><div><dt>Explorer menu</dt><dd>"Open in Vixhor" in the File Explorer menu (optional).</dd></div><div><dt>Instead of Explorer</dt><dd>Optional: Vixhor opens the folders that other programs open, and Win+E.</dd></div><div><dt>Backup</dt><dd>Your tags, comments, workspaces, settings and shortcuts in one file, by hand or automatically.</dd></div><div><dt>Frosted glass</dt><dd>Windows and menus that blur what is behind them.</dd></div><div><dt>Shortcuts and tips</dt><dd>A window with every key and what is special about the program, searchable.</dd></div></dl></details>
   </section>
 
   <section id="speed">
@@ -421,6 +502,121 @@ var lessMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   }, { threshold: 0.6 });
   io.observe(race);
   again.onclick = run;
+})();
+
+/* the live pictures of the bento cards run only while they can be seen */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var loops = [];
+  function watch(el, start, stop) {
+    new IntersectionObserver(function (list) { list[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(el);
+  }
+
+  /* Speed: a folder opens and all its files are there at once; once when it is first seen, again when the pointer comes over the card */
+  var ml = document.querySelector('.ml'), rows = ml.querySelector('.ml-rows'), html = '';
+  var kinds = ['jpg', 'pdf', 'docx', 'mp3', 'txt', 'png', 'xlsx', 'zip'];
+  for (var i = 0; i < 6; i++) {
+    var k = kinds[(i * 5 + 3) % kinds.length], num = ('0000' + (i * 833 + 17)).slice(-5);
+    html += '<div><i></i>file_' + num + '.' + k + '<span>' + ((i * 37) % 900 + 12) + ' KB</span></div>';
+  }
+  rows.innerHTML = html;
+  var mlBusy = false;
+  function mlOpen() {
+    if (mlBusy) return;
+    mlBusy = true; ml.classList.add('loading');
+    setTimeout(function () { ml.classList.remove('loading'); mlBusy = false; }, 700);
+  }
+  if (!lessMotion) {
+    ml.classList.add('loading');
+    var mlSeen = new IntersectionObserver(function (list) {
+      if (list[0].isIntersecting) { mlSeen.disconnect(); setTimeout(function () { ml.classList.remove('loading'); }, 600); }
+    }, { threshold: 0.6 });
+    mlSeen.observe(ml);
+    ml.closest('.card').addEventListener('pointerenter', mlOpen);
+  }
+
+  /* Navigation: the palette opens with Ctrl+Shift+P, "ren" is typed and the list follows */
+  var COMMANDS = ['Open in new tab', 'Copy files to next panel', 'Compare and synchronize folders', 'Convert pictures',
+                  'Rename', 'Batch rename', 'Rename selected in sequence', 'Rename workspace'];
+  var mp = document.querySelector('.mp'), q = mp.querySelector('.mp-q'), list = mp.querySelector('.mp-list');
+  var kbds = mp.closest('.card').querySelectorAll('.keys kbd');
+  function show(query, sel) {
+    var hits = COMMANDS.filter(function (c) { return c.toLowerCase().indexOf(query) >= 0; }).slice(0, 4);
+    q.innerHTML = query ? query : '<span class="ph">Type a command</span>';
+    list.innerHTML = hits.map(function (c, i) {
+      var at = c.toLowerCase().indexOf(query), label = query ? c.slice(0, at) + '<mark>' + c.slice(at, at + query.length) + '</mark>' + c.slice(at + query.length) : c;
+      return '<li' + (i === sel ? ' class="sel"' : '') + '>' + label + '</li>';
+    }).join('');
+  }
+  var STEPS = [[0, function () { show('', 0); }], [500, function () { [].forEach.call(kbds, function (k) { k.classList.add('down'); }); }],
+               [850, function () { [].forEach.call(kbds, function (k) { k.classList.remove('down'); }); }],
+               [1500, function () { show('r', 0); }], [1750, function () { show('re', 0); }], [2000, function () { show('ren', 0); }],
+               [2900, function () { show('ren', 1); }], [4800, function () { show('', 0); }]];
+  var mpTimers = [], mpLoop = null;
+  function mpRun() { STEPS.forEach(function (st) { mpTimers.push(setTimeout(st[1], st[0])); }); }
+  function mpStart() { if (mpLoop) return; mpRun(); mpLoop = setInterval(mpRun, 5600); }
+  function mpStop() { clearInterval(mpLoop); mpLoop = null; mpTimers.forEach(clearTimeout); mpTimers = []; }
+  show(lessMotion ? 'ren' : '', lessMotion ? 1 : 0);
+  if (!lessMotion) watch(mp, mpStart, mpStop);
+
+  /* Customization: Vixhor itself in its 25 color schemes (captures in res/schemes, colors of the dots from src/scheme.c), one after another; a dot picks one */
+  var SCHEMES = [
+    ['Graphite',1,'1B1C1F','232428','1F2023','E6E7EA','A2A5AD','5B8DEF'], ['Onyx',1,'111216','15161A','1B1C21','E3E4E8','91949E','5B8DEF'],
+    ['Midnight',1,'0A1020','111A2F','0E1628','DCE5F3','8E9DB8','38B6F0'], ['Dusk',1,'16171F','1A1B25','1D1E2A','E4E2EE','A3A2B8','D69AA8'],
+    ['Cocoa',1,'1A1517','221B1E','1F191B','EDE3E1','B1A19F','7FC2B0'], ['Ink',1,'101219','13161E','161921','ECE6D8','ABA698','86A9DD'],
+    ['Heather',1,'19181C','201E23','1D1C20','E7E4EA','A9A4AF','AB9EDA'], ['Basalt',1,'161718','1C1D1E','1A1B1C','E3E2DF','A5A39E','C98B6B'],
+    ['Smoke',1,'181716','1E1D1B','1B1A19','E8E5E0','A9A59E','8DBBD8'], ['Tuff',1,'171818','1D1E1E','1B1C1C','E2E3E0','A3A5A1','6FAAB0'],
+    ['Flint',1,'181716','1E1D1B','1B1A19','ECE6D8','ABA698','86A9DD'], ['Beacon',1,'000000','000000','000000','FFFFFF','E6E6E6','FFD400'],
+    ['Signal',1,'000000','000000','000000','FFFFFF','E6E6E6','00E5FF'], ['Pearl',0,'E8EAEE','F1F2F5','FFFFFF','1D1F25','676C79','2F6FEB'],
+    ['Linen',0,'E9E1D4','F3EDE3','FCF9F3','2B241C','76695A','B4612A'], ['Blossom',0,'EEDFE4','F6EBEF','FDF8FA','2A1C22','76606A','B23A68'],
+    ['Lilac',0,'E4E1F0','EEECF7','FBFAFE','211E2E','666079','6A4FD0'], ['Oat',0,'E4DDD0','ECE6DB','F8F4ED','2E2A24','6F675B','4D6A8F'],
+    ['Fog',0,'DDE1E4','E6E8EA','F7F8F9','22262A','5F666D','B5532E'], ['Apricot',0,'EEE0D4','F4E9DF','FDF8F3','33261E','76645A','22747A'],
+    ['Chalk',0,'E3E3DE','ECECE8','FAFAF7','22231F','63645D','2F5D4A'], ['Wheat',0,'E7DEC6','F0E9D6','FBF8EF','2D2A20','6E685A','4A4F9A'],
+    ['Clay',0,'E6D8CF','EFE4DD','FBF6F3','2E2420','6F6059','2E4A6E'], ['Slate',0,'D7DAE1','E2E5EB','F6F7FA','1F232B','5D636F','B04E6A'],
+    ['Daylight',0,'FFFFFF','FFFFFF','FFFFFF','000000','1F1F1F','0037B3']];
+  var mt = document.querySelector('.mt'), dots = mt.querySelector('.mt-dots'), cur = 2, mtLoop = null, picked = false;
+  function dot(sc, i) { return '<button type="button" tabindex="-1" data-i="' + i + '" style="--a:#' + sc[4] + ';--b:#' + sc[7] + '" title="' + sc[0] + '"></button>'; }
+  dots.innerHTML = [1, 0].map(function (dark) {
+    return '<div><small>' + (dark ? 'Dark' : 'Light') + '</small>' + SCHEMES.map(function (sc, i) { return sc[1] === dark ? dot(sc, i) : ''; }).join('') + '</div>';
+  }).join('');
+  var dotList = dots.querySelectorAll('button');
+  var shots = mt.querySelectorAll('.mt-shot img'), front = 0;
+  function file(i) { return 'res/schemes/' + ('0' + i).slice(-2) + '-' + SCHEMES[i][0].toLowerCase() + '.webp'; }
+  function paint(i) {
+    var sc = SCHEMES[i], back = shots[1 - front];
+    cur = i;
+    back.onload = function () { back.classList.remove('off'); shots[front].classList.add('off'); front = 1 - front; };
+    back.alt = 'Vixhor in the ' + sc[0] + ' color scheme';
+    back.src = file(i);
+    mt.querySelector('.mt-name').textContent = sc[0];
+    mt.querySelector('.mt-kind').textContent = sc[1] ? 'dark' : 'light';
+    [].forEach.call(dotList, function (d) { d.setAttribute('aria-pressed', +d.dataset.i === i); });
+  }
+  var preloaded = false;
+  function preload() { if (preloaded) return; preloaded = true; SCHEMES.forEach(function (sc, i) { new Image().src = file(i); }); }
+  [].forEach.call(dotList, function (d) { d.onclick = function () { picked = true; mtStop(); paint(+d.dataset.i); }; });
+  function mtStart() { preload(); if (mtLoop || picked) return; mtLoop = setInterval(function () { paint((cur + 1) % SCHEMES.length); }, 1400); }
+  function mtStop() { clearInterval(mtLoop); mtLoop = null; }
+  paint(cur);
+  if (!lessMotion) watch(mt, mtStart, mtStop);
+
+  /* Safe copying: the copy engine at work (src/copyengine.cpp), with its four steps; once each time the card comes into view */
+  var eng = document.getElementById('eng'), say = eng.querySelector('.eng-say'), dtag = eng.querySelector('.dst .eng-tag');
+  var steps = document.getElementById('steps').children, sOn = false, sTimers = [];
+  function engState(cls, words, tag) { eng.className = 'eng ' + cls; say.textContent = words; dtag.textContent = tag; }
+  function stepState(now) {   /* steps before "now" are done, "now" is running */
+    [].forEach.call(steps, function (li, i) { li.className = i < now ? 'on' : i === now ? 'now' : ''; });
+  }
+  var TIMELINE = [
+    [0, function () { stepState(-1); engState('', 'Ready', 'copy'); }],
+    [300, function () { stepState(0); engState('', 'Is there room for it?', 'copy'); }],
+    [1100, function () { stepState(1); engState('copying', 'Read \u2192 write, in pieces', 'temporary'); }],
+    [3100, function () { stepState(2); engState('flush', 'Flushed to the disk', 'temporary'); }],
+    [3900, function () { stepState(3); engState('flush', 'Renamed', 'temporary'); }],
+    [4400, function () { stepState(4); engState('done', 'Copied: nothing half-written', '\u2713 real name'); }]];
+  function sStart() { if (sOn) return; sOn = true; TIMELINE.forEach(function (t) { sTimers.push(setTimeout(t[1], t[0])); }); }
+  function sStop() { sOn = false; sTimers.forEach(clearTimeout); sTimers = []; TIMELINE[TIMELINE.length - 1][1](); }
+  if (lessMotion) sStop(); else watch(eng, sStart, sStop);
 })();
 
 /* numbers count up the first time they are seen */
