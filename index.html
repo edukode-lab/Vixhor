@@ -78,6 +78,35 @@ header .btn{padding:7px 18px;font-size:14.5px}
 .pal-foot .btn{padding:6px 16px;font-size:13px}
 .pal-foot .btn[hidden]{display:none}
 
+/* Vixhor vs File Explorer */
+.cmp{max-width:900px;margin:0 auto;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.cmp .r{display:grid;grid-template-columns:1fr 150px 190px;align-items:center;gap:10px;min-height:52px;padding:6px 22px;border-top:1px solid var(--line)}
+.cmp .r:first-child{border-top:0}
+.cmp .r>span:not(:first-child){text-align:center}
+.cmp .h{min-height:58px;font-weight:700;background:rgba(255,255,255,.03)}
+.cmp .h span{display:flex;align-items:center;justify-content:center;gap:8px}
+.cmp .h img{width:20px}
+.cmp .f{color:#c9d4ee}
+.cmp .y{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0;border-radius:99px;background:rgba(82,214,238,.16);color:var(--cyan);font-weight:800;font-size:14px;line-height:1}
+.cmp .y.w{padding:0 10px;font-size:13.5px}
+.cmp .n{color:#4f5d7e;font-size:20px;line-height:1}
+.cmp .n small,.cmp .t{display:block;font-size:13px;line-height:1.3;color:var(--soft)}
+.cmp .n small{color:#6c7ba0;margin-top:2px}
+.cmp .p{display:inline-block;font-style:normal;font-size:13px;line-height:1.3;color:#e8b45a}
+.cmp .x{display:none}
+.cmp .g{min-height:0;padding-top:16px;padding-bottom:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);background:rgba(255,255,255,.02)}
+.cmp .g span{text-align:left!important}
+.cmp.all .x{display:grid;animation:in .35s ease}
+.cmp .more{display:flex;justify-content:center;padding:14px;border-top:1px solid var(--line)}
+.cmp .more .btn{padding:9px 22px;font-size:14.5px}
+.cmp-foot{text-align:center;color:#6c7ba0;font-size:12.5px;margin-top:12px}
+@media(max-width:600px){.cmp .r{grid-template-columns:1fr 64px 92px;gap:8px;padding:8px 14px;font-size:14.5px}.cmp .h .lbl{display:none}.cmp .y.w{padding:0 6px;font-size:12px}.cmp .p br{display:none}.cmp .p{font-size:12.5px}}
+
+/* download: the two buttons at the same height, whatever the length of the texts above them */
+#download .card{display:flex;flex-direction:column;align-items:flex-start}
+#download .card>p:first-of-type{flex:1}
+#download .card .hash{align-self:stretch}
+
 /* hero */
 .hero{position:relative;text-align:center;padding:150px 0 0}
 .hero::before{content:"";position:absolute;inset:0 0 -80px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 20%,#000,transparent 75%);mask-image:radial-gradient(ellipse 70% 55% at 50% 20%,#000,transparent 75%)}
@@ -221,6 +250,21 @@ footer{border-top:1px solid var(--line);margin-top:96px;padding:34px 0 44px;colo
 .mt-shot{position:relative;aspect-ratio:720/448;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0b1020}
 .mt-shot img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .45s}
 .mt-shot img.off{opacity:0}
+.mt-shot{cursor:zoom-in}
+.mt-shot::after{content:"";position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(6,10,20,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eef3ff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4M11 8v6M8 11h6'/%3E%3C/svg%3E") center/18px no-repeat;opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s}
+.mt-shot:hover::after,.mt-shot:focus-visible::after{opacity:1;transform:none}
+.mt-shot:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+#lb{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 72px;background:rgba(3,6,14,.88);backdrop-filter:blur(6px)}
+#lb.open{display:flex;animation:palIn .18s ease-out}
+#lb img{max-width:100%;max-height:calc(100vh - 120px);width:auto;height:auto;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.7);transition:opacity .25s}
+#lb img.wait{opacity:.35}
+.lb-cap{display:flex;align-items:baseline;gap:10px;color:var(--soft);font-size:14px}
+.lb-cap b{color:var(--text);font-size:17px}
+#lb button{position:absolute;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(13,20,38,.8);color:var(--text);cursor:pointer;transition:border-color .2s,background .2s}
+#lb button:hover{border-color:var(--cyan);background:rgba(63,127,232,.25)}
+#lb button svg{width:20px;height:20px}
+.lb-prev{left:14px;top:50%;margin-top:-23px}.lb-next{right:14px;top:50%;margin-top:-23px}.lb-x{right:14px;top:14px}
+@media(max-width:600px){#lb{padding:16px 10px 80px}.lb-prev,.lb-next{top:auto;bottom:16px;margin:0}.lb-prev{left:calc(50% - 56px)}.lb-next{right:calc(50% - 56px)}}
 .mt-name{font-weight:700;font-size:15px}
 .mt-kind{color:var(--soft);font-size:13px;margin-left:6px}
 .mt-dots{margin-top:8px;display:grid;gap:6px}
@@ -327,7 +371,7 @@ h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
       <div class="card tall s4 rise"><div class="keys"><kbd style="min-width:150px">Space</kbd></div><h3>Preview</h3><p>Press Space to preview almost anything: Office documents, PDF, pictures, audio, video and books.</p><img loading="lazy" src="res/player.webp" width="924" height="548" alt="The audio player of the preview"></div>
       <div class="card s2 rise"><div class="big grad">1–2 ms</div><h3>Speed</h3><p>Folders load in the background, so the window never waits for the disk: 10,000 files are drawn in 1–2 ms.</p><div class="mini ml" aria-hidden="true"><div class="ml-skel"><b style="width:70%"></b><b style="width:55%"></b><b style="width:80%"></b><b style="width:62%"></b></div><div class="ml-rows"></div><span class="ml-badge">10,000 files · 1–2 ms</span></div></div>
       <div class="card s2 rise"><div class="keys"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd></div><h3>Navigation</h3><p>Up to four panels with their own tabs, and a command palette that reaches every command.</p><div class="mini mp" aria-hidden="true"><div class="mp-in"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span class="mp-q"></span><i class="caret"></i></div><ul class="mp-list"></ul></div></div>
-      <div class="card s3 rise"><div class="big grad"><span data-count="160">160</span>+</div><h3>Customization</h3><p>Searchable settings, and every shortcut can be changed.</p><div class="chips"><span>25 color schemes</span><span>Vim keys</span><span>A view per folder</span></div><div class="mini mt" aria-hidden="true"><div class="mt-shot"><img alt="" decoding="async" loading="lazy"><img class="off" alt="" decoding="async" loading="lazy"></div><div><span class="mt-name"></span><span class="mt-kind"></span><div class="mt-dots"></div></div></div></div>
+      <div class="card s3 rise"><div class="big grad"><span data-count="160">160</span>+</div><h3>Customization</h3><p>Searchable settings, and every shortcut can be changed.</p><div class="chips"><span>25 color schemes</span><span>Vim keys</span><span>A view per folder</span></div><div class="mini mt" aria-hidden="true"><div class="mt-shot" role="button" tabindex="0" aria-label="See this color scheme larger"><img alt="" decoding="async" loading="lazy"><img class="off" alt="" decoding="async" loading="lazy"></div><div><span class="mt-name"></span><span class="mt-kind"></span><div class="mt-dots"></div></div></div></div>
       <div class="card s3 rise"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.500-7-5-7-10V6z"/><path d="M9 12l2.200 2.200L15.500 10"/></svg></div><h3>Safe copying</h3><p>Designed not to leave half-written files, even after a crash.</p><div class="eng" id="eng" aria-hidden="true"><div class="eng-file src"><div class="eng-doc"></div><span class="eng-name">holiday.mp4</span><span class="eng-tag">source</span></div><div class="eng-pipe"><div class="eng-tube"><i></i><i></i><i></i><i></i><i></i></div><span class="eng-say">Ready</span></div><div class="eng-file dst"><div class="eng-doc"><div class="eng-fill"></div></div><span class="eng-name">holiday.mp4</span><span class="eng-tag">copy</span></div></div><ol class="steps" id="steps"><li class="on">Checks the free space first</li><li class="on">Writes a temporary file</li><li class="on">Flushes it to the disk</li><li class="on">Gives it its real name</li></ol></div>
       <div class="card s6 rise"><h3>Tools included</h3><p>Tools that usually need separate programs.</p><div class="chips tools"><span style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Batch rename</span><span style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>Duplicate finder</span><span style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M10 9h4M14 15h-4"/></svg>Folder comparison</span><span style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/></svg>Checksums</span><span style="--i:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>PDF tools</span><span style="--i:5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg>Converters</span><span style="--i:6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11a1 1 0 01-1 1H5a1 1 0 01-1-1zM3 4h18v4H3zM10 12h4"/></svg>Archives</span><span style="--i:7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Audio tags</span></div></div>
     </div>
@@ -392,6 +436,55 @@ h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
     <p class="fine">"Windows" is the system's own copy function, the one File Explorer uses. Results depend on your disk, your antivirus and the files; these were measured on a single computer with an NVMe drive (December 2026).</p>
   </section>
 
+  <section id="compare" class="rise">
+    <p class="eyebrow">Compared</p>
+    <h2>Vixhor vs File Explorer</h2>
+    <p class="sub">What you get that File Explorer does not have.</p>
+    <div class="cmp" id="cmp">
+      <div class="r h"><span></span><span><img src="res/logo.svg" alt="">Vixhor</span><span>File Explorer</span></div>
+      <div class="r"><span class="f">Panels side by side in one window</span><span><b class="y w">Up to 4</b></span><span class="n">✕</span></div>
+      <div class="r"><span class="f">A command palette with every command</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r"><span class="f">Preview almost anything with Space</span><span><b class="y">✓</b></span><span><i class="p">Partly: preview pane, <br>some types</i></span></div>
+      <div class="r"><span class="f">Batch rename with rules</span><span><b class="y">✓</b></span><span><i class="p">Partly: one name <br>plus a number</i></span></div>
+      <div class="r"><span class="f">Compare and synchronize folders</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r"><span class="f">Find duplicates, even similar photos</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r"><span class="f">Copying many small files</span><span><b class="y w">About 3× faster</b></span><span class="t">the baseline</span></div>
+      <div class="r x g"><span>Browse and organize</span></div>
+      <div class="r x"><span class="f">Columns view, and a flat view of every file of every subfolder</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Real sizes of folders</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Tags that stay when files are renamed or moved</span><span><b class="y">✓</b></span><span><i class="p">Partly: some file types</i></span></div>
+      <div class="r x"><span class="f">A comment on any file or folder</span><span><b class="y">✓</b></span><span><i class="p">Partly: some file types</i></span></div>
+      <div class="r x"><span class="f">Folder colors and glyphs</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Workspaces: files from anywhere in one virtual folder</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Search names and contents with regular expressions</span><span><b class="y">✓</b></span><span><i class="p">Partly: search <br>without them</i></span></div>
+      <div class="r x g"><span>Files and drives</span></div>
+      <div class="r x"><span class="f">Paste only newer, only changed, or verified</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Change the dates of many files at once</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Find and remove empty files and folders</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">See which program holds a file, and close it</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Smart eject: shows which program is holding a drive</span><span><b class="y">✓</b></span><span class="n">✕<small>only "in use"</small></span></div>
+      <div class="r x"><span class="f">Checksums: MD5, SHA-256 and more</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Split big files into parts and join them</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Print a folder’s list, or save it as PDF, Excel or CSV</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Format FAT32 above 32 GB</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Paste text or a picture from the clipboard as a file</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Remember the passwords of archives and PDF files</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x g"><span>Tools</span></div>
+      <div class="r x"><span class="f">Convert pictures, audio, PDF and data</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">PDF tools: merge, split, rotate, PDF to Word</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">7z archives with an AES-256 password</span><span><b class="y">✓</b></span><span><i class="p">Partly: ZIP and 7z, <br>no password</i></span></div>
+      <div class="r x"><span class="f">Identify songs by their sound, find covers online</span><span><b class="y">✓</b></span><span><i class="p">Partly: edit a few tags</i></span></div>
+      <div class="r x g"><span>Your way</span></div>
+      <div class="r x"><span class="f">Change any shortcut, Vim keys</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">A context menu you can search, resize and pin commands in</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Color schemes</span><span class="t">25</span><span class="t">Light and dark</span></div>
+      <div class="r x"><span class="f">Over 160 searchable settings, profiles to share them</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Back up your tags, comments and settings in one file</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="more"><button class="btn" type="button" id="cmpMore" aria-expanded="false" aria-controls="cmp">See all 34 differences</button></div>
+    </div>
+    <p class="cmp-foot">File Explorer of Windows 11, as of December 2026.</p>
+  </section>
+
   <section id="download">
     <div class="panel rise">
       <p class="eyebrow">Get it</p>
@@ -451,6 +544,7 @@ h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
   </section>
 </div>
 
+<div id="lb" role="dialog" aria-modal="true" aria-label="Color scheme, large"><img alt="" decoding="async"><p class="lb-cap"><b></b><span></span></p><button class="lb-prev" type="button" aria-label="Previous color scheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="lb-next" type="button" aria-label="Next color scheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="lb-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div id="pal" role="dialog" aria-modal="true" aria-label="Command palette"><div class="pal-box"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="palQ" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command" role="combobox" aria-expanded="true" aria-controls="palList"><kbd>Esc</kbd></div><ul class="pal-list" id="palList" role="listbox"></ul><div class="pal-foot"><p id="palSay"></p><a class="btn main" id="palGet" href="#download" hidden>Download</a></div></div></div>
 <footer><div class="wrap">© 2026 Eduardo Tovar Luque (edukode) · <a href="https://github.com/edukode-lab/Vixhor" target="_blank" rel="noopener">GitHub</a></div></footer>
 
@@ -632,6 +726,31 @@ var lessMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function mtStop() { clearInterval(mtLoop); mtLoop = null; }
   paint(cur);
   if (!lessMotion) watch(mt, mtStart, mtStop);
+  /* a click on the capture shows it large (res/schemes/full); arrows go through the schemes, and the card follows */
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbBack = null;
+  function lbShow(i) {
+    i = (i + SCHEMES.length) % SCHEMES.length; paint(i);
+    var sc = SCHEMES[i]; lbImg.classList.add('wait');
+    lbImg.onload = function () { lbImg.classList.remove('wait'); };
+    lbImg.src = file(i).replace('res/schemes/', 'res/schemes/full/'); lbImg.alt = 'Vixhor in the ' + sc[0] + ' color scheme';
+    lb.querySelector('.lb-cap b').textContent = sc[0];
+    lb.querySelector('.lb-cap span').textContent = (sc[1] ? 'dark' : 'light') + ' · ' + (i + 1) + ' of ' + SCHEMES.length;
+  }
+  function lbOpen() { picked = true; mtStop(); lbBack = document.activeElement; lb.classList.add('open'); lbShow(cur); lb.querySelector('.lb-x').focus(); }
+  function lbClose() { lb.classList.remove('open'); if (lbBack && lbBack.focus) lbBack.focus(); }
+  var shotBox = mt.querySelector('.mt-shot');
+  shotBox.addEventListener('click', lbOpen);
+  shotBox.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lbOpen(); } });
+  lb.querySelector('.lb-prev').onclick = function () { lbShow(cur - 1); };
+  lb.querySelector('.lb-next').onclick = function () { lbShow(cur + 1); };
+  lb.querySelector('.lb-x').onclick = lbClose;
+  lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); lbClose(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); lbShow(cur - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); lbShow(cur + 1); }
+  });
 
   /* Safe copying: the copy engine at work (src/copyengine.cpp), with its four steps; once each time the card comes into view */
   var eng = document.getElementById('eng'), say = eng.querySelector('.eng-say'), dtag = eng.querySelector('.dst .eng-tag');
@@ -673,7 +792,7 @@ if (!lessMotion && 'IntersectionObserver' in window) {
    taken by a script), the first group jumps around the page. */
 (function () {
   var CMDS = [["Open",["Enter"]],["Open in new tab",["Ctrl","Enter"]],["Open in right split",["Ctrl","Shift","Enter"]],["Open in new window",["Shift","Enter"]],["Copy",["Ctrl","C"]],["Cut",["Ctrl","X"]],["Paste",["Ctrl","V"]],["Copy files to next panel",["Ctrl","F6"]],["Move files to next panel",["Shift","F6"]],["Move to Recycle Bin",["Del"]],["Delete permanently",["Shift","Del"]],["Duplicate",["Ctrl","D"]],["Rename",["F2"]],["Properties",["Alt","Enter"]],["Copy as path",["Ctrl","Alt","C"]],["Create folder",["Ctrl","Shift","N"]],["Create file",["Ctrl","Alt","N"]],["Open address bar",["Ctrl","L"]],["Filter",["Ctrl","F"]],["Search in subfolders",["Ctrl","Shift","F"]],["Refresh",["Ctrl","R"]],["Back to folder",["Alt","←"]],["Forward to folder",["Alt","→"]],["Up to folder",["Alt","↑"]],["View details",["Ctrl","Shift","1"]],["View list",["Ctrl","Shift","2"]],["View medium icons",["Ctrl","Shift","3"]],["View large icons",["Ctrl","Shift","4"]],["View XL icons",["Ctrl","Shift","5"]],["Sort by name",["Alt","1"]],["Sort by date modified",["Alt","2"]],["Sort by type",["Alt","3"]],["Sort by size",["Alt","4"]],["Sort by date created",[]],["Clear grouping",[]],["Group by name",[]],["Group by type",[]],["Group by date modified",[]],["Group by size",[]],["Collapse all groups",[]],["Expand all groups",[]],["Quick View",["Space"]],["Toggle Quick View",["Ctrl","I"]],["Split right",["Ctrl","E"]],["Close panel",["Ctrl","Shift","W"]],["Select next panel",["Ctrl","Shift","→"]],["Select previous panel",["Ctrl","Shift","←"]],["Even all panels",[]],["New tab",["Ctrl","T"]],["Duplicate tab",["Ctrl","Shift","D"]],["Close tab",["Ctrl","W"]],["Close other tabs",[]],["Reopen closed tab",["Ctrl","Shift","T"]],["Select next tab",["Ctrl","Tab"]],["Select previous tab",["Ctrl","Shift","Tab"]],["Select 1st tab",["Ctrl","1"]],["Select 2nd tab",["Ctrl","2"]],["Select 3rd tab",["Ctrl","3"]],["Select 4th tab",["Ctrl","4"]],["Select 5th tab",["Ctrl","5"]],["Select 6th tab",["Ctrl","6"]],["Select 7th tab",["Ctrl","7"]],["Select 8th tab",["Ctrl","8"]],["Select last tab",["Ctrl","9"]],["Shift tab left",["Ctrl","Shift","PgUp"]],["Shift tab right",["Ctrl","Shift","PgDn"]],["New window",["Ctrl","N"]],["Toggle folder bookmark",["Ctrl","B"]],["Toggle sidebar",["Ctrl","Shift","B"]],["Go to",["Ctrl","P"]],["Command palette",["Ctrl","Shift","P"]],["Settings",["Ctrl",","]],["Context menu",["Shift","F10"]],["Main menu",["Alt","M"]],["Zoom in",["Ctrl","+"]],["Zoom out",["Ctrl","−"]],["Reset font size",["Ctrl","0"]],["Toggle hidden files",["Ctrl","H"]],["Toggle file extensions",["Ctrl","Shift","X"]],["Select all",["Ctrl","A"]],["Cancel selection",[]],["Invert selection",["Ctrl","Shift","I"]],["Open File Explorer",["Ctrl","Shift","O"]],["Open terminal here",["Ctrl","`"]],["Show more options",[]],["Clear recents",[]],["Clear bookmarks",[]],["Toggle light/dark theme",["Ctrl","Shift","L"]],["About",[]],["Close window",[]],["Toggle show folders",["Ctrl","Alt","D"]],["Toggle show files",["Ctrl","Alt","F"]],["Paste shortcut",["Ctrl","Shift","V"]],["Copy as path (smart)",["Ctrl","Shift","C"]],["Copy relative path",["Ctrl","Shift","Alt","C"]],["Copy name",["Ctrl","Shift","Alt","N"]],["Copy containing path",["Ctrl","Shift","Alt","P"]],["Open containing path in tab",["Ctrl","Alt","Enter"]],["Open relative path",["Ctrl","Alt","O"]],["Add bookmark",["Ctrl","Alt","Q"]],["Remove bookmark",[]],["Install Explorer menu integration",[]],["Remove Explorer menu integration",[]],["New",["F7"]],["New text file",["Ctrl","Alt","T"]],["New Markdown file",["Ctrl","Alt","M"]],["New file with extension",["Ctrl","Shift","Alt","F"]],["New file from clipboard",[]],["Undo",["Ctrl","Z"]],["Redo",["Ctrl","Y"]],["Batch rename",["Ctrl","M"]],["Rename selected in sequence",["Shift","F2"]],["Columns",["Ctrl","Alt","H"]],["Move column left",["Shift","Alt","←"]],["Move column right",["Shift","Alt","→"]],["Size column to fit",[]],["Size all columns to fit",["Ctrl","Alt","0"]],["Close column",[]],["Restore default columns",["Ctrl","Alt","R"]],["Restore factory columns",[]],["File types",["Ctrl","Alt","Y"]],["Clear filters",["Ctrl","Alt","X"]],["Copy list of names",["Ctrl","Alt","L"]],["Copy list as tree",[]],["Copy list as CSV",[]],["Copy list as Markdown",[]],["Copy list as HTML",[]],["Export list",["Ctrl","Alt","S"]],["Print list",["Ctrl","Alt","P"]],["Select by pattern",["Ctrl","Alt","A"]],["Select all of same type",["Ctrl","Shift","Alt","A"]],["Open with",["Ctrl","Shift","Alt","O"]],["Run as admin",["Ctrl","Shift","Alt","Enter"]],["Create shortcut",["Ctrl","Alt","K"]],["Create symbolic link",["Ctrl","Shift","Alt","K"]],["Create hard link",["Ctrl","Shift","Alt","H"]],["Compress to ZIP",["Ctrl","Alt","Z"]],["Extract ZIP to folder",["Ctrl","Shift","Alt","E"]],["Extract ZIP here",["Ctrl","Shift","Alt","Z"]],["Recycle Bin",["Ctrl","Alt","B"]],["Restore from Recycle Bin",["Ctrl","Shift","Alt","R"]],["Empty Recycle Bin",[]],["Save columns as default",[]],["View tree",["Ctrl","Shift","6"]],["View columns",["Ctrl","Shift","7"]],["Toggle flat view (all files of subfolders)",["Ctrl","Shift","8"]],["Open in tree",["Num +"]],["Close in tree",["Num −"]],["Open all in tree",["Num *"]],["Close all in tree",["Shift","Num −"]],["Set keyboard shortcut",[]],["Reset keyboard shortcuts",[]],["Open terminal here as admin",[]],["Open in terminal",[]],["Open in terminal as admin",[]],["Print list of this folder",[]],["Print list of selection",[]],["Cycle context menu style",[]],["Set flat view exclusions",[]],["Paste only newer",[]],["Paste if size or date differ",[]],["Paste and verify",[]],["Advanced paste",["Ctrl","Alt","V"]],["Swap panels",["Ctrl","Shift","S"]],["Toggle panel grid",[]],["Toggle extra sidebar",[]],["Toggle mini tree",[]],["Set tree path tracing color",[]],["Pin tab",[]],["Lock tab",[]],["Copy tab path",[]],["Tab properties",[]],["Unlock file",[]],["Calculate MD5",[]],["Calculate SHA-256",[]],["Verify checksum from clipboard",[]],["Create .md5 file",[]],["Create .sha256 file",[]],["Verify checksum file",[]],["Split file into parts",[]],["Join file parts",[]],["Toggle tag: Red",["Ctrl","Alt","1"]],["Toggle tag: Orange",["Ctrl","Alt","2"]],["Toggle tag: Yellow",["Ctrl","Alt","3"]],["Toggle tag: Green",["Ctrl","Alt","4"]],["Toggle tag: Blue",["Ctrl","Alt","5"]],["Toggle tag: Purple",["Ctrl","Alt","6"]],["Toggle tag: Gray",["Ctrl","Alt","7"]],["Tag items",["Ctrl","Alt","G"]],["New tag",[]],["Remove all tags",[]],["Show tagged items",[]],["Delete tag",[]],["Comments",[]],["New workspace",[]],["Add to workspace",["Ctrl","Alt","W"]],["Open workspace",["Ctrl","Alt","J"]],["Remove from workspace",[]],["Rename workspace",[]],["Delete workspace",[]],["Save search",[]],["Saved searches",["Ctrl","Alt","I"]],["Delete saved search",[]],["Search history",[]],["Clear search history",[]],["Search tabs",["Ctrl","Alt","U"]],["Search in file contents",["Ctrl","Shift","G"]],["Find in Quick View text",["Ctrl","Alt","E"]],["Next match in Quick View",["F3"]],["Previous match in Quick View",["Shift","F3"]],["Refresh tags and workspaces",[]],["Calculate SHA-1",[]],["Calculate CRC-32",[]],["Calculate xxHash64",[]],["Compare and synchronize folders",[]],["Undo synchronization",[]],["Find duplicate files",[]],["Restore context menu entries to original places",[]],["Cycle Quick View location",["Shift","Space"]],["Toggle hex view in Quick View",[]],["Toggle file details in Quick View",[]],["Resize pictures to 50%",[]],["Resize pictures to 25%",[]],["Resize pictures to 1920 px",[]],["Resize pictures to 1280 px",[]],["Resize pictures to 800 px",[]],["Resize pictures",[]],["Convert pictures to JPEG",[]],["Convert pictures to PNG",[]],["Convert pictures to BMP",[]],["Convert pictures to TIFF",[]],["Convert pictures to GIF",[]],["Convert pictures",[]],["Pictures to PDF",[]],["Text to PDF",[]],["Merge PDFs",[]],["Extract PDF pages",[]],["Split PDF",[]],["Toggle system files",["Ctrl","Shift","H"]],["Toggle toolbar",[]],["Advanced search",[]],["Toolbar icons",[]],["Toggle folder tree",[]],["Toggle tree path tracing",[]],["Toggle sidebar bookmarks",[]],["Toggle sidebar recent",[]],["Toggle folder sizes",[]],["Toggle folder sizes on SSD",[]],["Toggle folder sizes on HDD",[]],["Toggle folder sizes on network",[]],["Toggle checkboxes",[]],["Toggle sidebar of this panel",["Ctrl","Shift","A"]],["Panel layouts",[]],["Text statistics",[]],["Count lines and characters in all files",[]],["Stop counting lines and characters",[]],["Toggle document thumbnails",[]],["Eject drive",[]],["Toggle full screen",["F11"]],["View XXL icons",[]],["Group by category",[]],["Pin view for all folders",[]],["Apply view to subfolders",[]],["Count DNA sequences in all files",[]],["Create .sha1 file",[]],["Create .sfv file",[]],["Create .xxh64 file",[]],["Format drive",[]],["Check drive",[]],["Disk Management",[]],["Pin name column",[]],["Compress to 7z",[]],["Compress to ZIP with password",[]],["Forget saved archive passwords",[]],["Compress",[]],["Extract",[]],["Test archive",[]],["Support Vixhor on Ko-fi",[]],["View tiles",[]],["Toggle details under icons",[]],["Shortcuts and tips",["F1"]],["Split down",["Ctrl","Shift","E"]],["Remove PDF password",[]],["Saved passwords",[]],["Clean up empty files and folders",[]],["Edit audio tags",[]],["Close tabs to the right",[]],["Convert to Unix line endings (LF)",[]],["Convert to Windows line endings (CRLF)",[]],["Convert to UTF-8",[]],["Convert to UTF-8 with BOM",[]],["Convert to UTF-16",[]],["Convert to ANSI",[]],["Encode as Base64",[]],["Decode Base64",[]],["Convert Markdown to text",[]],["Convert Markdown to HTML",[]],["Convert HTML to text",[]],["Convert CSV to TSV",[]],["Convert TSV to CSV",[]],["Convert CSV to JSON",[]],["Convert JSON to CSV",[]],["Indent JSON",[]],["Minify JSON",[]],["Convert CSV to Markdown table",[]],["Convert CSV to HTML table",[]],["Convert SRT to VTT",[]],["Convert VTT to SRT",[]],["Convert PDF to text",[]],["Convert PDF to PNG pictures",[]],["Convert PDF to JPEG pictures",[]],["Convert PDF to Word document",[]],["Convert PDF to Excel workbook",[]],["Convert document to text",[]],["Convert SVG to PNG picture",[]],["Convert picture to ICO icon",[]],["Overwrite original when converting (toggle)",[]],["Save settings profile",[]],["Load settings profile",[]],["Import settings profile",[]],["Convert audio to WAV",[]],["Convert audio to FLAC",[]],["Convert audio to MP3",[]],["Convert audio to M4A",[]],["Convert audio",[]],["Volume gain",[]],["Remove this tag from the selection",[]],["Move the files to the Recycle Bin",[]],["Toggle sidebar tags",[]],["Toggle sidebar workspaces",[]],["Toggle sidebar saved searches",[]],["Check for updates",[]],["Use Vixhor instead of File Explorer",[]],["Restore Windows (File Explorer opens folders)",[]],["Stop applying view to new subfolders",[]],["Use this folder as the template",[]],["Apply the template to this folder",[]],["Apply the template to this folder and its subfolders",[]],["Reset the template",[]],["Play or pause the sound in the preview",["Ctrl","Space"]],["Edit as administrator",[]],["Open with\\x2026 as administrator",[]],["Restart as administrator",[]],["Restart without administrator rights",[]],["Toggle light page in Quick View",[]],["Compress each to ZIP",[]],["Compress each to 7z",[]],["Calculate SHA-384",[]],["Calculate SHA-512",[]],["Create .sha384 file",[]],["Create .sha512 file",[]],["Back up Vixhor data",[]],["Restore Vixhor data",[]],["Automatic backup of Vixhor data",[]],["Number all items",[]],["Number files only",[]],["Toggle tag icons beside names",[]],["Toggle comment icons beside names",[]],["Remove all comments",[]]];
-  var PAGE = [['Download Vixhor', '#download'], ['Watch it work (videos)', '#videos'], ['Speed test', '#speed'], ['Features', '#features'],
+  var PAGE = [['Download Vixhor', '#download'], ['Watch it work (videos)', '#videos'], ['Speed test', '#speed'], ['Vixhor vs File Explorer', '#compare'], ['Features', '#features'],
               ['Every feature', '#all'], ['Privacy', '#privacy'], ['License', '#license'],
               ['GitHub', 'https://github.com/edukode-lab/Vixhor'], ['Support on Ko-fi', 'https://ko-fi.com/edukode']];
   var pal = document.getElementById('pal'), q = document.getElementById('palQ'), list = document.getElementById('palList'),
@@ -756,6 +875,17 @@ if (!lessMotion && 'IntersectionObserver' in window) {
   get.addEventListener('click', function () { close(); });
   pal.addEventListener('mousedown', function (e) { if (e.target === pal) close(); });
   document.getElementById('palBtn').addEventListener('click', function () { open(); });
+})();
+
+/* Vixhor vs File Explorer: the rest of the differences on request */
+(function () {
+  var cmp = document.getElementById('cmp'), more = document.getElementById('cmpMore');
+  more.addEventListener('click', function () {
+    var all = cmp.classList.toggle('all');
+    more.textContent = all ? 'Show fewer' : 'See all 34 differences';
+    more.setAttribute('aria-expanded', all);
+    if (!all) cmp.scrollIntoView({block: 'nearest'});
+  });
 })();
 </script>
 </body>
