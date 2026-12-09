@@ -480,6 +480,7 @@ h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
       <div class="r"><span class="f">Batch rename with rules</span><span><b class="y">✓</b></span><span><i class="p">Partly: one name <br>plus a number</i></span></div>
       <div class="r"><span class="f">Compare and synchronize folders</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
       <div class="r"><span class="f">Find duplicates, even similar photos</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r"><span class="f">Extract RAR (also multi-part) and 7z with a password</span><span><b class="y">✓</b></span><span><i class="p">Partly: only without <br>a password</i></span></div>
       <div class="r"><span class="f">Copying many small files</span><span><b class="y w">About 3× faster</b></span><span class="t">the baseline</span></div>
       <div class="r x g"><span>Browse and organize</span></div>
       <div class="r x"><span class="f">Columns view, and a flat view of every file of every subfolder</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
@@ -500,11 +501,14 @@ h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
       <div class="r x"><span class="f">Print a folder’s list, or save it as PDF, Excel or CSV</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
       <div class="r x"><span class="f">Format FAT32 above 32 GB</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
       <div class="r x"><span class="f">Paste text or a picture from the clipboard as a file</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x g"><span>Archives</span></div>
+      <div class="r x"><span class="f">Add, rename and delete files inside a ZIP or 7z, with Undo</span><span><b class="y">✓</b></span><span><i class="p">Partly: ZIP only, <br>no Undo</i></span></div>
+      <div class="r x"><span class="f">Create ZIP and 7z with an AES-256 password</span><span><b class="y">✓</b></span><span><i class="p">Partly: ZIP and 7z, <br>no password</i></span></div>
+      <div class="r x"><span class="f">One archive per item, in one go</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
       <div class="r x"><span class="f">Remember the passwords of archives and PDF files</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
       <div class="r x g"><span>Tools</span></div>
       <div class="r x"><span class="f">Convert pictures, audio, PDF and data</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
       <div class="r x"><span class="f">PDF tools: merge, split, rotate, PDF to Word</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
-      <div class="r x"><span class="f">7z archives with an AES-256 password</span><span><b class="y">✓</b></span><span><i class="p">Partly: ZIP and 7z, <br>no password</i></span></div>
       <div class="r x"><span class="f">Identify songs by their sound, find covers online</span><span><b class="y">✓</b></span><span><i class="p">Partly: edit a few tags</i></span></div>
       <div class="r x g"><span>Your way</span></div>
       <div class="r x"><span class="f">Change any shortcut, Vim keys</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
@@ -512,7 +516,7 @@ h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
       <div class="r x"><span class="f">Color schemes</span><span class="t">25</span><span class="t">Light and dark</span></div>
       <div class="r x"><span class="f">Over 160 searchable settings, profiles to share them</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
       <div class="r x"><span class="f">Back up your tags, comments and settings in one file</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
-      <div class="more"><button class="btn" type="button" id="cmpMore" aria-expanded="false" aria-controls="cmp">See all 34 differences</button></div>
+      <div class="more"><button class="btn" type="button" id="cmpMore" aria-expanded="false" aria-controls="cmp">See all 37 differences</button></div>
     </div>
     <p class="cmp-foot">File Explorer of Windows 11, as of December 2026.</p>
   </section>
@@ -910,7 +914,7 @@ if (!lessMotion && 'IntersectionObserver' in window) {
   var cmp = document.getElementById('cmp'), more = document.getElementById('cmpMore');
   more.addEventListener('click', function () {
     var all = cmp.classList.toggle('all');
-    more.textContent = all ? 'Show fewer' : 'See all 34 differences';
+    more.textContent = all ? 'Show fewer' : 'See all 37 differences';
     more.setAttribute('aria-expanded', all);
     if (!all) cmp.scrollIntoView({block: 'nearest'});
   });
