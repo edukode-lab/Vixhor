@@ -263,6 +263,7 @@ Planned next:
 - **An image viewer** for your pictures.
 - **More interface languages.**
 - **Network folders.**
+- **File compare.**
 - **And more...**
 
 Suggestions are welcome: [open an issue](https://github.com/edukode-lab/Vixhor/issues).
