@@ -13,7 +13,7 @@ Vixhor is a native program written in C (Win32, Direct2D/DirectWrite, WIC), with
 - **Speed.** Folders load in the background, so the window never waits for the disk: 10,000 files are drawn in 1–2 ms. Copying many small files is about three to four times faster than the Windows copy function in the project's own benchmark (see [Performance](#performance)).
 - **Customization.** Over 160 searchable settings, 25 color schemes, every shortcut can be changed, Vim keys, a view per folder, and profiles to save and share your whole setup.
 - **Navigation and preview.** Up to four panels with their own tabs, a command palette (Ctrl+Shift+P) that reaches every command, and a preview of almost anything with Space: Office documents, PDF, pictures, audio, video and books.
-- **Safe copying.** Designed not to leave half-written files, even after a crash.
+- **Safe copying.** Its own copy engine, not the Windows one, designed not to leave half-written files, even after a crash.
 - **Everyday tools included.** Batch rename, duplicate finder, folder comparison, checksums, PDF tools, converters, archives and audio tags, so they are at hand without opening another program.
 
 **Intended for** people who handle many files every day (photos, documents, music, backups) and want a faster, more configurable alternative to Explorer. It is not a replacement for specialized software such as a full PDF editor, a photo editor or a backup suite.
@@ -64,7 +64,7 @@ https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 | <kbd>Speed</kbd> | Folders load in the background, so the window never waits for the disk. |
 | <kbd>Customization</kbd> | Over 160 searchable settings, 25 color schemes, and profiles to save and share your whole setup. |
 | <kbd>Command palette</kbd> | Every command one keystroke away. Every shortcut can be changed. |
-| <kbd>Safe copy engine</kbd> | Designed not to leave half-written files, even after a crash. Optional verify. |
+| <kbd>Safe copy engine</kbd> | Vixhor's own, not the Windows one. Checks the free space first, writes under a temporary name and renames at the end, so a crash never leaves a half-written file. Optional verify. |
 | <kbd>Quick View</kbd> | Press Space to preview almost anything: Office, PDF, pictures, audio, video, books. |
 | <kbd>Compare & sync</kbd> | Two folders side by side, three modes, and Undo, even after a restart. |
 | <kbd>Find duplicates</kbd> | Identical files, and similar pictures that were resized or re-saved. |
@@ -72,7 +72,7 @@ https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 | <kbd>Audio tags</kbd> | Identify songs by their sound, find covers online, rename from tags. |
 | <kbd>Converters</kbd> | Pictures, audio, PDF, documents and data into other formats, in one click. |
 | <kbd>PDF tools</kbd> | Merge, split, rotate and extract pages. PDF to Word and Excel. |
-| <kbd>Archives</kbd> | Browse ZIP. Extract ZIP, 7z, RAR and tar. Create ZIP and 7z with AES-256. |
+| <kbd>Archives</kbd> | Built in, no 7-Zip or WinRAR needed. ZIP, 7z, RAR, tar, CAB and self-extracting .exe open as folders. Extract with a password (AES) and multi-part RAR. Create ZIP and 7z with AES-256, one archive for all or one per item. Add, rename and delete files inside a ZIP or 7z, with Undo. |
 
 ## Browse
 
