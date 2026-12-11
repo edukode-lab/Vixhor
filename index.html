@@ -322,15 +322,16 @@ footer{border-top:1px solid var(--line);margin-top:96px;padding:34px 0 44px;colo
 .shot.zoomable:hover{filter:brightness(1.07)}
 .shot.zoomable:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
 .zwrap{position:relative;display:block}
-.zwrap::after{content:"";position:absolute;right:16px;bottom:16px;width:40px;height:40px;border-radius:50%;background:rgba(6,10,20,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eef3ff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4M11 8v6M8 11h6'/%3E%3C/svg%3E") center/20px no-repeat;opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s;pointer-events:none}
-.zwrap:hover::after,.zwrap:focus-within::after{opacity:1;transform:none}
-@media(hover:none){.zwrap::after{opacity:.85;transform:none}}
-/* the videos of "Watch it work": the same magnifier, in the top corner so it does not cover the controls, and a large view with a video */
+/* the magnifier of the pictures and of the videos: one style. Hidden until the pointer enters the picture or video, then it grows with a cyan ring; under the pointer it fills with cyan. In the top corner, so it never covers the controls of a video */
 .gallery .frame{position:relative}
-.vzoom{position:absolute;z-index:2;top:14px;right:14px;width:40px;height:40px;padding:0;border:0;border-radius:50%;cursor:zoom-in;background:rgba(6,10,20,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eef3ff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4M11 8v6M8 11h6'/%3E%3C/svg%3E") center/20px no-repeat;opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s}
-.frame:hover .vzoom,.frame:focus-within .vzoom{opacity:1;transform:none}
-.vzoom:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-@media(hover:none){.vzoom{opacity:.85;transform:none}}
+.lupa{position:absolute;z-index:2;top:14px;right:14px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;cursor:zoom-in;color:var(--text);background:rgba(6,10,20,.72);opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s,background .2s,color .2s,box-shadow .2s,width .2s,height .2s}
+.lupa svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.zwrap:hover .lupa,.zwrap:focus-within .lupa,.gallery .frame:hover .lupa,.gallery .frame:focus-within .lupa{opacity:1;transform:none;width:48px;height:48px;color:var(--cyan);background:rgba(6,10,20,.9);box-shadow:0 0 0 1.5px var(--cyan),0 0 22px rgba(82,214,238,.5);animation:lupaRing 1.5s ease-out 1}
+@keyframes lupaRing{0%{box-shadow:0 0 0 1.5px var(--cyan),0 0 0 0 rgba(82,214,238,.6)}100%{box-shadow:0 0 0 1.5px var(--cyan),0 0 0 18px rgba(82,214,238,0)}}
+.zwrap .lupa:hover,.gallery .frame .lupa:hover{color:#06121a;background:var(--cyan);transform:scale(1.1);box-shadow:0 0 0 1.5px var(--cyan),0 0 28px rgba(82,214,238,.75);animation:none}
+.lupa:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(hover:none){.lupa{opacity:.85;transform:none}}
+/* the large view of a video */
 #lb3 .lb-pic{justify-content:center;max-height:none;overflow:visible}
 #lb3 video{flex:none;width:min(100%,calc((100vh - 140px)*1.6754));max-height:calc(100vh - 120px);border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.7)}
 .lb-fs{right:14px;top:68px}
@@ -969,6 +970,9 @@ if (!lessMotion && 'IntersectionObserver' in window) {
   });
 })();
 
+/* the magnifier icon, the same on the pictures and on the videos */
+var LUPA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg>';
+
 /* the screenshots of "See it": a click enlarges them; arrows go through them and the tabs follow */
 (function () {
   var shots = [].slice.call(document.querySelectorAll('.shot'));
@@ -1000,6 +1004,8 @@ if (!lessMotion && 'IntersectionObserver' in window) {
   shots.forEach(function (s, i) {
     var wrap = document.createElement('span'); wrap.className = 'zwrap';   /* the magnifier badge needs a box around the picture */
     s.parentNode.insertBefore(wrap, s); wrap.appendChild(s); s.classList.add('zoomable');
+    var lupa = document.createElement('span'); lupa.className = 'lupa'; lupa.setAttribute('aria-hidden', 'true'); lupa.innerHTML = LUPA_SVG;
+    lupa.addEventListener('click', function () { open(i); }); wrap.appendChild(lupa);
     s.tabIndex = 0; s.setAttribute('role', 'button'); s.setAttribute('aria-label', 'Enlarge: ' + s.alt);
     s.addEventListener('click', function () { open(i); });
     s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
@@ -1047,7 +1053,7 @@ if (!lessMotion && 'IntersectionObserver' in window) {
   }
   function other(step) { var play = !big.paused; big.pause(); load(cur + step, 0, play); }
   vids.forEach(function (v, i) {
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'vzoom';
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'lupa'; b.innerHTML = LUPA_SVG;
     b.setAttribute('aria-label', 'Enlarge video: ' + (tabs[i] ? tabs[i].textContent : i + 1));
     b.addEventListener('click', function () { open(i); });
     v.closest('.frame').appendChild(b); zooms.push(b);
