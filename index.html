@@ -51,6 +51,24 @@ header nav a:hover{color:var(--text)}
 header .btn{padding:7px 18px;font-size:14.5px;white-space:nowrap}
 @media(max-width:480px){header{padding:0 10px}header .bar{gap:10px;padding:0 8px 0 16px}.brand{font-size:18px}header .btn{padding:7px 14px;font-size:13.5px}}
 
+/* the menu of the sections on small screens (the links of the bar are hidden there) */
+.menubtn{display:none;align-items:center;justify-content:center;flex:none;width:34px;height:34px;padding:0;border:1px solid var(--line2);border-radius:50%;background:var(--panel);color:var(--soft);cursor:pointer;transition:color .2s,border-color .2s}
+.menubtn:hover,.menubtn[aria-expanded="true"]{color:var(--text);border-color:var(--cyan)}
+.menubtn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.menubtn svg{width:16px;height:16px}
+.menubtn .x,.menubtn[aria-expanded="true"] .m{display:none}
+.menubtn[aria-expanded="true"] .x{display:block}
+.mnav{display:none;position:absolute;top:64px;left:16px;right:16px;max-width:940px;margin:0 auto;padding:8px;border:1px solid var(--line);border-radius:22px;background:rgba(10,16,32,.94);backdrop-filter:blur(18px) saturate(150%);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.mnav a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border-radius:14px;color:var(--text);font-size:16px}
+.mnav a::after{content:"\203A";color:var(--soft);font-size:22px}
+.mnav a:hover,.mnav a:focus-visible{background:rgba(63,127,232,.2);outline:0}
+@media(max-width:900px){.js .menubtn{display:inline-flex}.mnav.open{display:block}}
+@media(max-width:480px){.mnav{left:10px;right:10px}}
+.mnav .pal{display:none;width:100%;align-items:center;justify-content:space-between;min-height:48px;margin-top:6px;padding:0 16px;border:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px;background:none;color:var(--soft);font:inherit;font-size:16px;cursor:pointer;text-align:left}
+.mnav .pal:hover,.mnav .pal:focus-visible{background:rgba(63,127,232,.2);color:var(--text);outline:0}
+/* where the bar has no room for the search button, the menu carries it */
+@media(max-width:420px){.js header .palbtn{display:none}.mnav .pal{display:flex}}
+
 /* the hero: the text on the left, Vixhor itself (the loop video) behind it on the right */
 .hero{text-align:left;overflow:hidden}
 .hero::before{-webkit-mask-image:radial-gradient(ellipse 60% 60% at 20% 30%,#000,transparent 75%);mask-image:radial-gradient(ellipse 60% 60% at 20% 30%,#000,transparent 75%)}
@@ -288,17 +306,29 @@ footer{border-top:1px solid var(--line);margin-top:96px;padding:34px 0 44px;colo
 .mt-shot::after{content:"";position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(6,10,20,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eef3ff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4M11 8v6M8 11h6'/%3E%3C/svg%3E") center/18px no-repeat;opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s}
 .mt-shot:hover::after,.mt-shot:focus-visible::after{opacity:1;transform:none}
 .mt-shot:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-#lb{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 72px;background:rgba(3,6,14,.88);backdrop-filter:blur(6px)}
-#lb.open{display:flex;animation:palIn .18s ease-out}
-#lb img{max-width:100%;max-height:calc(100vh - 120px);width:auto;height:auto;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.7);transition:opacity .25s}
-#lb img.wait{opacity:.35}
+.lbx{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 72px;background:rgba(3,6,14,.88);backdrop-filter:blur(6px)}
+.lbx.open{display:flex;animation:palIn .18s ease-out}
+.lbx img{max-width:100%;max-height:calc(100vh - 120px);width:auto;height:auto;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.7);transition:opacity .25s}
+.lbx img.wait{opacity:.35}
 .lb-cap{display:flex;align-items:baseline;gap:10px;color:var(--soft);font-size:14px}
 .lb-cap b{color:var(--text);font-size:17px}
-#lb button{position:absolute;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(13,20,38,.8);color:var(--text);cursor:pointer;transition:border-color .2s,background .2s}
-#lb button:hover{border-color:var(--cyan);background:rgba(63,127,232,.25)}
-#lb button svg{width:20px;height:20px}
+.lbx button{position:absolute;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(13,20,38,.8);color:var(--text);cursor:pointer;transition:border-color .2s,background .2s}
+.lbx button:hover{border-color:var(--cyan);background:rgba(63,127,232,.25)}
+.lbx button svg{width:20px;height:20px}
 .lb-prev{left:14px;top:50%;margin-top:-23px}.lb-next{right:14px;top:50%;margin-top:-23px}.lb-x{right:14px;top:14px}
-@media(max-width:600px){#lb{padding:16px 10px 80px}.lb-prev,.lb-next{top:auto;bottom:16px;margin:0}.lb-prev{left:calc(50% - 56px)}.lb-next{right:calc(50% - 56px)}}
+@media(max-width:600px){.lbx{padding:16px 10px 80px}.lb-prev,.lb-next{top:auto;bottom:16px;margin:0}.lb-prev{left:calc(50% - 56px)}.lb-next{right:calc(50% - 56px)}}
+/* the screenshots of "See it" open in the same kind of large view */
+.shot.zoomable{cursor:zoom-in;transition:filter .2s}
+.shot.zoomable:hover{filter:brightness(1.07)}
+.shot.zoomable:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.zwrap{position:relative;display:block}
+.zwrap::after{content:"";position:absolute;right:16px;bottom:16px;width:40px;height:40px;border-radius:50%;background:rgba(6,10,20,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eef3ff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4M11 8v6M8 11h6'/%3E%3C/svg%3E") center/20px no-repeat;opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s;pointer-events:none}
+.zwrap:hover::after,.zwrap:focus-within::after{opacity:1;transform:none}
+@media(hover:none){.zwrap::after{opacity:.85;transform:none}}
+.lb-pic{display:flex;align-items:flex-start;width:100%;max-height:calc(100vh - 120px);overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(148,178,255,.45) transparent}
+#lb2 .lb-pic img{flex:none;margin:0 auto;cursor:zoom-in}
+@media(max-width:900px){#lb2 .lb-pic img{max-width:none;max-height:none;width:1000px}}
+#lb2 .lb-pic img.full{max-width:none;max-height:none;width:1920px;cursor:zoom-out}
 .mt-name{font-weight:700;font-size:15px}
 .mt-kind{color:var(--soft);font-size:13px;margin-left:6px}
 .mt-dots{margin-top:8px;display:grid;gap:6px}
@@ -372,8 +402,11 @@ h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
   <a class="brand" href="#top"><img src="res/logo.svg" alt="">Vixhor</a>
   <nav><a href="#features">Features</a><a href="#videos">Videos</a><a href="#speed">Speed</a><a href="#privacy">Privacy</a><a href="#license">License</a></nav>
   <button class="palbtn" type="button" id="palBtn" aria-label="Search the commands of Vixhor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="k">Commands</span></button>
+  <button class="menubtn" type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <a class="btn main" href="#download">Download free</a>
-</div></header>
+</div>
+<div class="mnav" id="mnav" role="navigation" aria-label="Sections"><a href="#features">Features</a><a href="#videos">Videos</a><a href="#speed">Speed</a><a href="#compare">Compare</a><a href="#privacy">Privacy</a><a href="#license">License</a><button class="pal" type="button" id="mnavPal">Search the commands of Vixhor</button></div>
+</header>
 
 <div class="hero" id="top">
   <div class="glow a"></div><div class="glow b"></div>
@@ -432,7 +465,7 @@ h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
   <section class="gallery rise">
     <p class="eyebrow">Screenshots</p>
     <h2>See it</h2>
-    <p class="sub">Tools that usually need separate programs.</p>
+    <p class="sub">Some of the tools, in their own windows. Click a picture to enlarge it.</p>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true">Duplicates and sync</button>
       <button role="tab" aria-selected="false">Rename and print</button>
@@ -586,7 +619,8 @@ h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
 </div>
 
 <button id="toTop" type="button" aria-label="Back to the top"><svg viewBox="0 0 50 50" aria-hidden="true"><defs><linearGradient id="toTopGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#52d6ee"/><stop offset="1" stop-color="#8d7bff"/></linearGradient></defs><circle class="ring" cx="25" cy="25" r="22"/><circle class="done" cx="25" cy="25" r="22" stroke-dasharray="138.2" stroke-dashoffset="138.2"/><path class="arrow" d="M25 32V18m-6 6 6-6 6 6"/></svg></button>
-<div id="lb" role="dialog" aria-modal="true" aria-label="Color scheme, large"><img alt="" decoding="async"><p class="lb-cap"><b></b><span></span></p><button class="lb-prev" type="button" aria-label="Previous color scheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="lb-next" type="button" aria-label="Next color scheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="lb-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div id="lb" class="lbx" role="dialog" aria-modal="true" aria-label="Color scheme, large"><img alt="" decoding="async"><p class="lb-cap"><b></b><span></span></p><button class="lb-prev" type="button" aria-label="Previous color scheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="lb-next" type="button" aria-label="Next color scheme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="lb-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div id="lb2" class="lbx" role="dialog" aria-modal="true" aria-label="Screenshot, large"><div class="lb-pic"><img alt="" decoding="async"></div><p class="lb-cap"><b></b><span></span></p><button class="lb-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="lb-next" type="button" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="lb-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div id="pal" role="dialog" aria-modal="true" aria-label="Command palette"><div class="pal-box"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="palQ" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command" role="combobox" aria-expanded="true" aria-controls="palList"><kbd>Esc</kbd></div><ul class="pal-list" id="palList" role="listbox"></ul><div class="pal-foot"><p id="palSay"></p><a class="btn main" id="palGet" href="#download" hidden>Download</a></div></div></div>
 <footer><div class="wrap">© 2026 Eduardo Tovar Luque (edukode) · <a href="https://github.com/edukode-lab/Vixhor" target="_blank" rel="noopener">GitHub</a></div></footer>
 
@@ -923,6 +957,67 @@ if (!lessMotion && 'IntersectionObserver' in window) {
     more.setAttribute('aria-expanded', all);
     if (!all) cmp.scrollIntoView({block: 'nearest'});
   });
+})();
+
+/* the screenshots of "See it": a click enlarges them; arrows go through them and the tabs follow */
+(function () {
+  var shots = [].slice.call(document.querySelectorAll('.shot'));
+  if (!shots.length) return;
+  var lb = document.getElementById('lb2'), img = lb.querySelector('img'), pic = lb.querySelector('.lb-pic'), cap = lb.querySelector('.lb-cap'),
+      tabs = shots[0].closest('.gallery').querySelectorAll('.tabs button'), cur = 0;
+  function show(i) {
+    cur = (i + shots.length) % shots.length;
+    var s = shots[cur], url = s.currentSrc || s.src;
+    if (img.src !== url) { img.classList.add('wait'); img.onload = function () { img.classList.remove('wait'); }; img.src = url; }
+    img.alt = s.alt; img.classList.remove('full'); pic.scrollLeft = 0; pic.scrollTop = 0;
+    cap.querySelector('b').textContent = tabs[cur] ? tabs[cur].textContent : '';
+    caption();
+    if (tabs[cur]) tabs[cur].click();   /* the gallery behind follows, so it is on the same picture when this closes */
+  }
+  function caption() {
+    cap.querySelector('span').textContent = (cur + 1) + ' of ' + shots.length + ' · click the picture for ' + (img.classList.contains('full') ? 'the fitted view' : 'full size');
+  }
+  /* a click on the picture toggles between fitted to the window and full size, zoomed in where it was clicked */
+  img.addEventListener('click', function (e) {
+    var r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    var full = img.classList.toggle('full');
+    if (full) { pic.scrollLeft = fx * img.offsetWidth - pic.clientWidth / 2; pic.scrollTop = fy * img.offsetHeight - pic.clientHeight / 2; }
+    else { pic.scrollLeft = 0; pic.scrollTop = 0; }
+    caption();
+  });
+  function open(i) { lb.classList.add('open'); show(i); lb.querySelector('.lb-x').focus(); }
+  function close() { lb.classList.remove('open'); shots[cur].focus({ preventScroll: true }); }
+  shots.forEach(function (s, i) {
+    var wrap = document.createElement('span'); wrap.className = 'zwrap';   /* the magnifier badge needs a box around the picture */
+    s.parentNode.insertBefore(wrap, s); wrap.appendChild(s); s.classList.add('zoomable');
+    s.tabIndex = 0; s.setAttribute('role', 'button'); s.setAttribute('aria-label', 'Enlarge: ' + s.alt);
+    s.addEventListener('click', function () { open(i); });
+    s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+  });
+  lb.querySelector('.lb-prev').onclick = function () { show(cur - 1); };
+  lb.querySelector('.lb-next').onclick = function () { show(cur + 1); };
+  lb.querySelector('.lb-x').onclick = close;
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === pic) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
+  });
+})();
+
+/* the menu of the sections on small screens */
+(function () {
+  var btn = document.getElementById('menuBtn'), nav = document.getElementById('mnav');
+  function set(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('header')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+  addEventListener('scroll', function () { if (nav.classList.contains('open')) set(false); }, { passive: true });
+  matchMedia('(min-width:901px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+  document.getElementById('palBtn').addEventListener('click', function () { set(false); });
+  document.getElementById('mnavPal').addEventListener('click', function () { set(false); document.getElementById('palBtn').click(); });
 })();
 
 /* back to the top */
