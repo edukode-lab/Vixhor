@@ -18,7 +18,7 @@ Vixhor is a native program written in C (Win32, Direct2D/DirectWrite, WIC), with
 
 **Intended for** people who handle many files every day (photos, documents, music, backups) and want a faster, more configurable alternative to Explorer. It is not a replacement for specialized software such as a full PDF editor, a photo editor or a backup suite.
 
-**Status:** beta (0.9.2). **Requirements:** Windows 10 or 11, 64-bit; see [Technical details](#technical-details).
+**Status:** beta (0.9.3). **Requirements:** Windows 10 or 11, 64-bit; see [Technical details](#technical-details).
 
 ## Features
 
@@ -65,14 +65,14 @@ https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 | <kbd>Customization</kbd> | Over 160 searchable settings, 25 color schemes, and profiles to save and share your whole setup. |
 | <kbd>Command palette</kbd> | Every command one keystroke away. Every shortcut can be changed. |
 | <kbd>Safe copy engine</kbd> | Vixhor's own, not the Windows one. Checks the free space first, writes under a temporary name and renames at the end, so a crash never leaves a half-written file. Optional verify. |
-| <kbd>Quick View</kbd> | Press Space to preview almost anything: Office, PDF, pictures, audio, video, books. |
+| <kbd>Quick View</kbd> | Press Space to preview almost anything: Office, PDF, pictures, audio, video, books, e-mail messages. |
 | <kbd>Compare & sync</kbd> | Two folders side by side, three modes, and Undo, even after a restart. |
 | <kbd>Find duplicates</kbd> | Identical files, and similar pictures that were resized or re-saved. |
 | <kbd>Smart eject</kbd> | Says which program holds the drive, and can close it for you. |
 | <kbd>Audio tags</kbd> | Identify songs by their sound, find covers online, rename from tags. |
 | <kbd>Converters</kbd> | Pictures, audio, PDF, documents and data into other formats, in one click. |
 | <kbd>PDF tools</kbd> | Merge, split, rotate and extract pages. PDF to Word and Excel. |
-| <kbd>Archives</kbd> | Built in, no 7-Zip or WinRAR needed. ZIP, 7z, RAR and tar (also tar.gz and tar.xz) open as folders; CAB, self-extracting .exe and single .gz, .xz, .bz2 and .zst files are extracted. Extract with a password (AES) and multi-part RAR. Create ZIP and 7z with AES-256, one archive for all or one per item. Add, rename and delete files inside a ZIP or 7z, with Undo. |
+| <kbd>Archives</kbd> | Built in, no 7-Zip or WinRAR needed. ZIP, 7z, RAR and tar (also tar.gz and tar.xz) open as folders; CAB, self-extracting .exe and single .gz, .xz, .bz2 and .zst files are extracted. Extract with a password (AES) and multi-part RAR. Create ZIP and 7z with AES-256, one archive for all or one per item. Add, rename and delete files inside a ZIP or 7z, with Undo. Remove the password of a ZIP or 7z you know. |
 
 ## Browse
 
@@ -94,15 +94,16 @@ https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 |---|---|
 | <kbd>Documents</kbd> | Word, Excel, PowerPoint and PDF, safely out of process. |
 | <kbd>Pictures</kbd> | Zoom, pan, a mini-map, and rotate the file for good. |
-| <kbd>Audio player</kbd> | Cover, tags, waveform and a live glowing spectrum. |
-| <kbd>Video</kbd> | Codec, tracks, subtitles and four frames of the film. |
+| <kbd>Audio player</kbd> | Cover, tags, waveform and a live glowing spectrum. Play all the songs of a folder with a playlist and a mini player, and read their lyrics (from a .lrc file, the tags or lrclib.net) or save them in the song, with Undo. |
+| <kbd>Video</kbd> | Plays in Vixhor's own player: sound with a choice of device, speed without a change of pitch, audio tracks, subtitles and a cinema mode. Before you press play: codec, tracks and four frames of the film. |
 | <kbd>Books & comics</kbd> | Read EPUB, CBZ and CBR in the preview. |
 | <kbd>Markdown</kbd> | Rendered, with working links and headings. |
 | <kbd>HTML pages</kbd> | Web pages shown as in Microsoft Edge, through WebView2. |
-| <kbd>Inside archives</kbd> | See what a ZIP, 7z, RAR or ISO holds without extracting. |
+| <kbd>E-mail</kbd> | .eml messages with who wrote them, to whom and when; open and save their attachments. |
+| <kbd>Inside archives</kbd> | See what a ZIP, 7z, RAR, ISO or tar holds without extracting; also the start of what is packed alone in a .gz, .xz, .bz2 or .zst. |
 | <kbd>Folder map</kbd> | A folder's structure as a tree with sizes. |
 | <kbd>Hex</kbd> | The bytes of any file. |
-| <kbd>Own window</kbd> | Move the preview to another screen; it follows the selection, and opens again at once after you close it. |
+| <kbd>Own window</kbd> | Move the preview to another screen; it follows the selection, and opens again at once after you close it. Lock a window on its file and the next file opens in another one. |
 | <kbd>DNA files</kbd> | FASTA and FASTQ records as cards, with a band of statistics (GC, N50, quality) on a solid-state drive, and AB1 chromatograms with bases and quality. |
 
 ## Find and organize
@@ -135,7 +136,7 @@ https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 | <kbd>Split & join</kbd> | Cut big files into parts and put them back together. |
 | <kbd>Print list</kbd> | A folder's contents to the printer, PDF, Excel, CSV or HTML. |
 | <kbd>Text statistics</kbd> | Lines, words, encoding and line endings of many text files at once. |
-| <kbd>Passwords</kbd> | Remember the password of an archive or a PDF and it opens by itself next time. A lock on protected files; remove a PDF password you know. |
+| <kbd>Passwords</kbd> | Remember the password of an archive or a PDF and it opens by itself next time. A lock on protected files; remove the password of a PDF, ZIP or 7z you know. |
 
 ## Convert
 
@@ -175,7 +176,7 @@ Vixhor is distributed with an installer, on the [Releases](https://github.com/ed
 **Check your download.** Every release lists the **SHA-256** of its installer. After downloading, compare it with the one on the Releases page. In PowerShell:
 
 ```powershell
-Get-FileHash .\Vixhor-0.9.2-beta-Setup.exe -Algorithm SHA256
+Get-FileHash .\Vixhor-0.9.3-beta-Setup.exe -Algorithm SHA256
 ```
 
 If the two values are not identical, do not run the file. Delete it and download it again from this page.
@@ -186,7 +187,7 @@ If the two values are not identical, do not run the file. Delete it and download
 > [!NOTE]
 > **Windows SmartScreen may warn you the first time.** You may see "Windows protected your PC" when you run the installer. This happens because Vixhor is a new program from an independent developer and is not yet signed with a code-signing certificate, not because anything was found in it. If you downloaded it from this page, choose **More info** and then **Run anyway**.
 
-**Vixhor is a beta (version 0.9.2). Use it at your own risk.** It has been tested carefully, but it copies, moves, renames, deletes and can even format files and drives, so expect rough edges, review each operation before you confirm it, and keep a backup of anything that matters. Vixhor is provided "as is", without warranty, as the [license](LICENSE.md) explains. If you find a problem, please [open an issue](https://github.com/edukode-lab/Vixhor/issues).
+**Vixhor is a beta (version 0.9.3). Use it at your own risk.** It has been tested carefully, but it copies, moves, renames, deletes and can even format files and drives, so expect rough edges, review each operation before you confirm it, and keep a backup of anything that matters. Vixhor is provided "as is", without warranty, as the [license](LICENSE.md) explains. If you find a problem, please [open an issue](https://github.com/edukode-lab/Vixhor/issues).
 
 ### What the installer does
 
@@ -227,13 +228,14 @@ That is about three to four times faster. The time counts until the last file is
 
 Vixhor does not collect or send any data about you. It has no telemetry and no accounts, and everything works offline.
 
-It uses the internet in only three cases, all of them started or accepted by you:
+It uses the internet in only four cases, all of them started or accepted by you:
 
 - **Check for updates:** the first time, Vixhor asks whether it may look once a week for a newer version. If you accept (or press **Check for updates** in About), it asks GitHub for the list of published versions and tells you if there is a newer one. It sends nothing about you or your files, and it never downloads or installs anything by itself.
 - **Find cover online** sends the artist and album (or the song title) to MusicBrainz and the Cover Art Archive, and downloads the cover you choose.
 - **Identify** sends an audio fingerprint, never the file, to AcoustID to recognize the song.
+- **Find lyrics** sends the artist, the title, the album and the length of the song, never the file, to lrclib.net, a free lyrics database, and shows what it finds.
 
-Each of the two audio functions asks for your agreement the first time.
+Each of the three audio functions (cover, identify and lyrics) asks for your agreement the first time.
 
 ## About the project
 
