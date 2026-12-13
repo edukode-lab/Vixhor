@@ -72,7 +72,7 @@ https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 | <kbd>Audio tags</kbd> | Identify songs by their sound, find covers online, rename from tags. |
 | <kbd>Converters</kbd> | Pictures, audio, PDF, documents and data into other formats, in one click. |
 | <kbd>PDF tools</kbd> | Merge, split, rotate and extract pages. PDF to Word and Excel. |
-| <kbd>Archives</kbd> | Built in, no 7-Zip or WinRAR needed. ZIP, 7z, RAR and tar (also tar.gz and tar.xz) open as folders; CAB, self-extracting .exe and single .gz, .xz, .bz2 and .zst files are extracted. Extract with a password (AES) and multi-part RAR. Create ZIP and 7z with AES-256, one archive for all or one per item. Add, rename and delete files inside a ZIP or 7z, with Undo. Remove Password makes an unprotected copy of a ZIP or 7z, and needs the current password: it does not crack or guess passwords. |
+| <kbd>Archives</kbd> | Built in, no 7-Zip or WinRAR needed. ZIP, 7z, RAR and tar (also tar.gz and tar.xz) open as folders; CAB, self-extracting .exe and single .gz, .xz, .bz2 and .zst files are extracted. Extract with a password (AES) and multi-part RAR. Create ZIP and 7z with AES-256, one archive for all or one per item. Add, rename and delete files inside a ZIP or 7z, with Undo. **Remove Password in one click** for a ZIP or 7z: it uses a saved password or asks for the current one, and makes an unprotected copy; it does not crack passwords. |
 
 ## Browse
 
@@ -136,7 +136,7 @@ https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 | <kbd>Split & join</kbd> | Cut big files into parts and put them back together. |
 | <kbd>Print list</kbd> | A folder's contents to the printer, PDF, Excel, CSV or HTML. |
 | <kbd>Text statistics</kbd> | Lines, words, encoding and line endings of many text files at once. |
-| <kbd>Passwords</kbd> | Remember the password of an archive or a PDF and it opens by itself next time. A lock on protected files; Remove Password (PDF, ZIP, 7z) makes an unprotected copy and needs the current password: it does not crack or guess passwords. |
+| <kbd>Passwords</kbd> | Remember the password of an archive or a PDF and it opens by itself next time. A lock on protected files. Remove Password makes an unprotected copy of a PDF, ZIP or 7z and needs the current password (a saved one is used by itself, and for a ZIP or 7z it is one click): it does not crack or guess passwords. |
 
 ## Convert
 
