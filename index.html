@@ -8,6 +8,11 @@
 <link rel="icon" href="res/logo.svg">
 <link rel="canonical" href="https://vixhor.com/">
 <meta name="theme-color" content="#060a14">
+<script>/* the theme is set before the first paint, so there is no flash: the saved choice, else the one of the system */
+(function(){var t;try{t=localStorage.getItem('vixhor-theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+document.documentElement.dataset.theme=t;
+if(t==='light')document.querySelector('meta[name=theme-color]').content='#f4f7fd'})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vixhor">
 <meta property="og:url" content="https://vixhor.com/">
@@ -80,6 +85,7 @@ header .btn{padding:7px 18px;font-size:14.5px;white-space:nowrap}
 .hero-vid{position:absolute;z-index:1;top:110px;left:max(calc(50% - 210px),560px);width:1200px;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 10%,rgba(0,0,0,.75) 22%,#000 34%),linear-gradient(0deg,transparent 0,#000 26%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 10%,rgba(0,0,0,.75) 22%,#000 34%),linear-gradient(0deg,transparent 0,#000 26%);mask-composite:intersect}
 .hero-vid .frame{border-right:0;border-radius:16px 0 0 16px}
 .hero-vid video{display:block;width:100%}
+html:not([data-theme=light]) #heroVideoLight,html[data-theme=light] #heroVideo{display:none}
 .hero .stats{position:relative;z-index:2;margin-top:110px}
 /* below the width where the video fits beside the text, the text goes on top and the video under it */
 @media(max-width:1279px){
@@ -404,6 +410,77 @@ footer{border-top:1px solid var(--line);margin-top:96px;padding:34px 0 44px;colo
 }
 .hero{padding-top:112px}.mark{margin:0 auto;filter:drop-shadow(0 0 22px rgba(82,214,238,.45)) drop-shadow(0 0 70px rgba(63,127,232,.55))}
 h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
+
+/* the light theme: the same page with other values. The videos, the large views and the program's own pictures stay dark */
+:root{color-scheme:dark}
+html[data-theme=light]{color-scheme:light;--bg:#f4f7fd;--panel:rgba(20,40,90,.04);--line:rgba(40,70,140,.17);--line2:rgba(40,70,140,.30);--text:#0e1730;--soft:#52607f;--cyan:#0b86a8;--blue:#2f66d0;--violet:#6a5ce8}
+html[data-theme=light] .lbx,html[data-theme=light] .lupa{--text:#eef3ff;--soft:#95a6cb;--cyan:#52d6ee;--line:rgba(148,178,255,.13);--line2:rgba(148,178,255,.28)}
+html[data-theme=light] code{background:rgba(40,70,140,.09)}
+html[data-theme=light] header .bar{background:rgba(255,255,255,.74);box-shadow:0 10px 40px rgba(30,60,130,.14)}
+html[data-theme=light] .mnav{background:rgba(255,255,255,.96);box-shadow:0 20px 50px rgba(30,60,130,.2)}
+html[data-theme=light] .btn:hover{background:rgba(20,40,90,.07)}
+html[data-theme=light] .btn.main{color:#fff}
+html[data-theme=light] .btn.main:hover{background:linear-gradient(100deg,#2f9fd8,#3f6fe6 55%,#6a5ce8)}
+html[data-theme=light] .hero .lead{color:#33415f}
+html[data-theme=light] .mark{filter:drop-shadow(0 0 22px rgba(47,159,216,.22)) drop-shadow(0 0 70px rgba(63,127,232,.2))}
+html[data-theme=light] .glow{opacity:.17}
+html[data-theme=light] .frame{box-shadow:0 30px 70px rgba(30,60,130,.28)}html[data-theme=light] .shot{box-shadow:0 24px 60px rgba(30,60,130,.25)}
+html[data-theme=light] #toTop{background:rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(30,60,130,.24)}
+html[data-theme=light] #toTop:hover{background:rgba(63,127,232,.18)}
+html[data-theme=light] kbd{background:linear-gradient(180deg,#fff,#edf1fa)}
+html[data-theme=light] #pal kbd{background:rgba(40,70,140,.06)}
+html[data-theme=light] #pal{background:rgba(196,208,236,.55)}
+html[data-theme=light] .pal-box{background:#fff;box-shadow:0 30px 90px rgba(30,60,130,.3),0 0 0 1px rgba(11,134,168,.1)}
+html[data-theme=light] .pal-in input::placeholder,html[data-theme=light] .pal-list h4,html[data-theme=light] .pal-list li em,html[data-theme=light] .cmp .n small,html[data-theme=light] .cmp-foot{color:#6b7794}
+html[data-theme=light] .pal-list li,html[data-theme=light] .cmp .f{color:#28365a}
+html[data-theme=light] .pal-list li.sel{color:var(--text)}
+html[data-theme=light] .cmp .h{background:rgba(20,40,90,.04)}
+html[data-theme=light] .cmp .g{background:rgba(20,40,90,.025)}
+html[data-theme=light] .cmp .y{background:rgba(11,134,168,.12)}
+html[data-theme=light] .cmp .n{color:#98a4c0}
+html[data-theme=light] .cmp .p,html[data-theme=light] .eng.copying .dst .eng-tag,html[data-theme=light] .eng.flush .dst .eng-tag{color:#a86b00}
+html[data-theme=light] .chips span{background:rgba(40,70,140,.06)}
+html[data-theme=light] summary span{background:rgba(11,134,168,.1)}
+html[data-theme=light] dl div{background:rgba(40,70,140,.04)}
+html[data-theme=light] .track{background:rgba(40,70,140,.08)}
+html[data-theme=light] .fill{background:#8f9dbf}
+html[data-theme=light] .fill.us{background:linear-gradient(90deg,#2f9fd8,#3fc0dc);box-shadow:0 0 24px rgba(47,159,216,.4)}
+html[data-theme=light] .panel{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(150deg,#2f9fd8,rgba(40,70,140,.14) 40%,#6a5ce8) border-box}
+html[data-theme=light] .note.warn{background:rgba(224,166,59,.1)}
+html[data-theme=light] .ico{background:rgba(11,134,168,.09)}
+html[data-theme=light] .mini{background:#eaeff9}
+html[data-theme=light] .ml::after{background:linear-gradient(transparent 60%,#eaeff9)}
+html[data-theme=light] .ml-skel b{background:linear-gradient(90deg,rgba(40,70,140,.05),rgba(40,70,140,.13),rgba(40,70,140,.05)) 0 0/200% 100%}
+html[data-theme=light] .ml-badge{color:#fff;box-shadow:0 0 18px rgba(11,134,168,.35)}
+html[data-theme=light] .mt-shot{border-color:var(--line);background:#eaeff9}
+html[data-theme=light] .mt-dots button{border-color:var(--line2)}
+html[data-theme=light] .eng{background:radial-gradient(ellipse at 50% 0,rgba(63,127,232,.1),transparent 70%),#eaeff9}
+html[data-theme=light] .eng-doc{background:rgba(40,70,140,.04)}
+html[data-theme=light] .eng-doc::after{background:repeating-linear-gradient(rgba(40,70,140,.5) 0 2px,transparent 2px 7px)}
+html[data-theme=light] .eng-tag,html[data-theme=light] .eng-tube{background:rgba(40,70,140,.08)}
+html[data-theme=light] .eng.done .dst .eng-tag{background:rgba(11,134,168,.14)}
+html[data-theme=light] .steps li.on::before{background-color:rgba(11,134,168,.14);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3L9.5 3.8' fill='none' stroke='%230b86a8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* the switch: a bulb at the top left, and the thread that hangs from it (drawn on a canvas, see the script) */
+.bulb{position:fixed;z-index:9;left:15px;top:80px;width:36px;height:36px;padding:6px;border:0;border-radius:50%;background:none;cursor:pointer;color:rgba(238,243,255,.42);transition:color .25s,filter .25s;view-transition-name:bulb}
+.bulb svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:fill .3s}
+.bulb.near,.bulb:focus-visible{color:rgba(238,243,255,.95)}
+.bulb:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+html[data-theme=light] .bulb{color:rgba(14,23,48,.4);filter:drop-shadow(0 0 8px rgba(255,200,60,.7))}
+html[data-theme=light] .bulb.near,html[data-theme=light] .bulb:focus-visible{color:rgba(14,23,48,.9)}
+html[data-theme=light] .bulb svg{fill:rgba(255,205,70,.85);stroke:#a87400}
+canvas.chain{position:fixed;left:0;top:0;z-index:9;width:70px;height:290px;pointer-events:none;view-transition-name:chain}
+.lampglow{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:8;pointer-events:none;opacity:0;view-transition-name:lampglow}
+/* the change of theme spreads as a circle from where it was asked (the bulb, or the search button) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+@property --vt-r{syntax:'<length>';inherits:false;initial-value:0px}
+html.theming::view-transition-new(root){-webkit-mask-image:radial-gradient(circle at var(--vt-x) var(--vt-y),#000 var(--vt-r),transparent calc(var(--vt-r) + 260px));mask-image:radial-gradient(circle at var(--vt-x) var(--vt-y),#000 var(--vt-r),transparent calc(var(--vt-r) + 260px))}
+/* to the dark it is the other way: the dark is already there, and the light is what is left, a circle around the bulb that closes on it as the bulb goes out */
+html.theming.theming-off::view-transition-old(root){z-index:2;-webkit-mask-image:radial-gradient(circle at var(--vt-x) var(--vt-y),#000 var(--vt-r),transparent calc(var(--vt-r) + 260px));mask-image:radial-gradient(circle at var(--vt-x) var(--vt-y),#000 var(--vt-r),transparent calc(var(--vt-r) + 260px))}
+html.theming.theming-off::view-transition-new(root){z-index:1;-webkit-mask-image:none;mask-image:none}
+::view-transition-group(bulb),::view-transition-group(chain),::view-transition-group(lampglow){z-index:3}
 </style>
 </head>
 <body>
@@ -430,7 +507,7 @@ h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
     </div>
         <p class="meta">Version 0.9.2 beta · Windows 10 or 11, 64-bit · Free for personal, educational and non-profit use</p>
   </div></div>
-  <div class="hero-vid"><div class="frame"><video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="videos/hero.webp" src="videos/hero.mp4" aria-label="Vixhor with several panels and album covers: Space opens a preview that plays, and the command palette finds Rename"></video></div></div>
+  <div class="hero-vid"><div class="frame"><video id="heroVideo" muted loop playsinline preload="auto" data-poster="videos/hero.webp" data-src="videos/hero.mp4" aria-label="Vixhor with several panels and album covers: Space opens a preview that plays, and the command palette finds Rename"></video><video id="heroVideoLight" muted loop playsinline preload="auto" data-poster="videos/hero-light.webp" data-src="videos/hero-light.mp4" aria-hidden="true"></video></div></div>
   <div class="wrap">
     <div class="stats rise">
       <div><b class="grad">1–2 ms</b><span>to draw 10,000 files</span></div>
@@ -459,17 +536,21 @@ h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
   <section class="gallery rise" id="videos">
     <p class="eyebrow">Videos</p>
     <h2>Watch it work</h2>
-    <p class="sub">Four recordings of the program, between a minute and a half and two minutes each.</p>
+    <p class="sub">Six short recordings of the program.</p>
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true">Quick preview</button>
       <button role="tab" aria-selected="false">Compress into archives</button>
       <button role="tab" aria-selected="false">Copy and move</button>
       <button role="tab" aria-selected="false">Panes, tabs and layouts</button>
+      <button role="tab" aria-selected="false">Music and lyrics</button>
+      <button role="tab" aria-selected="false">Video preview</button>
     </div>
     <div class="pane on"><div class="frame"><video controls playsinline preload="none" poster="videos/preview.jpg?v=2" src="videos/preview.mp4?v=2"></video></div></div>
     <div class="pane"><div class="frame"><video controls playsinline preload="none" poster="videos/compression.jpg" src="videos/compression.mp4"></video></div></div>
     <div class="pane"><div class="frame"><video controls playsinline preload="none" poster="videos/copy.jpg" src="videos/copy.mp4"></video></div></div>
     <div class="pane"><div class="frame"><video controls playsinline preload="none" poster="videos/layouts.jpg" src="videos/layouts.mp4"></video></div></div>
+    <div class="pane"><div class="frame"><video controls playsinline preload="none" poster="videos/music-demo.jpg" src="videos/music-demo.mp4"></video></div></div>
+    <div class="pane"><div class="frame"><video controls playsinline preload="none" poster="videos/video-demo.jpg" src="videos/video-demo.mp4"></video></div></div>
   </section>
 
   <section class="gallery rise">
@@ -655,15 +736,44 @@ if ('IntersectionObserver' in window) {
   document.querySelectorAll('.rise').forEach(function (el) { seen.observe(el); });
 }
 
-/* the program in the hero moves only while it can be seen, and never for people who asked for less motion */
-var heroVideo = document.getElementById('heroVideo');
-if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  heroVideo.removeAttribute('autoplay'); heroVideo.pause();
+/* the program in the hero moves only while it can be seen, and never for people who asked for less motion. There are two recordings of it, the dark one and
+   the light one, of the same length and the same steps: the one of the theme is loaded and plays; when the theme changes (vxTheme.set) the other one is made ready at
+   the same second first, so the circle of the change shows the program in the other theme, moving on from where it was. */
+var heroVideo = document.getElementById('heroVideo'), heroLight = document.getElementById('heroVideoLight'),
+    heroReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function heroNow() { return document.documentElement.dataset.theme === 'light' ? heroLight : heroVideo; }
+function heroLoad(v) { if (!v.getAttribute('src')) { v.poster = v.dataset.poster; v.src = v.dataset.src; } }
+function heroSwitch(t) {   /* a promise that is kept when the video of theme t is showing the second the other one is at (or after half a second) */
+  var from = heroNow(), to = t === 'light' ? heroLight : heroVideo;
+  if (from === to) return Promise.resolve();
+  heroLoad(to);
+  var at = from.currentTime || 0, was = !from.paused;
+  return new Promise(function (res) {
+    var done = false, tm = setTimeout(go, 600);
+    function go() { if (done) return; done = true; clearTimeout(tm); to.removeEventListener('seeked', go); res(); }
+    function seek() {
+      if (Math.abs(to.currentTime - at) < 0.05 && to.readyState >= 2) { go(); return; }
+      to.addEventListener('seeked', go);
+      try { to.currentTime = at; } catch (e) { go(); }
+    }
+    if (to.readyState >= 1) seek(); else to.addEventListener('loadedmetadata', seek, {once: true});
+  }).then(function () {
+    if (was && !heroReduced) to.play().catch(function () {});
+    setTimeout(function () { if (from !== heroNow()) from.pause(); }, 1500);
+  });
+}
+function heroWarm() { var o = heroNow() === heroLight ? heroVideo : heroLight; heroLoad(o); }   /* (the bulb was touched: the other recording is asked for now) */
+heroLoad(heroNow());
+if (heroReduced) {
+  heroNow().pause();
 } else if ('IntersectionObserver' in window) {
   new IntersectionObserver(function (list) {
-    list.forEach(function (e) { if (e.isIntersecting) { heroVideo.play().catch(function () {}); } else { heroVideo.pause(); } });
-  }).observe(heroVideo);
-}
+    list.forEach(function (e) {
+      if (e.isIntersecting) heroNow().play().catch(function () {});
+      else { heroVideo.pause(); heroLight.pause(); }
+    });
+  }).observe(document.querySelector('.hero-vid'));
+} else heroNow().play().catch(function () {});
 
 
 /* the light on the cards follows the pointer */
@@ -870,13 +980,220 @@ if (!lessMotion && 'IntersectionObserver' in window) {
   document.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = '0'; counter.observe(el); });
 }
 
+/* The light theme. The choice is kept; the first time it is the one of the system. The change spreads as a circle from where it was asked
+   (View Transitions; without them it is instant). The screenshots of "See it" have a light version in res/readme/light/ with the same name:
+   it is used only if the file exists, so the theme works before those pictures do. The hero has a video for each theme (see heroSwitch). */
+var vxTheme = (function () {
+  var root = document.documentElement, meta = document.querySelector('meta[name=theme-color]'), okLight = {}, bulb = null;
+  function lessMotion() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function get() { return root.dataset.theme === 'light' ? 'light' : 'dark'; }
+  function lightFile(src) { return src.replace('res/readme/', 'res/readme/light/'); }
+  function shots() {
+    var light = get() === 'light';
+    document.querySelectorAll('.shot').forEach(function (img) {
+      var dark = img.dataset.dark || (img.dataset.dark = img.getAttribute('src'));
+      if (!light) { if (img.getAttribute('src') !== dark) img.src = dark; return; }
+      var file = lightFile(dark);
+      if (okLight[file] === true) { img.src = file; return; }
+      if (okLight[file] !== undefined) return;
+      okLight[file] = null;
+      var t = new Image();
+      t.onload = function () { okLight[file] = true; if (get() === 'light') img.src = file; };
+      t.onerror = function () { okLight[file] = false; };
+      t.src = file;
+    });
+  }
+  function apply(t) {
+    root.dataset.theme = t;
+    if (meta) meta.content = t === 'light' ? '#f4f7fd' : '#060a14';
+    if (bulb) { bulb.setAttribute('aria-pressed', t === 'light'); bulb.title = t === 'light' ? 'Dark theme' : 'Light theme'; }
+    shots();
+  }
+  /* t: 'light' or 'dark'; x, y: where the circle starts; lamp: the warm glow of a lamp that turns on. Both ways the circle is slow and its
+     edge is wide and soft (--vt-r, a registered property, moves it) */
+  function set(t, x, y, lamp) {
+    if (t === get()) return;
+    try { localStorage.setItem('vixhor-theme', t); } catch (e) {}
+    if (!document.startViewTransition || lessMotion()) { heroSwitch(t).then(function () { apply(t); }); return; }
+    var W = innerWidth, H = innerHeight, R = Math.ceil(Math.hypot(Math.max(x, W - x), Math.max(y, H - y))) + 4,
+        light = t === 'light', ms = 1200, EDGE = 260, glow = null;
+    root.style.setProperty('--vt-x', x + 'px'); root.style.setProperty('--vt-y', y + 'px'); root.classList.add('theming'); if (!light) root.classList.add('theming-off');
+    var vt = document.startViewTransition(function () { return heroSwitch(t).then(function () { apply(t); }); });
+    var spread = null;   /* the animation of the circle: it holds its end until the transition is over, then it is dropped */
+    function done() { root.classList.remove('theming', 'theming-off'); if (spread) spread.cancel(); }
+    vt.finished.then(done, done);
+    vt.ready.then(function () {
+      /* to the light the circle of the new theme grows from the bulb; to the dark the circle of the old one shrinks onto it */
+      spread = root.animate({'--vt-r': light ? [-EDGE + 'px', R + 'px'] : [R + 'px', -EDGE + 'px']},
+                   {duration: ms, fill: 'both', easing: light ? 'cubic-bezier(.45,.05,.35,1)' : 'cubic-bezier(.65,.0,.55,.95)', pseudoElement: light ? '::view-transition-new(root)' : '::view-transition-old(root)'});
+      if (lamp) {
+        glow = document.createElement('div'); glow.className = 'lampglow';
+        glow.style.background = 'radial-gradient(circle at ' + x + 'px ' + y + 'px,rgba(255,236,170,.4),transparent 46%)';
+        document.body.appendChild(glow);
+        glow.animate(light ? [{opacity: 0}, {opacity: 1, offset: .45}, {opacity: 0}] : [{opacity: 1}, {opacity: .6, offset: .5}, {opacity: 0}],   /* the bulb loses its light as the dark closes round it */
+                     {duration: ms, easing: 'ease-in-out'}).onfinish = function () { glow.remove(); };
+      }
+    }).catch(function () {});
+  }
+  shots();
+  return {
+    get: get, set: set, shots: shots,
+    bind: function (b) { bulb = b; b.setAttribute('aria-pressed', get() === 'light'); b.title = get() === 'light' ? 'Dark theme' : 'Light theme'; },
+    warm: function () { /* the light pictures are asked for when the bulb is first touched, so the change finds them ready */
+      heroWarm();
+      document.querySelectorAll('.shot').forEach(function (img) {
+        var file = lightFile(img.dataset.dark || img.getAttribute('src'));
+        if (okLight[file] === undefined) { okLight[file] = null; var t = new Image(); t.onload = function () { okLight[file] = true; }; t.onerror = function () { okLight[file] = false; }; t.src = file; }
+      });
+    }
+  };
+})();
+
+/* The bulb that switches the theme: at the top left, under the bar. A thread comes out of it when the pointer is over it, and is reeled in when
+   the pointer leaves. Pull the button down and let go: it bounces and the theme changes (a click, or Enter on the bulb, pulls it too). On touch
+   screens there is nothing hanging all the time: a tap pulls the thread once. The thread is a chain of points (Verlet) drawn on a small canvas. */
+(function () {
+  var header = document.querySelector('header');
+  var bulb = document.createElement('button');
+  bulb.className = 'bulb'; bulb.type = 'button'; bulb.setAttribute('aria-label', 'Switch between the light and the dark theme');
+  bulb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg>';
+  var cv = document.createElement('canvas'); cv.className = 'chain'; cv.setAttribute('aria-hidden', 'true');
+  header.insertAdjacentElement('afterend', bulb); bulb.insertAdjacentElement('afterend', cv);
+  vxTheme.bind(bulb);
+  var ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), CW = 70, CH = 290;
+  cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  var BX = 33, BY0 = 116;   /* the base of the bulb: where the thread comes out */
+  var N = 9, L = 8.5, TOTAL = N * L, HH = 28, G = .42, DAMP = .986, K = .09, C = .12, STIFF = .14, MAXSLIDE = 28, TRIG = 15;
+  var P = [], slide = 0, sv = 0, len = 0, drag = false, armed = true, m = {x: 0, y: 0}, want = false, leaveT = 0, running = false, visible = false, last = 0, pull = false,
+      touch = matchMedia('(hover:none)').matches;
+  /* k: the part of the thread that is out of the bulb while it is held or right after; grab: where the button was taken hold of */
+  var k = 1, grab = 0, MINLEN = 14;
+
+  function reset() { P = []; for (var i = 0; i <= N; i++) { var y = BY0 - HH + i * 1.2; P.push({x: BX, y: y, px: BX, py: y}); } slide = 0; sv = 0; k = 1; }
+  reset();
+  function flip() { vxTheme.set(vxTheme.get() === 'light' ? 'dark' : 'light', BX, BY0 - 18, true); }
+  function Lc() { return 1.2 + (L - 1.2) * len; }
+
+  function step() {
+    var lc = Lc(), total = N * lc;
+    if (pull && len > .8) { pull = false; slide = MAXSLIDE; sv = 0; }
+    var cx = 0, cy = 1, endD = total;
+    if (drag) {   /* never above the bulb; grab keeps the button where it was under the pointer */
+      cx = m.x - BX; cy = Math.max(8, m.y - BY0);
+      endD = Math.max(MINLEN, Math.hypot(cx, cy) - grab);
+      slide = Math.max(0, Math.min(MAXSLIDE, endD - total)); sv = 0;
+    } else { sv += -K * slide - C * sv; slide += sv; if (slide < -5) { slide = -5; sv = Math.abs(sv) * .25; } k += (1 - k) * .18; }
+    var pinY = BY0 + slide - HH * (1 - len);   /* the button is inside the bulb when the thread is reeled in */
+    if (armed && slide >= TRIG && len > .8) { armed = false; flip(); }
+    if (!armed && slide < 4) armed = true;
+    P[0].x = BX; P[0].y = pinY; P[0].px = BX; P[0].py = pinY;
+    if (drag) {
+      /* a held thread is a retractable cord: straight from the bulb to the hand, shorter when the button is pushed up. Left with all its
+         length it would have to fold on itself, and the button, which turns with its last part, would jump from side to side */
+      var dy = cy + BY0 - pinY, dd = Math.hypot(cx, dy) || 1, out = Math.max(MINLEN, Math.min(total, endD - slide));
+      k = out / total;
+      for (var h = 1; h <= N; h++) { var ph = P[h]; ph.x = ph.px = BX + cx / dd * out * h / N; ph.y = ph.py = pinY + dy / dd * out * h / N; }
+      return;
+    }
+    var seg = lc * k;
+    for (var i = 1; i <= N; i++) {
+      var p = P[i];
+      var vx = (p.x - p.px) * DAMP, vy = (p.y - p.py) * DAMP;
+      p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + (i === N ? G * 2.4 : G);
+    }
+    for (var it = 0; it < 18; it++) {
+      for (var q = 1; q < N; q++) { var pa = P[q - 1], pb = P[q], pc = P[q + 1]; pb.x += ((pa.x + pc.x) / 2 - pb.x) * STIFF; pb.y += ((pa.y + pc.y) / 2 - pb.y) * STIFF; }
+      for (var j = 0; j < N; j++) {
+        var a = P[j], b = P[j + 1], ddx = b.x - a.x, ddy = b.y - a.y, dist = Math.hypot(ddx, ddy) || .0001, diff = (dist - seg) / dist;
+        if (j === 0) { b.x -= ddx * diff; b.y -= ddy * diff; }
+        else { a.x += ddx * diff * .5; a.y += ddy * diff * .5; b.x -= ddx * diff * .5; b.y -= ddy * diff * .5; }
+      }
+    }
+  }
+
+  function curve() {
+    ctx.beginPath(); ctx.moveTo(BX, BY0 - HH - 2); ctx.lineTo(P[0].x, P[0].y); ctx.lineTo((P[0].x + P[1].x) / 2, (P[0].y + P[1].y) / 2);
+    for (var i = 1; i < N; i++) ctx.quadraticCurveTo(P[i].x, P[i].y, (P[i].x + P[i + 1].x) / 2, (P[i].y + P[i + 1].y) / 2);
+    ctx.lineTo(P[N].x, P[N].y);
+  }
+  function draw() {
+    ctx.clearRect(0, 0, CW, CH);
+    if (len < .01 && !drag) return;
+    var light = vxTheme.get() === 'light', hair = light ? 'rgba(14,23,48,.55)' : 'rgba(238,243,255,.6)';
+    /* reeled in, the thread and the button shrink and fade into the bulb: nothing is cut */
+    var a = Math.min(1, len / .45); a = a * a * (3 - 2 * a);
+    ctx.save(); ctx.globalAlpha = a; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    /* the thread is seen from the base of the bulb down (the glass is see-through); only the line is cut, never the button */
+    ctx.save(); ctx.beginPath(); ctx.rect(0, BY0 - 7, CW, CH); ctx.clip();
+    curve(); ctx.lineWidth = 1.1; ctx.strokeStyle = hair; ctx.stroke(); ctx.restore();
+    var e = P[N], f = P[N - 1];
+    ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(Math.atan2(e.y - f.y, e.x - f.x) - Math.PI / 2); ctx.scale(.35 + .65 * a, .35 + .65 * a);
+    ctx.beginPath(); ctx.arc(0, 2, 2, 0, 6.2832); ctx.lineWidth = 1.1; ctx.strokeStyle = hair; ctx.stroke();
+    ctx.shadowColor = 'rgba(63,111,230,.65)'; ctx.shadowBlur = 14;
+    var g = ctx.createLinearGradient(-12, 3, 12, 27); g.addColorStop(0, '#2f9fd8'); g.addColorStop(.55, '#3f6fe6'); g.addColorStop(1, '#6a5ce8');
+    ctx.beginPath(); ctx.arc(0, 15, 12, 0, 6.2832); ctx.fillStyle = g; ctx.fill(); ctx.shadowBlur = 0;
+    ctx.lineWidth = .8; ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.stroke();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6;
+    if (!light) {   /* a sun: the next theme is the light one */
+      ctx.beginPath(); ctx.arc(0, 15, 3.3, 0, 6.2832); ctx.stroke();
+      for (var i = 0; i < 8; i++) { var an = i * Math.PI / 4; ctx.beginPath(); ctx.moveTo(Math.cos(an) * 5.4, 15 + Math.sin(an) * 5.4); ctx.lineTo(Math.cos(an) * 7, 15 + Math.sin(an) * 7); ctx.stroke(); }
+    } else {        /* a moon: the next theme is the dark one */
+      ctx.beginPath(); ctx.arc(0, 15, 5.4, 0, 6.2832); ctx.arc(2.1, 13.6, 3.5, 0, 6.2832); ctx.fillStyle = '#fff'; ctx.fill('evenodd');
+    }
+    ctx.restore(); ctx.restore();
+  }
+
+  function loop(now) {
+    var dt = Math.min(64, now - (last || now)); last = now;
+    var tgt = (want || drag) ? 1 : 0;
+    if (tgt && len === 0 && !visible) { reset(); visible = true; }
+    len += (tgt - len) * (1 - Math.exp(-dt / (tgt ? 120 : 150)));   /* it comes out fast and goes in a little slower */
+    if (tgt && len > .995) len = 1;
+    if (!tgt && len < .012) { len = 0; visible = false; }
+    step(); draw();
+    if (len === 0 && !tgt && !pull) running = false;
+    if (running) requestAnimationFrame(loop); else last = 0;
+  }
+  function wake() { if (!running) { running = true; requestAnimationFrame(loop); } }
+
+  function nearEnd(p) { var e = P[N]; return Math.hypot(p.x - e.x, p.y - (e.y + 15)) < 19; }
+  function onBulb(p) { return p.x > 4 && p.x < 62 && p.y > 72 && p.y < 124; }
+  function inArea(p) { return p.x > 4 && p.x < 66 && p.y > 72 && p.y < BY0 + TOTAL + MAXSLIDE + HH + 30; }
+  function leave() { clearTimeout(leaveT); leaveT = setTimeout(function () { if (drag) return; want = false; bulb.classList.remove('near'); wake(); }, 300); }
+
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    var p = m = {x: e.clientX, y: e.clientY};
+    if (drag || (want ? inArea(p) : onBulb(p))) { clearTimeout(leaveT); if (!want) { want = true; bulb.classList.add('near'); vxTheme.warm(); } wake(); }
+    else if (want) leave();
+    document.documentElement.style.cursor = drag ? 'grabbing' : (len > .85 && nearEnd(p) ? 'grab' : '');
+  });
+  window.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch' || e.button !== 0) return;
+    var p = m = {x: e.clientX, y: e.clientY};
+    if (len > .85 && nearEnd(p)) { grab = Math.hypot(p.x - BX, p.y - BY0) - Math.hypot(P[N].x - BX, P[N].y - BY0); drag = true; document.documentElement.setPointerCapture(e.pointerId); wake(); e.preventDefault(); }
+  });
+  function release() { if (!drag) return; drag = false; wake(); }
+  window.addEventListener('pointerup', release); window.addEventListener('pointercancel', release); window.addEventListener('blur', release);
+  document.documentElement.addEventListener('mouseleave', function () { if (!drag) leave(); });
+  bulb.addEventListener('focus', function () { want = true; bulb.classList.add('near'); vxTheme.warm(); wake(); });
+  bulb.addEventListener('blur', function () { want = false; bulb.classList.remove('near'); wake(); });
+  bulb.addEventListener('click', function () {   /* a click, the keyboard or a tap: the thread comes out if it was not out, and is pulled once */
+    var shown = want; want = true; pull = true; vxTheme.warm(); wake();
+    if (!shown && document.activeElement !== bulb) { bulb.classList.add('near'); clearTimeout(leaveT); leaveT = setTimeout(function () { if (!drag) { want = false; bulb.classList.remove('near'); wake(); } }, touch ? 1500 : 900); }
+  });
+  window.__vxChain = {get: function () { return {slide: slide, len: len, want: want, end: [P[N].x, P[N].y], theme: vxTheme.get()}; }};
+})();
+
 /* The command palette of the page: Ctrl+Shift+P, like in Vixhor. The commands are those of Vixhor (CMD_NAMES and HOTKEYS in src/commands.c,
    taken by a script), the first group jumps around the page. */
 (function () {
   var CMDS = [["Open",["Enter"]],["Open in new tab",["Ctrl","Enter"]],["Open in right split",["Ctrl","Shift","Enter"]],["Open in new window",["Shift","Enter"]],["Copy",["Ctrl","C"]],["Cut",["Ctrl","X"]],["Paste",["Ctrl","V"]],["Copy files to next panel",["Ctrl","F6"]],["Move files to next panel",["Shift","F6"]],["Move to Recycle Bin",["Del"]],["Delete permanently",["Shift","Del"]],["Duplicate",["Ctrl","D"]],["Rename",["F2"]],["Properties",["Alt","Enter"]],["Copy as path",["Ctrl","Alt","C"]],["Create folder",["Ctrl","Shift","N"]],["Create file",["Ctrl","Alt","N"]],["Open address bar",["Ctrl","L"]],["Filter",["Ctrl","F"]],["Search in subfolders",["Ctrl","Shift","F"]],["Refresh",["Ctrl","R"]],["Back to folder",["Alt","←"]],["Forward to folder",["Alt","→"]],["Up to folder",["Alt","↑"]],["View details",["Ctrl","Shift","1"]],["View list",["Ctrl","Shift","2"]],["View medium icons",["Ctrl","Shift","3"]],["View large icons",["Ctrl","Shift","4"]],["View XL icons",["Ctrl","Shift","5"]],["Sort by name",["Alt","1"]],["Sort by date modified",["Alt","2"]],["Sort by type",["Alt","3"]],["Sort by size",["Alt","4"]],["Sort by date created",[]],["Clear grouping",[]],["Group by name",[]],["Group by type",[]],["Group by date modified",[]],["Group by size",[]],["Collapse all groups",[]],["Expand all groups",[]],["Quick View",["Space"]],["Toggle Quick View",["Ctrl","I"]],["Split right",["Ctrl","E"]],["Close panel",["Ctrl","Shift","W"]],["Select next panel",["Ctrl","Shift","→"]],["Select previous panel",["Ctrl","Shift","←"]],["Even all panels",[]],["New tab",["Ctrl","T"]],["Duplicate tab",["Ctrl","Shift","D"]],["Close tab",["Ctrl","W"]],["Close other tabs",[]],["Reopen closed tab",["Ctrl","Shift","T"]],["Select next tab",["Ctrl","Tab"]],["Select previous tab",["Ctrl","Shift","Tab"]],["Select 1st tab",["Ctrl","1"]],["Select 2nd tab",["Ctrl","2"]],["Select 3rd tab",["Ctrl","3"]],["Select 4th tab",["Ctrl","4"]],["Select 5th tab",["Ctrl","5"]],["Select 6th tab",["Ctrl","6"]],["Select 7th tab",["Ctrl","7"]],["Select 8th tab",["Ctrl","8"]],["Select last tab",["Ctrl","9"]],["Shift tab left",["Ctrl","Shift","PgUp"]],["Shift tab right",["Ctrl","Shift","PgDn"]],["New window",["Ctrl","N"]],["Toggle folder bookmark",["Ctrl","B"]],["Toggle sidebar",["Ctrl","Shift","B"]],["Go to",["Ctrl","P"]],["Command palette",["Ctrl","Shift","P"]],["Settings",["Ctrl",","]],["Context menu",["Shift","F10"]],["Main menu",["Alt","M"]],["Zoom in",["Ctrl","+"]],["Zoom out",["Ctrl","−"]],["Reset font size",["Ctrl","0"]],["Toggle hidden files",["Ctrl","H"]],["Toggle file extensions",["Ctrl","Shift","X"]],["Select all",["Ctrl","A"]],["Cancel selection",[]],["Invert selection",["Ctrl","Shift","I"]],["Open File Explorer",["Ctrl","Shift","O"]],["Open terminal here",["Ctrl","`"]],["Show more options",[]],["Clear recents",[]],["Clear bookmarks",[]],["Toggle light/dark theme",["Ctrl","Shift","L"]],["About",[]],["Close window",[]],["Toggle show folders",["Ctrl","Alt","D"]],["Toggle show files",["Ctrl","Alt","F"]],["Paste shortcut",["Ctrl","Shift","V"]],["Copy as path (smart)",["Ctrl","Shift","C"]],["Copy relative path",["Ctrl","Shift","Alt","C"]],["Copy name",["Ctrl","Shift","Alt","N"]],["Copy containing path",["Ctrl","Shift","Alt","P"]],["Open containing path in tab",["Ctrl","Alt","Enter"]],["Open relative path",["Ctrl","Alt","O"]],["Add bookmark",["Ctrl","Alt","Q"]],["Remove bookmark",[]],["Install Explorer menu integration",[]],["Remove Explorer menu integration",[]],["New",["F7"]],["New text file",["Ctrl","Alt","T"]],["New Markdown file",["Ctrl","Alt","M"]],["New file with extension",["Ctrl","Shift","Alt","F"]],["New file from clipboard",[]],["Undo",["Ctrl","Z"]],["Redo",["Ctrl","Y"]],["Batch rename",["Ctrl","M"]],["Rename selected in sequence",["Shift","F2"]],["Columns",["Ctrl","Alt","H"]],["Move column left",["Shift","Alt","←"]],["Move column right",["Shift","Alt","→"]],["Size column to fit",[]],["Size all columns to fit",["Ctrl","Alt","0"]],["Close column",[]],["Restore default columns",["Ctrl","Alt","R"]],["Restore factory columns",[]],["File types",["Ctrl","Alt","Y"]],["Clear filters",["Ctrl","Alt","X"]],["Copy list of names",["Ctrl","Alt","L"]],["Copy list as tree",[]],["Copy list as CSV",[]],["Copy list as Markdown",[]],["Copy list as HTML",[]],["Export list",["Ctrl","Alt","S"]],["Print list",["Ctrl","Alt","P"]],["Select by pattern",["Ctrl","Alt","A"]],["Select all of same type",["Ctrl","Shift","Alt","A"]],["Open with",["Ctrl","Shift","Alt","O"]],["Run as admin",["Ctrl","Shift","Alt","Enter"]],["Create shortcut",["Ctrl","Alt","K"]],["Create symbolic link",["Ctrl","Shift","Alt","K"]],["Create hard link",["Ctrl","Shift","Alt","H"]],["Compress to ZIP",["Ctrl","Alt","Z"]],["Extract ZIP to folder",["Ctrl","Shift","Alt","E"]],["Extract ZIP here",["Ctrl","Shift","Alt","Z"]],["Recycle Bin",["Ctrl","Alt","B"]],["Restore from Recycle Bin",["Ctrl","Shift","Alt","R"]],["Empty Recycle Bin",[]],["Save columns as default",[]],["View tree",["Ctrl","Shift","6"]],["View columns",["Ctrl","Shift","7"]],["Toggle flat view (all files of subfolders)",["Ctrl","Shift","8"]],["Open in tree",["Num +"]],["Close in tree",["Num −"]],["Open all in tree",["Num *"]],["Close all in tree",["Shift","Num −"]],["Set keyboard shortcut",[]],["Reset keyboard shortcuts",[]],["Open terminal here as admin",[]],["Open in terminal",[]],["Open in terminal as admin",[]],["Print list of this folder",[]],["Print list of selection",[]],["Cycle context menu style",[]],["Set flat view exclusions",[]],["Paste only newer",[]],["Paste if size or date differ",[]],["Paste and verify",[]],["Advanced paste",["Ctrl","Alt","V"]],["Swap panels",["Ctrl","Shift","S"]],["Toggle panel grid",[]],["Toggle extra sidebar",[]],["Toggle mini tree",[]],["Set tree path tracing color",[]],["Pin tab",[]],["Lock tab",[]],["Copy tab path",[]],["Tab properties",[]],["Unlock file",[]],["Calculate MD5",[]],["Calculate SHA-256",[]],["Verify checksum from clipboard",[]],["Create .md5 file",[]],["Create .sha256 file",[]],["Verify checksum file",[]],["Split file into parts",[]],["Join file parts",[]],["Toggle tag: Red",["Ctrl","Alt","1"]],["Toggle tag: Orange",["Ctrl","Alt","2"]],["Toggle tag: Yellow",["Ctrl","Alt","3"]],["Toggle tag: Green",["Ctrl","Alt","4"]],["Toggle tag: Blue",["Ctrl","Alt","5"]],["Toggle tag: Purple",["Ctrl","Alt","6"]],["Toggle tag: Gray",["Ctrl","Alt","7"]],["Tag items",["Ctrl","Alt","G"]],["New tag",[]],["Remove all tags",[]],["Show tagged items",[]],["Delete tag",[]],["Comments",[]],["New workspace",[]],["Add to workspace",["Ctrl","Alt","W"]],["Open workspace",["Ctrl","Alt","J"]],["Remove from workspace",[]],["Rename workspace",[]],["Delete workspace",[]],["Save search",[]],["Saved searches",["Ctrl","Alt","I"]],["Delete saved search",[]],["Search history",[]],["Clear search history",[]],["Search tabs",["Ctrl","Alt","U"]],["Search in file contents",["Ctrl","Shift","G"]],["Find in Quick View text",["Ctrl","Alt","E"]],["Next match in Quick View",["F3"]],["Previous match in Quick View",["Shift","F3"]],["Refresh tags and workspaces",[]],["Calculate SHA-1",[]],["Calculate CRC-32",[]],["Calculate xxHash64",[]],["Compare and synchronize folders",[]],["Undo synchronization",[]],["Find duplicate files",[]],["Restore context menu entries to original places",[]],["Cycle Quick View location",["Shift","Space"]],["Toggle hex view in Quick View",[]],["Toggle file details in Quick View",[]],["Resize pictures to 50%",[]],["Resize pictures to 25%",[]],["Resize pictures to 1920 px",[]],["Resize pictures to 1280 px",[]],["Resize pictures to 800 px",[]],["Resize pictures",[]],["Convert pictures to JPEG",[]],["Convert pictures to PNG",[]],["Convert pictures to BMP",[]],["Convert pictures to TIFF",[]],["Convert pictures to GIF",[]],["Convert pictures",[]],["Pictures to PDF",[]],["Text to PDF",[]],["Merge PDFs",[]],["Extract PDF pages",[]],["Split PDF",[]],["Toggle system files",["Ctrl","Shift","H"]],["Toggle toolbar",[]],["Advanced search",[]],["Toolbar icons",[]],["Toggle folder tree",[]],["Toggle tree path tracing",[]],["Toggle sidebar bookmarks",[]],["Toggle sidebar recent",[]],["Toggle folder sizes",[]],["Toggle folder sizes on SSD",[]],["Toggle folder sizes on HDD",[]],["Toggle folder sizes on network",[]],["Toggle checkboxes",[]],["Toggle sidebar of this panel",["Ctrl","Shift","A"]],["Panel layouts",[]],["Text statistics",[]],["Count lines and characters in all files",[]],["Stop counting lines and characters",[]],["Toggle document thumbnails",[]],["Eject drive",[]],["Toggle full screen",["F11"]],["View XXL icons",[]],["Group by category",[]],["Pin view for all folders",[]],["Apply view to subfolders",[]],["Count DNA sequences in all files",[]],["Create .sha1 file",[]],["Create .sfv file",[]],["Create .xxh64 file",[]],["Format drive",[]],["Check drive",[]],["Disk Management",[]],["Pin name column",[]],["Compress to 7z",[]],["Compress to ZIP with password",[]],["Forget saved archive passwords",[]],["Compress",[]],["Extract",[]],["Test archive",[]],["Support Vixhor on Ko-fi",[]],["View tiles",[]],["Toggle details under icons",[]],["Shortcuts and tips",["F1"]],["Split down",["Ctrl","Shift","E"]],["Remove PDF password",[]],["Saved passwords",[]],["Clean up empty files and folders",[]],["Edit audio tags",[]],["Close tabs to the right",[]],["Convert to Unix line endings (LF)",[]],["Convert to Windows line endings (CRLF)",[]],["Convert to UTF-8",[]],["Convert to UTF-8 with BOM",[]],["Convert to UTF-16",[]],["Convert to ANSI",[]],["Encode as Base64",[]],["Decode Base64",[]],["Convert Markdown to text",[]],["Convert Markdown to HTML",[]],["Convert HTML to text",[]],["Convert CSV to TSV",[]],["Convert TSV to CSV",[]],["Convert CSV to JSON",[]],["Convert JSON to CSV",[]],["Indent JSON",[]],["Minify JSON",[]],["Convert CSV to Markdown table",[]],["Convert CSV to HTML table",[]],["Convert SRT to VTT",[]],["Convert VTT to SRT",[]],["Convert PDF to text",[]],["Convert PDF to PNG pictures",[]],["Convert PDF to JPEG pictures",[]],["Convert PDF to Word document",[]],["Convert PDF to Excel workbook",[]],["Convert document to text",[]],["Convert SVG to PNG picture",[]],["Convert picture to ICO icon",[]],["Overwrite original when converting (toggle)",[]],["Save settings profile",[]],["Load settings profile",[]],["Import settings profile",[]],["Convert audio to WAV",[]],["Convert audio to FLAC",[]],["Convert audio to MP3",[]],["Convert audio to M4A",[]],["Convert audio",[]],["Volume gain",[]],["Remove this tag from the selection",[]],["Move the files to the Recycle Bin",[]],["Toggle sidebar tags",[]],["Toggle sidebar workspaces",[]],["Toggle sidebar saved searches",[]],["Check for updates",[]],["Use Vixhor instead of File Explorer",[]],["Restore Windows (File Explorer opens folders)",[]],["Stop applying view to new subfolders",[]],["Use this folder as the template",[]],["Apply the template to this folder",[]],["Apply the template to this folder and its subfolders",[]],["Reset the template",[]],["Play or pause the sound in the preview",["Ctrl","Space"]],["Edit as administrator",[]],["Open with\\x2026 as administrator",[]],["Restart as administrator",[]],["Restart without administrator rights",[]],["Toggle light page in Quick View",[]],["Compress each to ZIP",[]],["Compress each to 7z",[]],["Calculate SHA-384",[]],["Calculate SHA-512",[]],["Create .sha384 file",[]],["Create .sha512 file",[]],["Back up Vixhor data",[]],["Restore Vixhor data",[]],["Automatic backup of Vixhor data",[]],["Number all items",[]],["Number files only",[]],["Toggle tag icons beside names",[]],["Toggle comment icons beside names",[]],["Remove all comments",[]]];
   var PAGE = [['Download Vixhor', '#download'], ['Watch it work (videos)', '#videos'], ['Speed test', '#speed'], ['Vixhor vs File Explorer', '#compare'], ['Features', '#features'],
               ['Every feature', '#all'], ['Privacy', '#privacy'], ['License', '#license'],
-              ['GitHub', 'https://github.com/edukode-lab/Vixhor'], ['Support on Ko-fi', 'https://ko-fi.com/edukode']];
+              ['GitHub', 'https://github.com/edukode-lab/Vixhor'], ['Support on Ko-fi', 'https://ko-fi.com/edukode'],
+              ['Theme: Light', 'theme:light'], ['Theme: Dark', 'theme:dark']];
   var pal = document.getElementById('pal'), q = document.getElementById('palQ'), list = document.getElementById('palList'),
       say = document.getElementById('palSay'), get = document.getElementById('palGet'), rows = [], sel = 0, back = null;
   var TOTAL = CMDS.length + ' commands · in Vixhor, open this with <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd>';
@@ -907,7 +1224,7 @@ if (!lessMotion && 'IntersectionObserver' in window) {
     if (sel >= rows.length) sel = 0;
     var n = 0;
     function row(r) {
-      var name = lit(r.it[0], words), right = r.page ? '<em>' + (r.it[1][0] === '#' ? 'on this page' : 'opens a site') + '</em>' : keys(r.it[1]);
+      var name = lit(r.it[0], words), right = r.page ? '<em>' + (r.it[1].slice(0, 6) === 'theme:' ? (r.it[1].slice(6) === vxTheme.get() ? 'current theme' : 'changes the theme') : r.it[1][0] === '#' ? 'on this page' : 'opens a site') + '</em>' : keys(r.it[1]);
       return '<li role="option" id="pal' + n + '" data-n="' + n + '"' + (n++ === sel ? ' class="sel" aria-selected="true"' : '') + '><span>' + name + '</span>' + right + '</li>';
     }
     if (pg.length) html += '<h4>On this page</h4>' + pg.map(row).join('');
@@ -928,6 +1245,12 @@ if (!lessMotion && 'IntersectionObserver' in window) {
     var r = rows[n]; if (!r) return;
     if (r.page) {
       close();
+      if (r.it[1].slice(0, 6) === 'theme:') {   /* the change is born at the bulb and ends at it, from here too (the middle of the window if there is no bulb) */
+        var b = document.querySelector('.bulb'), br = b ? b.getBoundingClientRect() : null;
+        if (br && br.width) vxTheme.set(r.it[1].slice(6), br.left + br.width / 2, br.top + br.height / 2, true);
+        else vxTheme.set(r.it[1].slice(6), innerWidth / 2, 40, false);
+        return;
+      }
       if (r.it[1][0] === '#') { var t = document.querySelector(r.it[1]); if (t) t.scrollIntoView({behavior: lessMotion() ? 'auto' : 'smooth'}); history.replaceState(null, '', r.it[1]); }
       else window.open(r.it[1], '_blank', 'noopener');
       return;
