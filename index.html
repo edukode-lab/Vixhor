@@ -7,6 +7,9 @@
 <meta name="description" content="Vixhor is a native file manager for Windows, designed for speed and deep customization. Free for personal use.">
 <link rel="icon" href="res/logo.svg">
 <link rel="canonical" href="https://vixhor.com/">
+<link rel="alternate" hreflang="en" href="https://vixhor.com/">
+<link rel="alternate" hreflang="es" href="https://vixhor.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://vixhor.com/">
 <meta name="theme-color" content="#060a14">
 <script>/* the theme is set before the first paint, so there is no flash: the saved choice, else the one of the system */
 (function(){var t;try{t=localStorage.getItem('vixhor-theme')}catch(e){}
@@ -27,7 +30,7 @@ if(t==='light')document.querySelector('meta[name=theme-color]').content='#f4f7fd
 <meta name="twitter:description" content="Designed for speed and deep customization. Preview almost anything with Space, up to four panels with tabs, safe copying, no telemetry.">
 <meta name="twitter:image" content="https://vixhor.com/res/og-image.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vixhor","url":"https://vixhor.com/","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11 (64-bit)","softwareVersion":"0.9.3 beta","fileSize":"9 MB","downloadUrl":"https://github.com/edukode-lab/Vixhor/releases/download/v0.9.3-beta/Vixhor-0.9.3-beta-Setup.exe","image":"https://vixhor.com/res/og-image.jpg","description":"A native file manager for Windows, designed for speed and deep customization.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Eduardo Tovar Luque"},"featureList":["Up to four panels with tabs","Preview of almost any file with Space","Safe copy engine that never leaves half-written files","Command palette","Batch rename","Duplicate finder","Folder compare and synchronize","PDF tools and file converters","Over 160 settings and 25 color schemes"],"screenshot":["https://vixhor.com/res/player.webp","https://vixhor.com/res/readme/showcase-tidy.webp"],"license":"https://github.com/edukode-lab/Vixhor/blob/main/LICENSE.md","sameAs":["https://github.com/edukode-lab/Vixhor","https://github.com/edukode-lab"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vixhor","url":"https://vixhor.com/","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11 (64-bit)","softwareVersion":"0.9.3 beta","fileSize":"9 MB","downloadUrl":"https://github.com/edukode-lab/Vixhor/releases/download/v0.9.3-beta/Vixhor-0.9.3-beta-Setup-en.exe","image":"https://vixhor.com/res/og-image.jpg","description":"A native file manager for Windows, designed for speed and deep customization.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Eduardo Tovar Luque"},"featureList":["Up to four panels with tabs","Preview of almost any file with Space","Safe copy engine that never leaves half-written files","Command palette","Batch rename","Duplicate finder","Folder compare and synchronize","PDF tools and file converters","Over 160 settings and 25 color schemes"],"screenshot":["https://vixhor.com/res/player.webp","https://vixhor.com/res/readme/showcase-tidy.webp"],"license":"https://github.com/edukode-lab/Vixhor/blob/main/LICENSE.md","sameAs":["https://github.com/edukode-lab/Vixhor","https://github.com/edukode-lab"]}
 </script>
 <style>
 :root{--bg:#060a14;--panel:rgba(255,255,255,.035);--line:rgba(148,178,255,.13);--line2:rgba(148,178,255,.28);--text:#eef3ff;--soft:#95a6cb;--cyan:#52d6ee;--blue:#3f7fe8;--violet:#8d7bff}
@@ -500,6 +503,15 @@ html.theming::view-transition-new(root){-webkit-mask-image:radial-gradient(circl
 html.theming.theming-off::view-transition-old(root){z-index:2;-webkit-mask-image:radial-gradient(circle at var(--vt-x) var(--vt-y),#000 var(--vt-r),transparent calc(var(--vt-r) + 260px));mask-image:radial-gradient(circle at var(--vt-x) var(--vt-y),#000 var(--vt-r),transparent calc(var(--vt-r) + 260px))}
 html.theming.theming-off::view-transition-new(root){z-index:1;-webkit-mask-image:none;mask-image:none}
 ::view-transition-group(bulb),::view-transition-group(chain),::view-transition-group(lampglow){z-index:3}
+.lang{display:inline-flex;align-items:center;height:34px;padding:0 12px;border:1px solid var(--line2);border-radius:99px;color:var(--soft);font-size:13px;white-space:nowrap;transition:color .2s,border-color .2s}
+.lang:hover{color:var(--text);border-color:var(--cyan)}
+@media(max-width:560px){header .lang{display:none}}
+.langbar{position:fixed;left:50%;bottom:22px;z-index:25;transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);padding:10px 12px 10px 18px;border:1px solid var(--line2);border-radius:99px;background:rgba(10,16,32,.92);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.45);color:var(--text);font-size:14px}
+.langbar[hidden]{display:none}
+.langbar .btn{padding:7px 16px;font-size:13.5px;white-space:nowrap}
+.langbar button{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:none;color:var(--soft);font-size:15px;cursor:pointer}
+.langbar button:hover{color:var(--text)}
+@media(max-width:560px){.langbar{border-radius:20px;flex-wrap:wrap;justify-content:center;bottom:14px}}
 </style>
 </head>
 <body>
@@ -507,11 +519,12 @@ html.theming.theming-off::view-transition-new(root){z-index:1;-webkit-mask-image
 <header><div class="bar">
   <a class="brand" href="#top"><img src="res/logo.svg" alt="">Vixhor</a>
   <nav><a href="#features">Features</a><a href="#videos">Videos</a><a href="#speed">Speed</a><a href="#privacy">Privacy</a><a href="#license">License</a></nav>
+  <a class="lang" href="/es/" hreflang="es" lang="es">Español</a>
   <button class="palbtn" type="button" id="palBtn" aria-label="Search the commands of Vixhor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="k">Commands</span></button>
   <button class="menubtn" type="button" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <a class="btn main" href="#download">Download free</a>
 </div>
-<div class="mnav" id="mnav" role="navigation" aria-label="Sections"><a href="#features">Features</a><a href="#videos">Videos</a><a href="#speed">Speed</a><a href="#compare">Compare</a><a href="#privacy">Privacy</a><a href="#license">License</a><button class="pal" type="button" id="mnavPal">Search the commands of Vixhor</button></div>
+<div class="mnav" id="mnav" role="navigation" aria-label="Sections"><a href="#features">Features</a><a href="#videos">Videos</a><a href="#speed">Speed</a><a href="#compare">Compare</a><a href="#privacy">Privacy</a><a href="#license">License</a><a href="/es/" hreflang="es" lang="es">Español</a><button class="pal" type="button" id="mnavPal">Search the commands of Vixhor</button></div>
 </header>
 
 <div class="hero" id="top">
@@ -521,7 +534,7 @@ html.theming.theming-off::view-transition-new(root){z-index:1;-webkit-mask-image
     <h1>A <span class="grad">free</span> native file manager for Windows</h1>
     <p class="lead">Designed for speed and deep customization.</p>
     <div class="actions">
-      <a class="btn main" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.3-beta/Vixhor-0.9.3-beta-Setup.exe">Download free (9 MB)</a>
+      <a class="btn main" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.3-beta/Vixhor-0.9.3-beta-Setup-en.exe">Download free (9 MB)</a>
       <a class="btn" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.3-beta/Vixhor-0.9.3-beta-Portable.zip">Portable zip (9 MB)</a>
     </div>
         <p class="meta">Version 0.9.3 beta<span class="dot"></span><a class="wnl" href="#whatsnew">What’s new</a> · Windows 10 or 11, 64-bit · Free for personal, educational and non-profit use</p>
@@ -678,9 +691,9 @@ html.theming.theming-off::view-transition-new(root){z-index:1;-webkit-mask-image
         <div class="card">
           <h3>Installer</h3>
           <p>Adds a Start menu shortcut, can add "Open in Vixhor" to the right-click menu. Uninstalling undoes it and asks whether to delete your data.</p>
-          <a class="btn main" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.3-beta/Vixhor-0.9.3-beta-Setup.exe">Vixhor-0.9.3-beta-Setup.exe</a>
+          <a class="btn main" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.3-beta/Vixhor-0.9.3-beta-Setup-en.exe">Vixhor-0.9.3-beta-Setup-en.exe</a>
           <p class="small">SHA-256</p>
-          <code class="hash">00B46C1366CD1A8E28BA351550EB5DC0F6FC4EF8B25DAA5429DFF27B4D07EC2C</code>
+          <code class="hash">F09214E78526923A63652E466B230424218FB5629FF45FECE49DF7A514927331</code>
         </div>
         <div class="card">
           <h3>Portable</h3>
@@ -702,7 +715,7 @@ html.theming.theming-off::view-transition-new(root){z-index:1;-webkit-mask-image
         </ul>
         <div class="wn-foot"><a href="https://github.com/edukode-lab/Vixhor/releases/tag/v0.9.3-beta" target="_blank" rel="noopener">Full release notes on GitHub &rarr;</a><span>Earlier versions: <a href="https://github.com/edukode-lab/Vixhor/releases" target="_blank" rel="noopener">all releases</a></span></div>
       </div>
-      <div class="note"><b>Check your download</b> in PowerShell, and compare the value with the one above:<br><code>Get-FileHash .\Vixhor-0.9.3-beta-Setup.exe -Algorithm SHA256</code></div>
+      <div class="note"><b>Check your download</b> in PowerShell, and compare the value with the one above:<br><code>Get-FileHash .\Vixhor-0.9.3-beta-Setup-en.exe -Algorithm SHA256</code></div>
       <div class="note"><b>Windows SmartScreen may warn you the first time.</b> Vixhor is a new program from an independent developer and is not yet signed with a code-signing certificate. If you downloaded it from the official page, choose <b>More info</b> and then <b>Run anyway</b>.</div>
       <div class="note warn"><b>This is a beta. Use it at your own risk.</b> It copies, moves, renames, deletes and can even format files and drives: review each operation before you confirm it and keep a backup of anything that matters. Download it only from the official page or well-known, trusted sites. Found a problem? <a href="https://github.com/edukode-lab/Vixhor/issues" target="_blank" rel="noopener">Open an issue</a>.</div>
     </div>
@@ -746,6 +759,14 @@ html.theming.theming-off::view-transition-new(root){z-index:1;-webkit-mask-image
 <div id="lb2" class="lbx" role="dialog" aria-modal="true" aria-label="Screenshot, large"><div class="lb-pic"><img alt="" decoding="async"></div><p class="lb-cap"><b></b><span></span></p><button class="lb-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="lb-next" type="button" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="lb-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div id="lb3" class="lbx" role="dialog" aria-modal="true" aria-label="Video, large"><div class="lb-pic"><video controls playsinline preload="auto"></video></div><p class="lb-cap"><b></b><span></span></p><button class="lb-prev" type="button" aria-label="Previous video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="lb-next" type="button" aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="lb-fs" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="lb-x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div id="pal" role="dialog" aria-modal="true" aria-label="Command palette"><div class="pal-box"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="palQ" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command" role="combobox" aria-expanded="true" aria-controls="palList"><kbd>Esc</kbd></div><ul class="pal-list" id="palList" role="listbox"></ul><div class="pal-foot"><p id="palSay"></p><a class="btn main" id="palGet" href="#download" hidden>Download</a></div></div></div>
+<!--langbar--><div class="langbar" id="langbar" hidden><span lang="es">¿Prefieres leer esta página en español?</span><a class="btn main" href="/es/" hreflang="es" lang="es">Ver en español</a><button type="button" aria-label="No, gracias" lang="es">&#10005;</button></div>
+<script>/* a visitor whose browser is in Spanish is offered the Spanish page once; nothing is redirected */
+(function(){var b=document.getElementById('langbar'),l=navigator.languages||[navigator.language||''],es=false;
+for(var i=0;i<l.length;i++)if(/^es\b/i.test(l[i])){es=true;break}
+var no=false;try{no=localStorage.getItem('vixhor-lang-no')}catch(e){}
+if(!es||no)return;b.hidden=false;
+b.querySelector('button').onclick=function(){b.hidden=true;try{localStorage.setItem('vixhor-lang-no','1')}catch(e){}};
+b.querySelector('a').onclick=function(){try{localStorage.setItem('vixhor-lang-no','1')}catch(e){}}})();</script><!--/langbar-->
 <footer><div class="wrap">© 2026 Eduardo Tovar Luque (edukode) · <a href="https://github.com/edukode-lab/Vixhor" target="_blank" rel="noopener">GitHub</a></div></footer>
 
 <script>

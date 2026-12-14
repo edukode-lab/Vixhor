@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vixhor: un administrador de archivos nativo para Windows</title>
+<meta name="description" content="Vixhor es un administrador de archivos nativo para Windows, pensado para la velocidad y la personalización profunda. Gratis para uso personal.">
+<link rel="icon" href="/res/logo.svg">
+<link rel="canonical" href="https://vixhor.com/es/">
+<link rel="alternate" hreflang="en" href="https://vixhor.com/">
+<link rel="alternate" hreflang="es" href="https://vixhor.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://vixhor.com/">
+<meta name="theme-color" content="#060a14">
+<script>/* the theme is set before the first paint, so there is no flash: the saved choice, else the one of the system */
+(function(){var t;try{t=localStorage.getItem('vixhor-theme')}catch(e){}
+if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+document.documentElement.dataset.theme=t;
+if(t==='light')document.querySelector('meta[name=theme-color]').content='#f4f7fd'})();</script>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vixhor">
+<meta property="og:url" content="https://vixhor.com/es/">
+<meta property="og:locale" content="es_419">
+<meta property="og:title" content="Vixhor: un administrador de archivos nativo y gratuito para Windows">
+<meta property="og:description" content="Pensado para la velocidad y la personalización profunda. Vista previa de casi todo con Espacio, hasta cuatro paneles con pestañas, copia segura, sin telemetría.">
+<meta property="og:image" content="https://vixhor.com/res/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="El nombre Vixhor sobre una captura del programa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vixhor: un administrador de archivos nativo y gratuito para Windows">
+<meta name="twitter:description" content="Pensado para la velocidad y la personalización profunda. Vista previa de casi todo con Espacio, hasta cuatro paneles con pestañas, copia segura, sin telemetría.">
+<meta name="twitter:image" content="https://vixhor.com/res/og-image.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vixhor","url":"https://vixhor.com/es/","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11 (64-bit)","softwareVersion":"0.9.3 beta","fileSize":"9 MB","downloadUrl":"https://github.com/edukode-lab/Vixhor/releases/download/v0.9.3-beta/Vixhor-0.9.3-beta-Setup-es.exe","image":"https://vixhor.com/res/og-image.jpg","description":"Un administrador de archivos nativo para Windows, pensado para la velocidad y la personalización profunda.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Eduardo Tovar Luque"},"featureList":["Up to four panels with tabs","Preview of almost any file with Space","Safe copy engine that never leaves half-written files","Command palette","Batch rename","Duplicate finder","Folder compare and synchronize","PDF tools and file converters","Over 160 settings and 25 color schemes"],"screenshot":["https://vixhor.com/res/player.webp","https://vixhor.com/res/readme/showcase-tidy.webp"],"license":"https://github.com/edukode-lab/Vixhor/blob/main/LICENSE.md","sameAs":["https://github.com/edukode-lab/Vixhor","https://github.com/edukode-lab"]}
+</script>
+<style>
+:root{--bg:#060a14;--panel:rgba(255,255,255,.035);--line:rgba(148,178,255,.13);--line2:rgba(148,178,255,.28);--text:#eef3ff;--soft:#95a6cb;--cyan:#52d6ee;--blue:#3f7fe8;--violet:#8d7bff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--cyan);text-decoration:none}
+img{max-width:100%;height:auto;display:block}
+code{font-family:"Cascadia Mono",Consolas,monospace;font-size:.88em;background:rgba(120,160,255,.12);border-radius:6px;padding:2px 7px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.big{font-family:"Segoe UI Variable Display","Segoe UI",sans-serif;letter-spacing:-.025em}
+.grad{background:linear-gradient(100deg,var(--cyan),var(--blue) 50%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* floating header */
+header{position:fixed;top:14px;left:0;right:0;z-index:10;padding:0 16px}
+header .bar{max-width:940px;margin:0 auto;display:flex;align-items:center;gap:28px;height:56px;padding:0 10px 0 20px;border:1px solid var(--line);border-radius:99px;background:rgba(10,16,32,.66);backdrop-filter:blur(18px) saturate(150%);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-size:19px;font-weight:700;color:var(--text)}
+.brand img{width:26px}
+header nav{display:flex;gap:26px}
+header nav a{color:var(--soft);font-size:14.5px;transition:color .2s}
+header nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:9px;border-radius:99px;padding:13px 26px;font-weight:600;border:1px solid var(--line2);color:var(--text);background:var(--panel);transition:transform .2s,box-shadow .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.08)}
+.btn.main{border-color:transparent;background:linear-gradient(100deg,#2f9fd8,#3f6fe6 55%,#6a5ce8);box-shadow:0 8px 30px rgba(63,111,230,.45)}
+.btn.main:hover{box-shadow:0 12px 40px rgba(63,111,230,.7)}
+header .btn{padding:7px 18px;font-size:14.5px;white-space:nowrap}
+@media(max-width:480px){header{padding:0 10px}header .bar{gap:10px;padding:0 8px 0 16px}.brand{font-size:18px}header .btn{padding:7px 14px;font-size:13.5px}}
+
+/* the menu of the sections on small screens (the links of the bar are hidden there) */
+.menubtn{display:none;align-items:center;justify-content:center;flex:none;width:34px;height:34px;padding:0;border:1px solid var(--line2);border-radius:50%;background:var(--panel);color:var(--soft);cursor:pointer;transition:color .2s,border-color .2s}
+.menubtn:hover,.menubtn[aria-expanded="true"]{color:var(--text);border-color:var(--cyan)}
+.menubtn:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.menubtn svg{width:16px;height:16px}
+.menubtn .x,.menubtn[aria-expanded="true"] .m{display:none}
+.menubtn[aria-expanded="true"] .x{display:block}
+.mnav{display:none;position:absolute;top:64px;left:16px;right:16px;max-width:940px;margin:0 auto;padding:8px;border:1px solid var(--line);border-radius:22px;background:rgba(10,16,32,.94);backdrop-filter:blur(18px) saturate(150%);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.mnav a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border-radius:14px;color:var(--text);font-size:16px}
+.mnav a::after{content:"\203A";color:var(--soft);font-size:22px}
+.mnav a:hover,.mnav a:focus-visible{background:rgba(63,127,232,.2);outline:0}
+@media(max-width:900px){.js .menubtn{display:inline-flex}.mnav.open{display:block}}
+@media(max-width:480px){.mnav{left:10px;right:10px}}
+.mnav .pal{display:none;width:100%;align-items:center;justify-content:space-between;min-height:48px;margin-top:6px;padding:0 16px;border:0;border-top:1px solid var(--line);border-radius:0 0 14px 14px;background:none;color:var(--soft);font:inherit;font-size:16px;cursor:pointer;text-align:left}
+.mnav .pal:hover,.mnav .pal:focus-visible{background:rgba(63,127,232,.2);color:var(--text);outline:0}
+/* where the bar has no room for the search button, the menu carries it */
+@media(max-width:420px){.js header .palbtn{display:none}.mnav .pal{display:flex}}
+
+/* the hero: the text on the left, Vixhor itself (the loop video) behind it on the right */
+.hero{text-align:left;overflow:hidden}
+.hero::before{-webkit-mask-image:radial-gradient(ellipse 60% 60% at 20% 30%,#000,transparent 75%);mask-image:radial-gradient(ellipse 60% 60% at 20% 30%,#000,transparent 75%)}
+.hero-txt{position:relative;z-index:2;max-width:520px;min-height:610px;text-align:left}
+.hero .mark{display:block;width:330px;max-width:80%;margin:0 0 0 -6px}
+.hero h1{font-size:clamp(40px,4.6vw,58px);line-height:1.06;margin:22px 0 0}
+.hero .lead{color:#c9d4ee}
+.hero .actions{justify-content:flex-start}
+.hero-vid{position:absolute;z-index:1;top:110px;left:max(calc(50% - 210px),560px);width:1200px;-webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 10%,rgba(0,0,0,.75) 22%,#000 34%),linear-gradient(0deg,transparent 0,#000 26%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.25) 10%,rgba(0,0,0,.75) 22%,#000 34%),linear-gradient(0deg,transparent 0,#000 26%);mask-composite:intersect}
+.hero-vid .frame{border-right:0;border-radius:16px 0 0 16px}
+.hero-vid video{display:block;width:100%}
+html:not([data-theme=light]) #heroVideoLight,html[data-theme=light] #heroVideo{display:none}
+.hero .stats{position:relative;z-index:2;margin-top:110px}
+/* below the width where the video fits beside the text, the text goes on top and the video under it */
+@media(max-width:1279px){
+  .hero-txt{min-height:0;max-width:none}
+  .hero-vid{position:relative;top:auto;left:auto;width:auto;max-width:1100px;margin:44px max(16px,calc(50% - 550px)) 0;-webkit-mask-image:none;mask-image:none}
+  .hero-vid .frame{border-right:1px solid var(--line2);border-radius:14px}
+  .hero .stats{margin-top:50px}
+}
+
+/* back to the top: shows once the hero is behind, its ring fills as you go down the page */
+#toTop{position:fixed;right:22px;bottom:22px;z-index:20;width:50px;height:50px;border:0;border-radius:50%;padding:0;cursor:pointer;background:rgba(10,16,32,.82);backdrop-filter:blur(12px);color:var(--text);box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .25s,transform .25s}
+#toTop.on{opacity:1;transform:none;pointer-events:auto}
+#toTop:hover{background:rgba(63,127,232,.3)}
+#toTop svg{position:absolute;inset:0;width:100%;height:100%}
+#toTop .ring{fill:none;stroke:var(--line2);stroke-width:2.5}
+#toTop .done{fill:none;stroke:url(#toTopGrad);stroke-width:2.5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+#toTop .arrow{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#toTop:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* the command palette of the page (Ctrl+Shift+P) */
+.palbtn{display:none;align-items:center;gap:7px;white-space:nowrap;height:34px;padding:0 12px;border:1px solid var(--line2);border-radius:99px;background:var(--panel);color:var(--soft);font:inherit;font-size:13px;cursor:pointer;transition:color .2s,border-color .2s}
+.js .palbtn{display:inline-flex}
+.palbtn:hover{color:var(--text);border-color:var(--cyan)}
+.palbtn svg{width:15px;height:15px}
+#pal kbd{display:inline-block;font-family:inherit;font-size:11.5px;font-weight:600;line-height:1.25;padding:2px 6px;min-width:1.9em;text-align:center;border-radius:5px;border:1px solid var(--line2);border-bottom-width:2px;background:rgba(255,255,255,.05);color:var(--text)}
+@media(hover:none),(max-width:600px){.palbtn .k{display:none}.palbtn{padding:0 10px}}
+#pal{position:fixed;inset:0;z-index:50;display:none;justify-content:center;align-items:flex-start;padding:12vh 16px 16px;background:rgba(3,6,14,.6);backdrop-filter:blur(4px)}
+#pal.open{display:flex}
+.pal-box{width:min(640px,100%);max-height:70vh;display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:14px;background:#0d1426;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(82,214,238,.08);overflow:hidden;animation:palIn .16s ease-out}
+@keyframes palIn{from{opacity:0;transform:translateY(-8px) scale(.98)}}
+.pal-in{display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line)}
+.pal-in svg{width:18px;height:18px;flex:none;color:var(--soft)}
+.pal-in input{flex:1;min-width:0;height:54px;border:0;outline:0;background:none;color:var(--text);font:inherit;font-size:16.5px}
+.pal-in input::placeholder{color:#6c7ba0}
+.pal-list{overflow-y:auto;padding:6px;list-style:none;margin:0}
+.pal-list h4{margin:10px 10px 4px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6c7ba0}
+.pal-list li{display:flex;align-items:center;gap:10px;padding:0 10px;height:36px;border-radius:8px;cursor:pointer;color:#c9d4ee;font-size:14.5px}
+.pal-list li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pal-list li mark{background:none;color:var(--cyan);font-weight:700}
+.pal-list li.sel{background:rgba(63,127,232,.22);color:var(--text)}
+.pal-list li em{font-style:normal;font-size:12px;color:#6c7ba0}
+.pal-list li kbd{font-size:11px;padding:2px 5px;margin-left:-6px}
+.pal-none{padding:22px 14px;text-align:center;color:var(--soft);font-size:14px}
+.pal-foot{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.pal-foot p{flex:1;margin:0}
+.pal-foot b{color:var(--text)}
+.pal-foot kbd{margin-left:3px}
+.pal-foot .btn{padding:6px 16px;font-size:13px}
+.pal-foot .btn[hidden]{display:none}
+
+/* Vixhor vs File Explorer */
+.cmp{max-width:900px;margin:0 auto;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.cmp .r{display:grid;grid-template-columns:1fr 150px 190px;align-items:center;gap:10px;min-height:52px;padding:6px 22px;border-top:1px solid var(--line)}
+.cmp .r:first-child{border-top:0}
+.cmp .r>span:not(:first-child){text-align:center}
+.cmp .h{min-height:58px;font-weight:700;background:rgba(255,255,255,.03)}
+.cmp .h span{display:flex;align-items:center;justify-content:center;gap:8px}
+.cmp .h img{width:20px}
+.cmp .f{color:#c9d4ee}
+.cmp .y{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0;border-radius:99px;background:rgba(82,214,238,.16);color:var(--cyan);font-weight:800;font-size:14px;line-height:1}
+.cmp .y.w{padding:0 10px;font-size:13.5px}
+.cmp .n{color:#4f5d7e;font-size:20px;line-height:1}
+.cmp .n small,.cmp .t{display:block;font-size:13px;line-height:1.3;color:var(--soft)}
+.cmp .n small{color:#6c7ba0;margin-top:2px}
+.cmp .p{display:inline-block;font-style:normal;font-size:13px;line-height:1.3;color:#e8b45a}
+.cmp .x{display:none}
+.cmp .g{min-height:0;padding-top:16px;padding-bottom:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);background:rgba(255,255,255,.02)}
+.cmp .g span{text-align:left!important}
+.cmp.all .x{display:grid;animation:in .35s ease}
+.cmp .more{display:flex;justify-content:center;padding:14px;border-top:1px solid var(--line)}
+.cmp .more .btn{padding:9px 22px;font-size:14.5px}
+.cmp-foot{text-align:center;color:#6c7ba0;font-size:12.5px;margin-top:12px}
+@media(max-width:600px){.cmp .r{grid-template-columns:1fr 64px 92px;gap:8px;padding:8px 14px;font-size:14.5px}.cmp .h .lbl{display:none}.cmp .y.w{padding:0 6px;font-size:12px}.cmp .p br{display:none}.cmp .p{font-size:12.5px}}
+
+/* download: the two buttons at the same height, whatever the length of the texts above them */
+#download .card{display:flex;flex-direction:column;align-items:flex-start}
+#download .card>p:first-of-type{flex:1}
+#download .card .hash{align-self:stretch}
+
+/* hero */
+.hero{position:relative;text-align:center;padding:150px 0 0}
+.hero::before{content:"";position:absolute;inset:0 0 -80px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 20%,#000,transparent 75%);mask-image:radial-gradient(ellipse 70% 55% at 50% 20%,#000,transparent 75%)}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+.glow.a{width:520px;height:360px;background:#1f8fc0;left:8%;top:40px}
+.glow.b{width:480px;height:340px;background:#5646d8;right:7%;top:130px;animation-delay:-7s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.12)}}
+.hero .wrap{position:relative}
+h1{font-size:clamp(40px,7vw,80px);line-height:1.04;font-weight:800;max-width:900px;margin:26px auto 0}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--soft);margin-top:20px}
+.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.meta{margin-top:18px;font-size:13.5px;color:var(--soft)}
+.stage{position:relative;margin:64px auto 0;perspective:1800px}
+.stage::after{content:"";position:absolute;left:10%;right:10%;bottom:-30px;height:90px;background:linear-gradient(90deg,#1f8fc0,#3f6fe6,#6a5ce8);filter:blur(60px);opacity:.55;z-index:-1}
+.frame{border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6);background:#0b101d}
+.stage .frame{transform:rotateX(var(--tilt,9deg));transform-origin:50% 100%}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;border-block:1px solid var(--line)}
+.stats div{padding:26px 12px;text-align:center}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:34px;line-height:1.2;font-weight:700}
+.stats span{color:var(--soft);font-size:14px}
+.stats b span,.big span{color:inherit;font-size:inherit;font-variant-numeric:tabular-nums}
+
+section{padding:96px 0 0;scroll-margin-top:30px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px;text-align:center}
+h2{font-size:clamp(30px,4.4vw,46px);line-height:1.12;font-weight:750;text-align:center}
+h3{font-size:21px;margin-bottom:6px;line-height:1.3}
+.sub{color:var(--soft);margin:12px auto 40px;text-align:center;max-width:680px}
+
+/* cards with a light that follows the pointer */
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:28px;overflow:hidden;transition:border-color .25s,transform .25s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(340px circle at var(--x,50%) var(--y,-40%),rgba(82,160,255,.16),transparent 70%);opacity:0;transition:opacity .25s;pointer-events:none}
+.card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.card:hover::before{opacity:1}
+.card p{color:var(--soft);font-size:15px;position:relative}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}
+.tall{grid-row:span 2;display:flex;flex-direction:column}
+.tall p{margin-bottom:22px}
+.tall img{margin:auto;border-radius:12px;border:1px solid var(--line);width:100%;max-width:640px}
+.big{font-size:54px;line-height:1.1;font-weight:800;margin-bottom:8px}
+.keys{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+kbd{font:600 14px "Segoe UI",sans-serif;min-width:40px;text-align:center;padding:8px 12px;border-radius:9px;border:1px solid var(--line2);border-bottom-width:3px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative}
+.chips span{font-size:13.5px;border:1px solid var(--line);border-radius:99px;padding:5px 14px;color:var(--text);background:rgba(120,160,255,.07)}
+
+/* videos and pictures */
+.tabs{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;width:max-content;max-width:100%;margin:0 auto 24px;padding:5px;border:1px solid var(--line);border-radius:28px;background:var(--panel)}
+.tabs button{font:inherit;font-size:14.5px;cursor:pointer;color:var(--soft);background:none;border:0;border-radius:99px;padding:8px 18px;transition:background .2s,color .2s}
+.tabs button[aria-selected="true"]{color:#fff;background:linear-gradient(100deg,#2f9fd8,#3f6fe6 60%,#6a5ce8)}
+.pane{display:none}
+.pane.on{display:block;animation:in .45s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+video{display:block;width:100%;aspect-ratio:2560/1528;background:#050a15}
+.shot{border-radius:18px;width:100%;height:auto;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+
+/* every feature */
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;transition:border-color .2s}
+details:hover,details[open]{border-color:var(--line2)}
+summary{cursor:pointer;padding:18px 24px;font-weight:600;font-size:17px;display:flex;align-items:center;gap:10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";margin-left:auto;font-size:24px;font-weight:300;color:var(--soft);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+summary span{font-size:12.5px;border-radius:99px;padding:1px 10px;background:rgba(120,160,255,.14);color:var(--cyan)}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 14px 14px}
+dl div{background:rgba(255,255,255,.025);border-radius:12px;padding:12px 14px}
+dt{font-weight:600;font-size:14.5px}
+dd{color:var(--soft);font-size:14px;line-height:1.5}
+
+/* speed */
+.race{padding:36px}
+.race h3{margin-bottom:24px}
+.row{display:grid;grid-template-columns:90px 1fr 190px;gap:16px;align-items:center;margin-top:16px}
+.track{position:relative;height:38px;border-radius:10px;background:rgba(255,255,255,.045);overflow:hidden}
+.fill{height:100%;width:var(--w);border-radius:10px;background:#46557a}
+.fill.us{background:linear-gradient(90deg,#2f9fd8,#52d6ee);box-shadow:0 0 24px rgba(82,214,238,.5)}
+.count{position:absolute;inset:0 14px;display:flex;align-items:center;justify-content:flex-end;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;pointer-events:none}
+.count.fin{color:var(--text);font-weight:600}
+.us+.count.fin{color:var(--cyan)}
+.row em{font-style:normal;color:var(--soft);font-size:14px}
+.row em b{color:var(--text);font-size:18px;margin-right:8px;font-variant-numeric:tabular-nums}
+.verdict{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid var(--line);transition:opacity .5s,transform .5s}
+.verdict p{color:var(--soft);font-size:15px}
+.verdict p b{font-size:26px;margin-right:6px;font-family:"Segoe UI Variable Display","Segoe UI",sans-serif}
+.verdict .btn{padding:8px 18px;font:inherit;font-size:14px;cursor:pointer}
+.verdict .btn[hidden]{display:none}
+.verdict p{transition:opacity .3s}
+.verdict .live{display:none}
+.racing .verdict .live{display:block}
+.racing .verdict .result{display:none}
+.fine{color:var(--soft);font-size:13.5px;text-align:center;max-width:720px;margin:18px auto 0}
+
+/* download */
+.panel{border-radius:30px;padding:48px 36px 36px;border:1px solid transparent;background:linear-gradient(#0a1020,#0a1020) padding-box,linear-gradient(150deg,#2f9fd8,rgba(148,178,255,.12) 40%,#6a5ce8) border-box}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wn{margin-top:26px;border:1px solid var(--line2);border-radius:18px;padding:26px 30px 22px;background:linear-gradient(135deg,rgba(82,214,238,.07),rgba(141,123,255,.06));position:relative;overflow:hidden}
+.wn::before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--cyan),var(--violet))}
+.wn-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.wn-head h3{font-size:21px;margin:0}
+.wn-date{font-size:13px;color:var(--soft)}
+.wn ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.wn li{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:baseline;font-size:15.5px;line-height:1.5}
+.wn .t{justify-self:start;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:99px}
+.wn .t.n{background:rgba(82,214,238,.15);color:var(--cyan)}
+.wn .t.i{background:rgba(141,123,255,.17);color:#b3a8ff}
+.wn .t.f{background:rgba(255,255,255,.07);color:var(--soft)}
+html[data-theme=light] .wn .t.i{background:rgba(106,92,232,.12);color:#5a49d6}
+html[data-theme=light] .wn .t.f{background:rgba(20,40,90,.07)}
+.wn-foot{margin-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.wn-foot span{color:var(--soft)}
+.meta a.wnl{margin-left:2px}
+.meta .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);margin:0 6px 1px 4px;vertical-align:middle}
+@media(max-width:600px){.wn{padding:22px 20px}.wn li{grid-template-columns:1fr;gap:4px}}
+.card .btn{margin-top:18px;position:relative;font-size:14.5px}
+.hash{display:block;word-break:break-all;margin-top:4px;font-size:10.5px;letter-spacing:-.02em;position:relative}
+.small{margin-top:16px;font-size:13px!important}
+.note{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:16px 20px;margin-top:14px;font-size:14.5px;color:var(--soft)}
+.note b{color:var(--text)}
+.note.warn{border-color:rgba(224,166,59,.45);background:rgba(224,166,59,.07)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.three.four{grid-template-columns:repeat(2,1fr)}
+.ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;margin-bottom:16px;border:1px solid var(--line2);background:rgba(82,160,255,.12);color:var(--cyan)}
+.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+footer{border-top:1px solid var(--line);margin-top:96px;padding:34px 0 44px;color:var(--soft);font-size:14px;text-align:center}
+
+.js .rise{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .rise.seen{opacity:1;transform:none}
+
+/* small live pictures in the bento cards (shown with JavaScript; the cards read the same without them) */
+.mini{display:none;position:relative;margin-top:18px;border:1px solid var(--line);border-radius:14px;background:rgba(5,9,20,.55);overflow:hidden;font-size:12.5px}
+.js .mini{display:block}
+.ml{height:112px}
+.ml-rows div{display:flex;align-items:center;gap:8px;height:22px;padding:0 12px;color:var(--soft);white-space:nowrap}
+.ml-rows div i{width:11px;height:13px;border-radius:2px;background:#3a4a6e;flex:none}
+.ml-rows div:nth-child(5n+2) i{background:#2f8fbf}.ml-rows div:nth-child(7n+3) i{background:#6a5ce8}
+.ml-rows div span{margin-left:auto;opacity:.6;font-variant-numeric:tabular-nums}
+.ml::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 60%,#0b1020);pointer-events:none}
+.ml-rows{padding-top:2px}
+.ml.loading .ml-rows{visibility:hidden}
+.ml-skel{display:none;position:absolute;inset:0;padding:8px 12px}
+.ml.loading .ml-skel{display:grid;gap:10px;align-content:start}
+.ml-skel b{height:12px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.1),rgba(255,255,255,.04)) 0 0/200% 100%;animation:shimmer 1s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.ml-badge{position:absolute;z-index:1;right:10px;bottom:10px;padding:3px 10px;border-radius:99px;font-weight:600;color:#06121a;background:var(--cyan);box-shadow:0 0 18px rgba(82,214,238,.45);transition:transform .4s cubic-bezier(.3,1.7,.5,1),opacity .15s}
+.ml.loading .ml-badge{opacity:0;transform:scale(.5)}
+.mp-in{display:flex;align-items:center;gap:8px;height:34px;padding:0 12px;border-bottom:1px solid var(--line);color:var(--text)}
+.mp-in svg{width:13px;height:13px;fill:none;stroke:var(--soft);stroke-width:2.2;stroke-linecap:round}
+.mp-in .ph{color:var(--soft);opacity:.7}
+.caret{width:1.5px;height:15px;background:var(--cyan);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.mp-list{list-style:none;padding:5px}
+.mp-list li{height:24px;line-height:24px;padding:0 9px;text-overflow:ellipsis;border-radius:7px;color:var(--soft);white-space:nowrap;overflow:hidden}
+.mp-list li.sel{background:rgba(63,127,232,.28);color:var(--text)}
+.mp-list mark{background:none;color:var(--cyan);font-weight:700}
+.keys kbd{transition:background .15s,border-color .15s,transform .15s}
+.keys kbd.down{transform:translateY(2px);border-bottom-width:1px;border-color:var(--cyan);background:rgba(82,214,238,.18)}
+.mt{display:none;grid-template-columns:1fr;gap:12px;padding:12px;margin-top:18px}
+.js .mt{display:grid}
+.mt-shot{position:relative;aspect-ratio:720/448;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0b1020}
+.mt-shot img{position:absolute;inset:0;width:100%;height:100%;transition:opacity .45s}
+.mt-shot img.off{opacity:0}
+.mt-shot{cursor:zoom-in}
+.mt-shot::after{content:"";position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(6,10,20,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eef3ff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4M11 8v6M8 11h6'/%3E%3C/svg%3E") center/18px no-repeat;opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s}
+.mt-shot:hover::after,.mt-shot:focus-visible::after{opacity:1;transform:none}
+.mt-shot:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.lbx{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 72px;background:rgba(3,6,14,.88);backdrop-filter:blur(6px)}
+.lbx.open{display:flex;animation:palIn .18s ease-out}
+.lbx img{max-width:100%;max-height:calc(100vh - 120px);width:auto;height:auto;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.7);transition:opacity .25s}
+.lbx img.wait{opacity:.35}
+.lb-cap{display:flex;align-items:baseline;gap:10px;color:var(--soft);font-size:14px}
+.lb-cap b{color:var(--text);font-size:17px}
+.lbx button{position:absolute;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(13,20,38,.8);color:var(--text);cursor:pointer;transition:border-color .2s,background .2s}
+.lbx button:hover{border-color:var(--cyan);background:rgba(63,127,232,.25)}
+.lbx button svg{width:20px;height:20px}
+.lb-prev{left:14px;top:50%;margin-top:-23px}.lb-next{right:14px;top:50%;margin-top:-23px}.lb-x{right:14px;top:14px}
+@media(max-width:600px){.lbx{padding:16px 10px 80px}.lb-prev,.lb-next{top:auto;bottom:16px;margin:0}.lb-prev{left:calc(50% - 56px)}.lb-next{right:calc(50% - 56px)}}
+/* the screenshots of "See it" open in the same kind of large view */
+.shot.zoomable{cursor:zoom-in;transition:filter .2s}
+.shot.zoomable:hover{filter:brightness(1.07)}
+.shot.zoomable:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.zwrap{position:relative;display:block}
+/* the magnifier of the pictures and of the videos: one style. Hidden until the pointer enters the picture or video, then it grows with a cyan ring; under the pointer it fills with cyan. In the top corner, so it never covers the controls of a video */
+.gallery .frame{position:relative}
+.lupa{position:absolute;z-index:2;top:14px;right:14px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;cursor:zoom-in;color:var(--text);background:rgba(6,10,20,.72);opacity:0;transform:scale(.9);transition:opacity .2s,transform .2s,background .2s,color .2s,box-shadow .2s,width .2s,height .2s}
+.lupa svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.zwrap:hover .lupa,.zwrap:focus-within .lupa,.gallery .frame:hover .lupa,.gallery .frame:focus-within .lupa{opacity:1;transform:none;width:48px;height:48px;color:var(--cyan);background:rgba(6,10,20,.9);box-shadow:0 0 0 1.5px var(--cyan),0 0 22px rgba(82,214,238,.5);animation:lupaRing 1.5s ease-out 1}
+@keyframes lupaRing{0%{box-shadow:0 0 0 1.5px var(--cyan),0 0 0 0 rgba(82,214,238,.6)}100%{box-shadow:0 0 0 1.5px var(--cyan),0 0 0 18px rgba(82,214,238,0)}}
+.zwrap .lupa:hover,.gallery .frame .lupa:hover{color:#06121a;background:var(--cyan);transform:scale(1.1);box-shadow:0 0 0 1.5px var(--cyan),0 0 28px rgba(82,214,238,.75);animation:none}
+.lupa:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media(hover:none){.lupa{opacity:.85;transform:none}}
+/* the large view of a video */
+#lb3 .lb-pic{justify-content:center;max-height:none;overflow:visible}
+#lb3 video{flex:none;width:min(100%,calc((100vh - 140px)*1.6754));max-height:calc(100vh - 120px);border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.7)}
+.lb-fs{right:14px;top:68px}
+.lb-pic{display:flex;align-items:flex-start;width:100%;max-height:calc(100vh - 120px);overflow:auto;scrollbar-width:thin;scrollbar-color:rgba(148,178,255,.45) transparent}
+#lb2 .lb-pic img{flex:none;margin:0 auto;cursor:zoom-in}
+@media(max-width:900px){#lb2 .lb-pic img{max-width:none;max-height:none;width:1000px}}
+#lb2 .lb-pic img.full{max-width:none;max-height:none;width:1920px;cursor:zoom-out}
+.mt-name{font-weight:700;font-size:15px}
+.mt-kind{color:var(--soft);font-size:13px;margin-left:6px}
+.mt-dots{margin-top:8px;display:grid;gap:6px}
+.mt-dots div{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.mt-dots small{width:44px;font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.mt-dots button{width:15px;height:15px;border-radius:50%;border:1.5px solid rgba(255,255,255,.18);cursor:pointer;padding:0;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);transition:transform .15s}
+.mt-dots button:hover{transform:scale(1.2)}
+.mt-dots button[aria-pressed="true"]{outline:2px solid var(--cyan);outline-offset:2px}
+.eng{display:none;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;margin-top:22px;padding:42px 22px 34px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(ellipse at 50% 0,rgba(63,127,232,.12),transparent 70%),rgba(5,9,20,.55)}
+.js .eng{display:grid}
+.eng-file{display:grid;justify-items:center;gap:7px;min-width:104px;text-align:center;font-size:13.5px;color:var(--soft)}
+.eng-doc{position:relative;width:66px;height:84px;border-radius:8px 20px 8px 8px;border:1.5px solid var(--line2);background:rgba(255,255,255,.03);overflow:hidden;transition:box-shadow .3s,border-color .3s}
+.eng-doc::after{content:"";position:absolute;left:13px;right:13px;top:22px;height:32px;background:repeating-linear-gradient(rgba(255,255,255,.5) 0 2px,transparent 2px 7px);opacity:.35}
+.src .eng-doc{background:linear-gradient(0deg,#3f6fe6,#6a5ce8)}
+.eng-fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,#2f9fd8,#52d6ee)}
+.eng.copying .eng-fill{height:100%;transition:height 1.9s linear}
+.eng.flush .eng-fill,.eng.done .eng-fill{height:100%}
+.eng-name{color:var(--text);font-weight:600;transition:opacity .3s}
+.dst .eng-name{opacity:.35}
+.eng.done .dst .eng-name{opacity:1}
+.eng-tag{font-size:11px;border-radius:99px;padding:1px 9px;background:rgba(255,255,255,.06);color:var(--soft);white-space:nowrap;transition:background .3s,color .3s}
+.eng.copying .dst .eng-tag,.eng.flush .dst .eng-tag{background:rgba(224,166,59,.16);color:#e8b45a}
+.eng.done .dst .eng-tag{background:rgba(82,214,238,.16);color:var(--cyan)}
+.eng.flush .dst .eng-doc{border-color:var(--cyan);box-shadow:0 0 0 5px rgba(82,214,238,.16),0 0 26px rgba(82,214,238,.35)}
+.eng.done .dst .eng-doc{border-color:var(--cyan)}
+.eng-pipe{display:grid;gap:10px;text-align:center;font-size:13px;color:var(--soft)}
+.eng-tube{position:relative;height:18px;border-radius:9px;background:rgba(255,255,255,.05);overflow:hidden}
+.eng-tube i{position:absolute;top:4px;left:-24px;width:22px;height:10px;border-radius:3px;background:var(--cyan);box-shadow:0 0 10px rgba(82,214,238,.6);opacity:0}
+.eng.copying .eng-tube i{opacity:1;animation:chunk .8s linear infinite}
+.eng-tube i:nth-child(2){animation-delay:.16s!important}.eng-tube i:nth-child(3){animation-delay:.32s!important}.eng-tube i:nth-child(4){animation-delay:.48s!important}.eng-tube i:nth-child(5){animation-delay:.64s!important}
+@keyframes chunk{to{left:100%}}
+.eng-say{min-height:1.5em;transition:color .3s}
+.eng.done .eng-say{color:var(--cyan)}
+@media(max-width:600px){.eng{grid-template-columns:1fr;justify-items:center}.eng-pipe{width:100%}}
+.steps{list-style:none;margin-top:22px;display:grid;gap:7px;position:relative}
+.steps li{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--soft)}
+.steps li::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;border:1.5px solid var(--line2);background:center/11px no-repeat}
+.steps li.on{color:var(--text)}
+.steps li.on::before{border-color:var(--cyan);background-color:rgba(82,214,238,.16);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3L9.5 3.8' fill='none' stroke='%2352d6ee' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.steps li.now::before{border-color:var(--cyan);border-right-color:transparent;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.chips.tools span{display:inline-flex;align-items:center;gap:7px;transition:border-color .2s,background .2s,transform .2s}
+.chips.tools span:hover{border-color:var(--line2);background:rgba(82,160,255,.14);transform:translateY(-2px)}
+.chips.tools svg{width:15px;height:15px;fill:none;stroke:var(--cyan);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.js .rise .chips.tools span{opacity:0;transform:translateY(8px)}
+.js .rise.seen .chips.tools span{opacity:1;transform:none;transition:opacity .4s calc(var(--i)*60ms + .2s),transform .4s calc(var(--i)*60ms + .2s),border-color .2s,background .2s}
+
+@media(max-width:900px){
+  header nav{display:none}
+  .bento,.two,.three,dl{grid-template-columns:1fr}
+  .s2,.s3,.s4,.s6{grid-column:auto}
+  .tall{grid-row:auto}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(3){border-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .row{grid-template-columns:1fr;gap:6px}
+  .panel{padding:32px 16px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .stage .frame{transform:none}
+}
+.hero{padding-top:112px}.mark{margin:0 auto;filter:drop-shadow(0 0 22px rgba(82,214,238,.45)) drop-shadow(0 0 70px rgba(63,127,232,.55))}
+h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
+
+/* the light theme: the same page with other values. The videos, the large views and the program's own pictures stay dark */
+:root{color-scheme:dark}
+html[data-theme=light]{color-scheme:light;--bg:#f4f7fd;--panel:rgba(20,40,90,.04);--line:rgba(40,70,140,.17);--line2:rgba(40,70,140,.30);--text:#0e1730;--soft:#52607f;--cyan:#0b86a8;--blue:#2f66d0;--violet:#6a5ce8}
+html[data-theme=light] .lbx,html[data-theme=light] .lupa{--text:#eef3ff;--soft:#95a6cb;--cyan:#52d6ee;--line:rgba(148,178,255,.13);--line2:rgba(148,178,255,.28)}
+html[data-theme=light] code{background:rgba(40,70,140,.09)}
+html[data-theme=light] header .bar{background:rgba(255,255,255,.74);box-shadow:0 10px 40px rgba(30,60,130,.14)}
+html[data-theme=light] .mnav{background:rgba(255,255,255,.96);box-shadow:0 20px 50px rgba(30,60,130,.2)}
+html[data-theme=light] .btn:hover{background:rgba(20,40,90,.07)}
+html[data-theme=light] .btn.main{color:#fff}
+html[data-theme=light] .btn.main:hover{background:linear-gradient(100deg,#2f9fd8,#3f6fe6 55%,#6a5ce8)}
+html[data-theme=light] .hero .lead{color:#33415f}
+html[data-theme=light] .mark{filter:drop-shadow(0 0 22px rgba(47,159,216,.22)) drop-shadow(0 0 70px rgba(63,127,232,.2))}
+html[data-theme=light] .glow{opacity:.17}
+html[data-theme=light] .frame{box-shadow:0 30px 70px rgba(30,60,130,.28)}html[data-theme=light] .shot{box-shadow:0 24px 60px rgba(30,60,130,.25)}
+html[data-theme=light] #toTop{background:rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(30,60,130,.24)}
+html[data-theme=light] #toTop:hover{background:rgba(63,127,232,.18)}
+html[data-theme=light] kbd{background:linear-gradient(180deg,#fff,#edf1fa)}
+html[data-theme=light] #pal kbd{background:rgba(40,70,140,.06)}
+html[data-theme=light] #pal{background:rgba(196,208,236,.55)}
+html[data-theme=light] .pal-box{background:#fff;box-shadow:0 30px 90px rgba(30,60,130,.3),0 0 0 1px rgba(11,134,168,.1)}
+html[data-theme=light] .pal-in input::placeholder,html[data-theme=light] .pal-list h4,html[data-theme=light] .pal-list li em,html[data-theme=light] .cmp .n small,html[data-theme=light] .cmp-foot{color:#6b7794}
+html[data-theme=light] .pal-list li,html[data-theme=light] .cmp .f{color:#28365a}
+html[data-theme=light] .pal-list li.sel{color:var(--text)}
+html[data-theme=light] .cmp .h{background:rgba(20,40,90,.04)}
+html[data-theme=light] .cmp .g{background:rgba(20,40,90,.025)}
+html[data-theme=light] .cmp .y{background:rgba(11,134,168,.12)}
+html[data-theme=light] .cmp .n{color:#98a4c0}
+html[data-theme=light] .cmp .p,html[data-theme=light] .eng.copying .dst .eng-tag,html[data-theme=light] .eng.flush .dst .eng-tag{color:#a86b00}
+html[data-theme=light] .chips span{background:rgba(40,70,140,.06)}
+html[data-theme=light] summary span{background:rgba(11,134,168,.1)}
+html[data-theme=light] dl div{background:rgba(40,70,140,.04)}
+html[data-theme=light] .track{background:rgba(40,70,140,.08)}
+html[data-theme=light] .fill{background:#8f9dbf}
+html[data-theme=light] .fill.us{background:linear-gradient(90deg,#2f9fd8,#3fc0dc);box-shadow:0 0 24px rgba(47,159,216,.4)}
+html[data-theme=light] .panel{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(150deg,#2f9fd8,rgba(40,70,140,.14) 40%,#6a5ce8) border-box}
+html[data-theme=light] .note.warn{background:rgba(224,166,59,.1)}
+html[data-theme=light] .ico{background:rgba(11,134,168,.09)}
+html[data-theme=light] .mini{background:#eaeff9}
+html[data-theme=light] .ml::after{background:linear-gradient(transparent 60%,#eaeff9)}
+html[data-theme=light] .ml-skel b{background:linear-gradient(90deg,rgba(40,70,140,.05),rgba(40,70,140,.13),rgba(40,70,140,.05)) 0 0/200% 100%}
+html[data-theme=light] .ml-badge{color:#fff;box-shadow:0 0 18px rgba(11,134,168,.35)}
+html[data-theme=light] .mt-shot{border-color:var(--line);background:#eaeff9}
+html[data-theme=light] .mt-dots button{border-color:var(--line2)}
+html[data-theme=light] .eng{background:radial-gradient(ellipse at 50% 0,rgba(63,127,232,.1),transparent 70%),#eaeff9}
+html[data-theme=light] .eng-doc{background:rgba(40,70,140,.04)}
+html[data-theme=light] .eng-doc::after{background:repeating-linear-gradient(rgba(40,70,140,.5) 0 2px,transparent 2px 7px)}
+html[data-theme=light] .eng-tag,html[data-theme=light] .eng-tube{background:rgba(40,70,140,.08)}
+html[data-theme=light] .eng.done .dst .eng-tag{background:rgba(11,134,168,.14)}
+html[data-theme=light] .steps li.on::before{background-color:rgba(11,134,168,.14);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.3 2.3L9.5 3.8' fill='none' stroke='%230b86a8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+
+/* the switch: a bulb at the top left, and the thread that hangs from it (drawn on a canvas, see the script) */
+.bulb{position:fixed;z-index:9;left:15px;top:80px;width:36px;height:36px;padding:6px;border:0;border-radius:50%;background:none;cursor:pointer;color:rgba(238,243,255,.42);transition:color .25s,filter .25s;view-transition-name:bulb}
+.bulb svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:fill .3s}
+.bulb.near,.bulb:focus-visible{color:rgba(238,243,255,.95)}
+.bulb:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+html[data-theme=light] .bulb{color:rgba(14,23,48,.4);filter:drop-shadow(0 0 8px rgba(255,200,60,.7))}
+html[data-theme=light] .bulb.near,html[data-theme=light] .bulb:focus-visible{color:rgba(14,23,48,.9)}
+html[data-theme=light] .bulb svg{fill:rgba(255,205,70,.85);stroke:#a87400}
+canvas.chain{position:fixed;left:0;top:0;z-index:9;width:70px;height:290px;pointer-events:none;view-transition-name:chain}
+.lampglow{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:8;pointer-events:none;opacity:0;view-transition-name:lampglow}
+/* the change of theme spreads as a circle from where it was asked (the bulb, or the search button) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+@property --vt-r{syntax:'<length>';inherits:false;initial-value:0px}
+html.theming::view-transition-new(root){-webkit-mask-image:radial-gradient(circle at var(--vt-x) var(--vt-y),#000 var(--vt-r),transparent calc(var(--vt-r) + 260px));mask-image:radial-gradient(circle at var(--vt-x) var(--vt-y),#000 var(--vt-r),transparent calc(var(--vt-r) + 260px))}
+/* to the dark it is the other way: the dark is already there, and the light is what is left, a circle around the bulb that closes on it as the bulb goes out */
+html.theming.theming-off::view-transition-old(root){z-index:2;-webkit-mask-image:radial-gradient(circle at var(--vt-x) var(--vt-y),#000 var(--vt-r),transparent calc(var(--vt-r) + 260px));mask-image:radial-gradient(circle at var(--vt-x) var(--vt-y),#000 var(--vt-r),transparent calc(var(--vt-r) + 260px))}
+html.theming.theming-off::view-transition-new(root){z-index:1;-webkit-mask-image:none;mask-image:none}
+::view-transition-group(bulb),::view-transition-group(chain),::view-transition-group(lampglow){z-index:3}
+.lang{display:inline-flex;align-items:center;height:34px;padding:0 12px;border:1px solid var(--line2);border-radius:99px;color:var(--soft);font-size:13px;white-space:nowrap;transition:color .2s,border-color .2s}
+.lang:hover{color:var(--text);border-color:var(--cyan)}
+@media(max-width:560px){header .lang{display:none}}
+.langbar{position:fixed;left:50%;bottom:22px;z-index:25;transform:translateX(-50%);display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);padding:10px 12px 10px 18px;border:1px solid var(--line2);border-radius:99px;background:rgba(10,16,32,.92);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.45);color:var(--text);font-size:14px}
+.langbar[hidden]{display:none}
+.langbar .btn{padding:7px 16px;font-size:13.5px;white-space:nowrap}
+.langbar button{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:none;color:var(--soft);font-size:15px;cursor:pointer}
+.langbar button:hover{color:var(--text)}
+@media(max-width:560px){.langbar{border-radius:20px;flex-wrap:wrap;justify-content:center;bottom:14px}}
+</style>
+</head>
+<body>
+
+<header><div class="bar">
+  <a class="brand" href="#top"><img src="/res/logo.svg" alt="">Vixhor</a>
+  <nav><a href="#features">Funciones</a><a href="#videos">Videos</a><a href="#speed">Velocidad</a><a href="#privacy">Privacidad</a><a href="#license">Licencia</a></nav>
+  <a class="lang" href="/" hreflang="en" lang="en">English</a>
+  <button class="palbtn" type="button" id="palBtn" aria-label="Busca entre los comandos de Vixhor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="k">Comandos</span></button>
+  <button class="menubtn" type="button" id="menuBtn" aria-label="Menú" aria-expanded="false" aria-controls="mnav"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <a class="btn main" href="#download">Descarga gratis</a>
+</div>
+<div class="mnav" id="mnav" role="navigation" aria-label="Secciones"><a href="#features">Funciones</a><a href="#videos">Videos</a><a href="#speed">Velocidad</a><a href="#compare">Comparación</a><a href="#privacy">Privacidad</a><a href="#license">Licencia</a><a href="/" hreflang="en" lang="en">English</a><button class="pal" type="button" id="mnavPal">Busca entre los comandos de Vixhor</button></div>
+</header>
+
+<div class="hero" id="top">
+  <div class="glow a"></div><div class="glow b"></div>
+  <div class="wrap"><div class="hero-txt">
+    <img class="mark" src="/res/wordmark.png" alt="Vixhor">
+    <h1>Un administrador de archivos nativo y <span class="grad">gratuito</span> para Windows</h1>
+    <p class="lead">Pensado para la velocidad y la personalización profunda.</p>
+    <div class="actions">
+      <a class="btn main" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.3-beta/Vixhor-0.9.3-beta-Setup-es.exe">Descarga gratis (9 MB)</a>
+      <a class="btn" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.3-beta/Vixhor-0.9.3-beta-Portable.zip">Zip portátil (9 MB)</a>
+    </div>
+        <p class="meta">Versión 0.9.3 beta<span class="dot"></span><a class="wnl" href="#whatsnew">Novedades</a> · Windows 10 u 11, de 64 bits · Gratis para uso personal, educativo y sin fines de lucro</p>
+  </div></div>
+  <div class="hero-vid"><div class="frame"><video id="heroVideo" muted loop playsinline preload="auto" data-poster="/videos/hero.webp" data-src="/videos/hero.mp4" aria-label="Vixhor con varios paneles y carátulas de álbumes: Espacio abre una vista previa que se reproduce, y la paleta de comandos encuentra Renombrar"></video><video id="heroVideoLight" muted loop playsinline preload="auto" data-poster="/videos/hero-light.webp" data-src="/videos/hero-light.mp4" aria-hidden="true"></video></div></div>
+  <div class="wrap">
+    <div class="stats rise">
+      <div><b class="grad">1–2 ms</b><span>para dibujar 10.000 archivos</span></div>
+      <div><b class="grad"><span data-count="9">9</span> MB</b><span>instalador</span></div>
+      <div><b class="grad"><span data-count="160">160</span>+</b><span>ajustes con búsqueda</span></div>
+      <div><b class="grad">Sin</b><span>telemetría, sin cuenta</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section id="features">
+    <p class="eyebrow">Funciones</p>
+    <h2>Lo que hace</h2>
+    <p class="sub">Escrito en C (Win32, Direct2D), sin ningún framework que instalar, sin cuenta y sin telemetría.</p>
+    <div class="bento">
+      <div class="card tall s4 rise"><div class="keys"><kbd style="min-width:150px">Espacio</kbd></div><h3>Vista previa</h3><p>Presiona Espacio para ver casi cualquier cosa: documentos de Office, PDF, imágenes, audio, video y libros.</p><img loading="lazy" src="/res/player.webp" width="924" height="548" alt="El reproductor de audio de la vista previa"></div>
+      <div class="card s2 rise"><div class="big grad">1–2 ms</div><h3>Velocidad</h3><p>Las carpetas se cargan en segundo plano, así que la ventana nunca espera al disco: 10.000 archivos se dibujan en 1–2 ms.</p><div class="mini ml" aria-hidden="true"><div class="ml-skel"><b style="width:70%"></b><b style="width:55%"></b><b style="width:80%"></b><b style="width:62%"></b></div><div class="ml-rows"></div><span class="ml-badge">10.000 archivos · 1–2 ms</span></div></div>
+      <div class="card s2 rise"><div class="keys"><kbd>Ctrl</kbd><kbd>Mayús</kbd><kbd>P</kbd></div><h3>Navegación</h3><p>Hasta cuatro paneles con sus propias pestañas, y una paleta de comandos que llega a todos los comandos.</p><div class="mini mp" aria-hidden="true"><div class="mp-in"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><span class="mp-q"></span><i class="caret"></i></div><ul class="mp-list"></ul></div></div>
+      <div class="card s3 rise"><div class="big grad"><span data-count="160">160</span>+</div><h3>Personalización</h3><p>Ajustes con búsqueda, y se puede cambiar cualquier atajo.</p><div class="chips"><span>25 esquemas de color</span><span>Teclas de Vim</span><span>Una vista por carpeta</span></div><div class="mini mt" aria-hidden="true"><div class="mt-shot" role="button" tabindex="0" aria-label="Ver este esquema de color más grande"><img alt="" decoding="async" loading="lazy"><img class="off" alt="" decoding="async" loading="lazy"></div><div><span class="mt-name"></span><span class="mt-kind"></span><div class="mt-dots"></div></div></div></div>
+      <div class="card s3 rise"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.500-7-5-7-10V6z"/><path d="M9 12l2.200 2.200L15.500 10"/></svg></div><h3>Copia segura</h3><p>Su propio motor de copia, no el de Windows. Pensado para no dejar archivos a medio escribir, ni siquiera después de una caída.</p><div class="eng" id="eng" aria-hidden="true"><div class="eng-file src"><div class="eng-doc"></div><span class="eng-name">vacaciones.mp4</span><span class="eng-tag">origen</span></div><div class="eng-pipe"><div class="eng-tube"><i></i><i></i><i></i><i></i><i></i></div><span class="eng-say">Listo</span></div><div class="eng-file dst"><div class="eng-doc"><div class="eng-fill"></div></div><span class="eng-name">vacaciones.mp4</span><span class="eng-tag">copia</span></div></div><ol class="steps" id="steps"><li class="on">Primero revisa el espacio libre</li><li class="on">Escribe un archivo temporal</li><li class="on">Lo vuelca al disco</li><li class="on">Le da su nombre real</li></ol></div>
+      <div class="card s6 rise"><h3>Herramientas incluidas</h3><p>Herramientas que normalmente exigen programas aparte.</p><div class="chips tools"><span style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg>Renombrar en lote</span><span style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2"/></svg>Buscador de duplicados</span><span style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M10 9h4M14 15h-4"/></svg>Comparar carpetas</span><span style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L7 20M17 4l-2 16M4 9h16M3 15h16"/></svg>Sumas de verificación</span><span style="--i:4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>Herramientas de PDF</span><span style="--i:5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg>Convertidores</span><span style="--i:6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11a1 1 0 01-1 1H5a1 1 0 01-1-1zM3 4h18v4H3zM10 12h4"/></svg>Comprimidos</span><span style="--i:7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>Etiquetas de audio</span></div></div>
+    </div>
+  </section>
+
+  <section class="gallery rise" id="videos">
+    <p class="eyebrow">Videos</p>
+    <h2>Míralo en acción</h2>
+    <p class="sub">Seis grabaciones cortas del programa.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true">Vista previa rápida</button>
+      <button role="tab" aria-selected="false">Comprimir en archivos</button>
+      <button role="tab" aria-selected="false">Copiar y mover</button>
+      <button role="tab" aria-selected="false">Paneles, pestañas y disposiciones</button>
+      <button role="tab" aria-selected="false">Música y letras</button>
+      <button role="tab" aria-selected="false">Vista previa de video</button>
+    </div>
+    <div class="pane on"><div class="frame"><video controls playsinline preload="none" poster="/videos/preview.jpg?v=2" src="/videos/preview.mp4?v=2"></video></div></div>
+    <div class="pane"><div class="frame"><video controls playsinline preload="none" poster="/videos/compression.jpg" src="/videos/compression.mp4"></video></div></div>
+    <div class="pane"><div class="frame"><video controls playsinline preload="none" poster="/videos/copy.jpg" src="/videos/copy.mp4"></video></div></div>
+    <div class="pane"><div class="frame"><video controls playsinline preload="none" poster="/videos/layouts.jpg" src="/videos/layouts.mp4"></video></div></div>
+    <div class="pane"><div class="frame"><video controls playsinline preload="none" poster="/videos/music-demo.jpg?v=3" src="/videos/music-demo.mp4?v=2"></video></div></div>
+    <div class="pane"><div class="frame"><video controls playsinline preload="none" poster="/videos/video-demo.jpg?v=3" src="/videos/video-demo.mp4?v=2"></video></div></div>
+  </section>
+
+  <section class="gallery rise">
+    <p class="eyebrow">Capturas</p>
+    <h2>Míralas</h2>
+    <p class="sub">Algunas de las herramientas, en sus propias ventanas. Haz clic en una imagen para agrandarla.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true">Duplicados y sincronización</button>
+      <button role="tab" aria-selected="false">Renombrar e imprimir</button>
+      <button role="tab" aria-selected="false">Comprobar y dividir</button>
+      <button role="tab" aria-selected="false">Convertir</button>
+      <button role="tab" aria-selected="false">Música</button>
+    </div>
+    <div class="pane on"><img class="shot" loading="lazy" src="/res/readme/showcase-tidy.webp" width="1920" height="1483" alt="Buscar duplicados y Comparar y sincronizar"></div>
+    <div class="pane"><img class="shot" loading="lazy" src="/res/readme/showcase-rename-print.webp" width="1920" height="1512" alt="Renombrar en lote e Imprimir lista"></div>
+    <div class="pane"><img class="shot" loading="lazy" src="/res/readme/showcase-inspect.webp" width="1920" height="1453" alt="Estadísticas de texto, sumas de verificación y Dividir archivo"></div>
+    <div class="pane"><img class="shot" loading="lazy" src="/res/readme/showcase-convert.webp" width="1920" height="1544" alt="Convertir imágenes y páginas de PDF"></div>
+    <div class="pane"><img class="shot" loading="lazy" src="/res/readme/showcase-music.webp" width="1920" height="1396" alt="Etiquetas de audio y Convertir audio"></div>
+  </section>
+
+  <section class="rise" id="all">
+    <p class="eyebrow">La lista completa</p>
+    <h2>Todas las funciones</h2>
+    <p class="sub">Abre un grupo para leerlo.</p>
+<details open><summary>Explorar <span>9</span></summary><dl><div><dt>Pestañas</dt><dd>Arrastra, ancla y bloquea pestañas. La sesión completa vuelve la próxima vez.</dd></div><div><dt>7 vistas</dt><dd>Detalles, lista, iconos (32–256 px), mosaicos, árbol, columnas y plana.</dd></div><div><dt>Vista de columnas</dt><dd>Columnas en cascada, como en el Finder de macOS.</dd></div><div><dt>Vista plana</dt><dd>Todos los archivos de todas las subcarpetas en una sola lista.</dd></div><div><dt>Vista de árbol</dt><dd>Abre carpetas en su lugar, con líneas guía hasta el elemento que señalas.</dd></div><div><dt>Agrupar por</dt><dd>Categoría, tipo, fecha, tamaño o nombre, con cuatro estilos de encabezado.</dd></div><div><dt>Vistas por carpeta</dt><dd>Cada carpeta recuerda su vista, orden, columnas y grupos.</dd></div><div><dt>Tamaños de carpetas</dt><dd>Tamaños reales de las carpetas, en segundo plano, según el tipo de unidad.</dd></div><div><dt>Rutas largas</dt><dd>Las rutas de hasta 32.767 caracteres funcionan en todas partes.</dd></div></dl></details>
+<details><summary>Vista previa <span>11</span></summary><dl><div><dt>Documentos</dt><dd>Word, Excel, PowerPoint y PDF, de forma segura y fuera del proceso.</dd></div><div><dt>Imágenes</dt><dd>Zoom, desplazamiento, un minimapa, y girar el archivo de forma definitiva.</dd></div><div><dt>Reproductor de audio</dt><dd>Carátula, etiquetas, forma de onda y un espectro luminoso en vivo.</dd></div><div><dt>Video</dt><dd>Códec, pistas, subtítulos y cuatro fotogramas de la película.</dd></div><div><dt>Libros y cómics</dt><dd>Lee EPUB, CBZ y CBR en la vista previa.</dd></div><div><dt>Markdown</dt><dd>Con formato, con enlaces y encabezados que funcionan.</dd></div><div><dt>Páginas HTML</dt><dd>Páginas web mostradas como en Microsoft Edge, mediante WebView2.</dd></div><div><dt>Mapa de carpeta</dt><dd>La estructura de una carpeta como un árbol con tamaños.</dd></div><div><dt>Hex</dt><dd>Los bytes de cualquier archivo.</dd></div><div><dt>Ventana propia</dt><dd>Lleva la vista previa a otra pantalla; sigue la selección, y se abre de nuevo al instante cuando la cierras.</dd></div><div><dt>Archivos de ADN</dt><dd>Registros FASTA y FASTQ como tarjetas, con una banda de estadísticas (GC, N50, calidad) en una unidad de estado sólido, y cromatogramas AB1 con bases y calidad.</dd></div></dl></details>
+<details><summary>Buscar y organizar <span>8</span></summary><dl><div><dt>Búsqueda</dt><dd>Nombres o el texto dentro de los archivos, documentos de Office incluidos. Los resultados salen a medida que se encuentran.</dd></div><div><dt>Sintaxis de consulta</dt><dd><code>ext:pdf size:&gt;10MB modified:&lt;7d tag:work</code>, con sugerencias.</dd></div><div><dt>Búsqueda avanzada</dt><dd>Un formulario sencillo que arma la consulta por ti, expresiones regulares incluidas. Guarda búsquedas.</dd></div><div><dt>Etiquetas</dt><dd>Colores y palabras, que se conservan aunque los archivos se renombren o se muevan.</dd></div><div><dt>Espacios de trabajo</dt><dd>Reúne archivos de cualquier parte en una sola carpeta virtual.</dd></div><div><dt>Comentarios</dt><dd>Una nota en cualquier archivo o carpeta, en su propia columna.</dd></div><div><dt>Colores de carpeta</dt><dd>Diez colores o el tuyo, más 40 glifos sobre la carpeta.</dd></div><div><dt>Contenido de carpetas</dt><dd>Los iconos grandes de carpeta muestran lo que contienen, fotos incluidas.</dd></div></dl></details>
+<details><summary>Operaciones con archivos <span>15</span></summary><dl><div><dt>Motor de copia</dt><dd>El propio de Vixhor. Revisa primero el espacio libre, escribe con un nombre temporal y renombra al final. Cerca de 3&times; más rápido con muchos archivos pequeños, con verificación opcional.</dd></div><div><dt>Deshacer / Rehacer</dt><dd>Renombrar, mover, copiar, crear y eliminar, todo se puede deshacer.</dd></div><div><dt>Renombrar en lote</dt><dd>15 tipos de pasos, EXIF y expresiones regulares, vista previa en vivo y plantillas.</dd></div><div><dt>Pegado avanzado</dt><dd>Pega solo lo más nuevo, solo lo que cambió, o con verificación.</dd></div><div><dt>Editar fechas</dt><dd>Cambia las fechas de creación, modificación y acceso de muchos archivos a la vez.</dd></div><div><dt>Arrastrar y soltar</dt><dd>Entre paneles, pestañas, la barra lateral y otros programas.</dd></div><div><dt>Menú contextual</dt><dd>Con búsqueda y comandos anclados. Tres estilos, el de Windows 11 incluido.</dd></div><div><dt>Papelera de reciclaje</dt><dd>Explórala, restaura archivos, mira de dónde vinieron.</dd></div><div><dt>Limpiar</dt><dd>Encuentra y elimina archivos y carpetas vacíos.</dd></div><div><dt>Desbloquear archivo</dt><dd>Mira qué programa tiene un archivo abierto, y ciérralo.</dd></div><div><dt>Sumas de verificación</dt><dd>MD5, SHA-1, SHA-256, SHA-384, SHA-512, CRC-32, xxHash64. Crea y verifica.</dd></div><div><dt>Dividir y unir</dt><dd>Corta archivos grandes en partes y vuelve a unirlas.</dd></div><div><dt>Imprimir lista</dt><dd>El contenido de una carpeta a la impresora, PDF, Excel, CSV o HTML.</dd></div><div><dt>Estadísticas de texto</dt><dd>Líneas, palabras, codificación y finales de línea de muchos archivos de texto a la vez.</dd></div><div><dt>Contraseñas</dt><dd>Recuerda la contraseña de un comprimido o un PDF y se abre solo la próxima vez. Un candado en los archivos protegidos. Quitar contraseña hace una copia sin protección de un PDF, ZIP o 7z y necesita la contraseña actual (se usa sola la guardada, y en un ZIP o 7z basta un clic): no descifra ni adivina contraseñas.</dd></div></dl></details>
+<details><summary>Comprimidos <span>5</span></summary><dl><div><dt>Integrado</dt><dd>No necesitas 7-Zip ni WinRAR. ZIP, 7z, RAR y tar (también tar.gz y tar.xz) se abren como carpetas; CAB y .exe autoextraíbles se extraen.</dd></div><div><dt>Extraer</dt><dd>Con contraseña (AES) y RAR de varias partes. Nada dentro de un comprimido puede escribir fuera de la carpeta que elegiste.</dd></div><div><dt>Crear</dt><dd>ZIP y 7z, con contraseña AES-256, un comprimido para todo o uno por elemento.</dd></div><div><dt>Cambiar por dentro</dt><dd>Agrega, renombra y elimina archivos en un ZIP o 7z, con Deshacer.</dd></div><div><dt>Dentro de los comprimidos</dt><dd>Mira lo que contiene un ZIP, 7z, RAR o ISO sin extraerlo.</dd></div></dl></details>
+<details><summary>Convertir <span>6</span></summary><dl><div><dt>Imágenes</dt><dd>Cambia el tamaño, y convierte a JPEG, PNG, BMP, TIFF, GIF o ICO.</dd></div><div><dt>A PDF</dt><dd>Imágenes o archivos de texto a PDF.</dd></div><div><dt>Desde PDF</dt><dd>PDF a Word, Excel, texto, PNG o JPEG.</dd></div><div><dt>Audio</dt><dd>A WAV, FLAC, MP3 o M4A. Cambia el volumen.</dd></div><div><dt>Texto</dt><dd>Finales de línea, codificaciones, Base64.</dd></div><div><dt>Datos</dt><dd>Tablas CSV, TSV, JSON y Markdown. Subtítulos SRT ↔ VTT.</dd></div></dl></details>
+<details><summary>Personalización <span>10</span></summary><dl><div><dt>Temas</dt><dd>25 esquemas de color, 13 oscuros y 12 claros, que siguen a Windows.</dd></div><div><dt>Estilos de iconos</dt><dd>Nueve estilos de iconos para la barra de herramientas.</dd></div><div><dt>Configuración</dt><dd>Más de 160 opciones, todas con búsqueda.</dd></div><div><dt>Perfiles</dt><dd>Guarda, carga y comparte toda tu configuración.</dd></div><div><dt>Teclado primero</dt><dd>Teclas de Vim, escribe para filtrar, cada comando con una tecla.</dd></div><div><dt>Menú del Explorador</dt><dd>"Open in Vixhor" en el menú del Explorador de archivos (opcional).</dd></div><div><dt>En lugar del Explorador</dt><dd>Opcional: Vixhor abre las carpetas que abren otros programas, y Win+E.</dd></div><div><dt>Copia de seguridad</dt><dd>Tus etiquetas, comentarios, espacios de trabajo, ajustes y atajos en un solo archivo, a mano o automáticamente.</dd></div><div><dt>Vidrio esmerilado</dt><dd>Ventanas y menús que difuminan lo que hay detrás.</dd></div><div><dt>Atajos y consejos</dt><dd>Una ventana con cada tecla y lo que tiene de especial el programa, con búsqueda.</dd></div></dl></details>
+  </section>
+
+  <section id="speed">
+    <p class="eyebrow">Prueba de rendimiento</p>
+    <h2>Velocidad de copia</h2>
+    <p class="sub">La prueba propia de Vixhor: la misma carpeta copiada dentro del mismo SSD, con cada copia comparada contra su origen.</p>
+    <div class="card race rise" id="race">
+      <h3>Copiando 20.000 archivos pequeños (633 MiB) <span style="color:var(--soft);font-size:14px;font-weight:400">· menos es mejor</span></h3>
+      <div class="row" data-secs="44"><strong>Windows</strong><div class="track"><div class="fill" style="--w:100%"></div><span class="count"></span></div><em><b>40–48 s</b>13–16 MiB/s</em></div>
+      <div class="row" data-secs="13"><strong>Vixhor</strong><div class="track"><div class="fill us" style="--w:30%"></div><span class="count"></span></div><em><b>10–16 s</b>39–63 MiB/s</em></div>
+      <div class="verdict"><p class="live" aria-hidden="true"></p><p class="result"><b class="grad">Cerca de 3&times; más rápido</b> en esta prueba: Vixhor terminó mientras Windows seguía en el primer tercio.</p><button class="btn" id="raceAgain" hidden>Repetir</button></div>
+    </div>
+    <p class="fine">"Windows" es la función de copia del propio sistema, la que usa el Explorador de archivos. Los resultados dependen de tu disco, tu antivirus y los archivos; estos se midieron en un solo equipo con una unidad NVMe (diciembre de 2026).</p>
+  </section>
+
+  <section id="compare" class="rise">
+    <p class="eyebrow">Comparación</p>
+    <h2>Vixhor frente al Explorador de archivos</h2>
+    <p class="sub">Lo que obtienes y el Explorador de archivos no tiene.</p>
+    <div class="cmp" id="cmp">
+      <div class="r h"><span></span><span><img src="/res/logo.svg" alt="">Vixhor</span><span>Explorador de archivos</span></div>
+      <div class="r"><span class="f">Paneles lado a lado en una sola ventana</span><span><b class="y w">Hasta 4</b></span><span class="n">✕</span></div>
+      <div class="r"><span class="f">Una paleta de comandos con todos los comandos</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r"><span class="f">Vista previa de casi todo con Espacio</span><span><b class="y">✓</b></span><span><i class="p">En parte: panel de vista previa, <br>algunos tipos</i></span></div>
+      <div class="r"><span class="f">Renombrar en lote con reglas</span><span><b class="y">✓</b></span><span><i class="p">En parte: un nombre <br>más un número</i></span></div>
+      <div class="r"><span class="f">Comparar y sincronizar carpetas</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r"><span class="f">Encontrar duplicados, incluso fotos parecidas</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r"><span class="f">Extraer RAR (también de varias partes) y 7z con contraseña</span><span><b class="y">✓</b></span><span><i class="p">En parte: solo sin <br>contraseña</i></span></div>
+      <div class="r"><span class="f">Copiar muchos archivos pequeños</span><span><b class="y w">Cerca de 3× más rápido</b></span><span class="t">la referencia</span></div>
+      <div class="r x g"><span>Explorar y organizar</span></div>
+      <div class="r x"><span class="f">Vista de columnas, y una vista plana de todos los archivos de todas las subcarpetas</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Tamaños reales de las carpetas</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Etiquetas que se conservan al renombrar o mover archivos</span><span><b class="y">✓</b></span><span><i class="p">En parte: algunos tipos de archivo</i></span></div>
+      <div class="r x"><span class="f">Un comentario en cualquier archivo o carpeta</span><span><b class="y">✓</b></span><span><i class="p">En parte: algunos tipos de archivo</i></span></div>
+      <div class="r x"><span class="f">Colores y glifos de carpeta</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Espacios de trabajo: archivos de cualquier parte en una carpeta virtual</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Buscar nombres y contenidos con expresiones regulares</span><span><b class="y">✓</b></span><span><i class="p">En parte: búsqueda <br>sin ellas</i></span></div>
+      <div class="r x g"><span>Archivos y unidades</span></div>
+      <div class="r x"><span class="f">Pegar solo lo más nuevo, solo lo que cambió, o con verificación</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Cambiar las fechas de muchos archivos a la vez</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Encontrar y eliminar archivos y carpetas vacíos</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Ver qué programa tiene un archivo abierto, y cerrarlo</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Expulsión inteligente: muestra qué programa tiene ocupada una unidad</span><span><b class="y">✓</b></span><span class="n">✕<small>solo "en uso"</small></span></div>
+      <div class="r x"><span class="f">Sumas de verificación: MD5, SHA-256 y más</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Dividir archivos grandes en partes y volver a unirlos</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Imprimir la lista de una carpeta, o guardarla como PDF, Excel o CSV</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Formatear FAT32 por encima de 32 GB</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Pegar texto o una imagen del portapapeles como archivo</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x g"><span>Comprimidos</span></div>
+      <div class="r x"><span class="f">Agregar, renombrar y eliminar archivos dentro de un ZIP o 7z, con Deshacer</span><span><b class="y">✓</b></span><span><i class="p">En parte: solo ZIP, <br>sin Deshacer</i></span></div>
+      <div class="r x"><span class="f">Crear ZIP y 7z con contraseña AES-256</span><span><b class="y">✓</b></span><span><i class="p">En parte: ZIP y 7z, <br>sin contraseña</i></span></div>
+      <div class="r x"><span class="f">Un comprimido por elemento, de una sola vez</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Recordar las contraseñas de comprimidos y archivos PDF</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x g"><span>Herramientas</span></div>
+      <div class="r x"><span class="f">Convertir imágenes, audio, PDF y datos</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Herramientas de PDF: unir, dividir, girar, PDF a Word</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Identificar canciones por su sonido, buscar carátulas en línea</span><span><b class="y">✓</b></span><span><i class="p">En parte: editar unas pocas etiquetas</i></span></div>
+      <div class="r x g"><span>A tu manera</span></div>
+      <div class="r x"><span class="f">Cambiar cualquier atajo, teclas de Vim</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Un menú contextual en el que puedes buscar, cambiar de tamaño y anclar comandos</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Esquemas de color</span><span class="t">25</span><span class="t">Claro y oscuro</span></div>
+      <div class="r x"><span class="f">Más de 160 ajustes con búsqueda, perfiles para compartirlos</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="r x"><span class="f">Copia de seguridad de tus etiquetas, comentarios y ajustes en un solo archivo</span><span><b class="y">✓</b></span><span class="n">✕</span></div>
+      <div class="more"><button class="btn" type="button" id="cmpMore" aria-expanded="false" aria-controls="cmp">Ver las 37 diferencias</button></div>
+    </div>
+    <p class="cmp-foot">Explorador de archivos de Windows 11, a diciembre de 2026.</p>
+  </section>
+
+  <section id="download">
+    <div class="panel rise">
+      <p class="eyebrow">Consíguelo</p>
+      <h2>Descargar</h2>
+      <p class="sub">Versión 0.9.3 beta. <a href="#whatsnew">Novedades</a> · todas las versiones están en <a href="https://github.com/edukode-lab/Vixhor/releases" target="_blank" rel="noopener">GitHub</a>.</p>
+      <div class="two">
+        <div class="card">
+          <h3>Instalador</h3>
+          <p>Agrega un acceso directo en el menú Inicio, y puede agregar "Open in Vixhor" al menú contextual. Al desinstalar se deshace, y pregunta si quieres borrar tus datos. El asistente habla español si Windows está en español.</p>
+          <a class="btn main" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.3-beta/Vixhor-0.9.3-beta-Setup-es.exe">Vixhor-0.9.3-beta-Setup-es.exe</a>
+          <p class="small">SHA-256</p>
+          <code class="hash">0156639ED7D42C51A0A31ACF1F26D70EB76E019A5D34260178B2B6B7B5B88748</code>
+        </div>
+        <div class="card">
+          <h3>Portátil</h3>
+          <p>Sin instalador: descomprímelo y ejecuta <code>Vixhor.exe</code>. La configuración se sigue guardando en <code>%APPDATA%\Vixor</code>.</p>
+          <a class="btn" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.3-beta/Vixhor-0.9.3-beta-Portable.zip">Vixhor-0.9.3-beta-Portable.zip</a>
+          <p class="small">SHA-256</p>
+          <code class="hash">314094694E5820998C00FF522FBB2DA022C7D07AB2D4AD78FB3116C00EBF1583</code>
+        </div>
+      </div>
+      <div class="wn" id="whatsnew">
+        <div class="wn-head"><h3>Novedades de la 0.9.3</h3><span class="wn-date">Diciembre de 2026</span></div>
+        <ul>
+          <li><span class="t n">Nuevo</span><span><b>Su propio reproductor de video</b>: sonido con elección de dispositivo, velocidad sin cambio de tono, pistas de audio y subtítulos, modo cine, HDR y más códecs.</span></li>
+          <li><span class="t n">Nuevo</span><span><b>Lista de reproducción, mini reproductor y letras</b> en la vista previa de audio. Las letras vienen de un archivo .lrc, de las etiquetas o de lrclib.net, y se pueden guardar en archivos MP3, FLAC y M4A con Deshacer.</span></li>
+          <li><span class="t n">Nuevo</span><span>Los mensajes de correo (.eml) se ven en la Vista rápida, y sus adjuntos se pueden abrir y guardar.</span></li>
+          <li><span class="t n">Nuevo</span><span><b>Quitar contraseña con un clic</b> para ZIP y 7z: usa una contraseña guardada o pide la actual, hace una copia sin protección y no descifra contraseñas. La vista previa muestra lo que hay dentro de un .tar, .gz, .xz, .bz2 y .zst.</span></li>
+          <li><span class="t n">Nuevo</span><span>Dos ventanas de vista previa: fija una en su archivo y el siguiente archivo se abre a su lado.</span></li>
+          <li><span class="t i">Mejorado</span><span>Iconos propios de Vixhor para imágenes, videos, código y más; los archivos que ningún programa abre muestran una carátula, sus primeras líneas o una página de bytes.</span></li>
+        </ul>
+        <div class="wn-foot"><a href="https://github.com/edukode-lab/Vixhor/releases/tag/v0.9.3-beta" target="_blank" rel="noopener">Notas completas de la versión en GitHub &rarr;</a><span>Versiones anteriores: <a href="https://github.com/edukode-lab/Vixhor/releases" target="_blank" rel="noopener">todas las versiones</a></span></div>
+      </div>
+      <div class="note"><b>Comprueba tu descarga</b> en PowerShell, y compara el valor con el de arriba:<br><code>Get-FileHash .\Vixhor-0.9.3-beta-Setup-es.exe -Algorithm SHA256</code></div>
+      <div class="note"><b>Windows SmartScreen puede avisarte la primera vez.</b> Vixhor es un programa nuevo de un desarrollador independiente y todavía no está firmado con un certificado de firma de código. Si lo descargaste de la página oficial, elige <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</div>
+      <div class="note warn"><b>Esta es una beta. Úsala bajo tu propio riesgo.</b> Copia, mueve, renombra, elimina y hasta puede formatear archivos y unidades: revisa cada operación antes de confirmarla y guarda una copia de seguridad de lo que importe. Descárgala solo de la página oficial o de sitios conocidos y de confianza. ¿Encontraste un problema? <a href="https://github.com/edukode-lab/Vixhor/issues" target="_blank" rel="noopener">Abre un issue</a>.</div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <p class="eyebrow">Tus datos</p>
+    <h2>Privacidad</h2>
+    <p class="sub">Vixhor no recopila ni envía ningún dato sobre ti. No tiene telemetría ni cuentas, y todo funciona sin conexión. Usa internet solo en cuatro casos, todos iniciados o aceptados por ti:</p>
+    <div class="three four">
+      <div class="card rise"><div class="ico"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.300 6.300M20 4v7h-7"/></svg></div><h3>Buscar actualizaciones</h3><p>Si lo aceptas, le pregunta a GitHub una vez por semana la lista de versiones publicadas. Nunca descarga ni instala nada por su cuenta.</p></div>
+      <div class="card rise"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".5"/></svg></div><h3>Buscar carátula en línea</h3><p>Envía el artista y el álbum (o el título de la canción) a MusicBrainz y a Cover Art Archive.</p></div>
+      <div class="card rise"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg></div><h3>Identificar</h3><p>Envía una huella de audio, nunca el archivo, a AcoustID para reconocer la canción.</p></div>
+      <div class="card rise"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h10M4 18h7"/></svg></div><h3>Buscar letras</h3><p>Envía el artista, el título, el álbum y la duración de la canción, nunca el archivo, a lrclib.net, una base de datos gratuita de letras.</p></div>
+    </div>
+  </section>
+
+  <section id="license">
+    <h2 style="margin-bottom:32px">Licencia y apoyo</h2>
+    <div class="three">
+      <div class="card rise">
+        <h3>Gratis para uso no comercial</h3>
+        <p>Gratis para uso personal, educativo y sin fines de lucro. El uso comercial necesita una licencia comercial (30 días de prueba). Lee la <a href="https://github.com/edukode-lab/Vixhor/blob/main/LICENSE.md" target="_blank" rel="noopener">licencia (en inglés)</a> o la <a href="https://github.com/edukode-lab/Vixhor/blob/main/LICENCIA.md" target="_blank" rel="noopener">licencia en español</a>.</p>
+      </div>
+      <div class="card rise">
+        <h3>Apoyo</h3>
+        <p>Si Vixhor te es útil, puedes apoyar su desarrollo.</p>
+        <a class="btn" href="https://ko-fi.com/edukode" target="_blank" rel="noopener">Apoyar en Ko-fi</a>
+      </div>
+      <div class="card rise">
+        <h3>Contacto</h3>
+        <p>Preguntas sobre Vixhor: <a href="mailto:contact@vixhor.com">contact@vixhor.com</a></p>
+        <p style="margin-top:12px">¿Encontraste un error o tienes una sugerencia? <a href="https://github.com/edukode-lab/Vixhor/issues" target="_blank" rel="noopener">Abre un issue en GitHub</a>.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<button id="toTop" type="button" aria-label="Volver arriba"><svg viewBox="0 0 50 50" aria-hidden="true"><defs><linearGradient id="toTopGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#52d6ee"/><stop offset="1" stop-color="#8d7bff"/></linearGradient></defs><circle class="ring" cx="25" cy="25" r="22"/><circle class="done" cx="25" cy="25" r="22" stroke-dasharray="138.2" stroke-dashoffset="138.2"/><path class="arrow" d="M25 32V18m-6 6 6-6 6 6"/></svg></button>
+<div id="lb" class="lbx" role="dialog" aria-modal="true" aria-label="Esquema de color, en grande"><img alt="" decoding="async"><p class="lb-cap"><b></b><span></span></p><button class="lb-prev" type="button" aria-label="Esquema de color anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="lb-next" type="button" aria-label="Esquema de color siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="lb-x" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div id="lb2" class="lbx" role="dialog" aria-modal="true" aria-label="Captura, en grande"><div class="lb-pic"><img alt="" decoding="async"></div><p class="lb-cap"><b></b><span></span></p><button class="lb-prev" type="button" aria-label="Captura anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="lb-next" type="button" aria-label="Captura siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="lb-x" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div id="lb3" class="lbx" role="dialog" aria-modal="true" aria-label="Video, en grande"><div class="lb-pic"><video controls playsinline preload="auto"></video></div><p class="lb-cap"><b></b><span></span></p><button class="lb-prev" type="button" aria-label="Video anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="lb-next" type="button" aria-label="Video siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><button class="lb-fs" type="button" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button class="lb-x" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<div id="pal" role="dialog" aria-modal="true" aria-label="Paleta de comandos"><div class="pal-box"><div class="pal-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="palQ" type="text" autocomplete="off" spellcheck="false" placeholder="Escribe un comando" role="combobox" aria-expanded="true" aria-controls="palList"><kbd>Esc</kbd></div><ul class="pal-list" id="palList" role="listbox"></ul><div class="pal-foot"><p id="palSay"></p><a class="btn main" id="palGet" href="#download" hidden>Descargar</a></div></div></div>
+<footer><div class="wrap">© 2026 Eduardo Tovar Luque (edukode) · <a href="https://github.com/edukode-lab/Vixhor" target="_blank" rel="noopener">GitHub</a></div></footer>
+
+<script>
+document.querySelectorAll('.gallery').forEach(function (gallery) {
+  var tabs = gallery.querySelectorAll('.tabs button'), panes = gallery.querySelectorAll('.pane');
+  tabs.forEach(function (tab, i) {
+    tab.onclick = function () {
+      gallery.querySelectorAll('video').forEach(function (v) { v.pause(); });
+      tabs.forEach(function (t, j) { t.setAttribute('aria-selected', i === j); panes[j].classList.toggle('on', i === j); });
+    };
+  });
+});
+
+/* blocks appear as they are reached; without this support they are simply visible */
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  var seen = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rise').forEach(function (el) { seen.observe(el); });
+}
+
+/* the program in the hero moves only while it can be seen, and never for people who asked for less motion. There are two recordings of it, the dark one and
+   the light one, of the same length and the same steps: the one of the theme is loaded and plays; when the theme changes (vxTheme.set) the other one is made ready at
+   the same second first, so the circle of the change shows the program in the other theme, moving on from where it was. */
+var heroVideo = document.getElementById('heroVideo'), heroLight = document.getElementById('heroVideoLight'),
+    heroReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function heroNow() { return document.documentElement.dataset.theme === 'light' ? heroLight : heroVideo; }
+function heroLoad(v) { if (!v.getAttribute('src')) { v.poster = v.dataset.poster; v.src = v.dataset.src; } }
+function heroSwitch(t) {   /* a promise that is kept when the video of theme t is showing the second the other one is at (or after half a second) */
+  var from = heroNow(), to = t === 'light' ? heroLight : heroVideo;
+  if (from === to) return Promise.resolve();
+  heroLoad(to);
+  var at = from.currentTime || 0, was = !from.paused;
+  return new Promise(function (res) {
+    var done = false, tm = setTimeout(go, 600);
+    function go() { if (done) return; done = true; clearTimeout(tm); to.removeEventListener('seeked', go); res(); }
+    function seek() {
+      if (Math.abs(to.currentTime - at) < 0.05 && to.readyState >= 2) { go(); return; }
+      to.addEventListener('seeked', go);
+      try { to.currentTime = at; } catch (e) { go(); }
+    }
+    if (to.readyState >= 1) seek(); else to.addEventListener('loadedmetadata', seek, {once: true});
+  }).then(function () {
+    if (was && !heroReduced) to.play().catch(function () {});
+    setTimeout(function () { if (from !== heroNow()) from.pause(); }, 1500);
+  });
+}
+function heroWarm() { var o = heroNow() === heroLight ? heroVideo : heroLight; heroLoad(o); }   /* (the bulb was touched: the other recording is asked for now) */
+heroLoad(heroNow());
+if (heroReduced) {
+  heroNow().pause();
+} else if ('IntersectionObserver' in window) {
+  new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      if (e.isIntersecting) heroNow().play().catch(function () {});
+      else { heroVideo.pause(); heroLight.pause(); }
+    });
+  }).observe(document.querySelector('.hero-vid'));
+} else heroNow().play().catch(function () {});
+
+
+/* the light on the cards follows the pointer */
+document.querySelectorAll('.card').forEach(function (card) {
+  card.addEventListener('pointermove', function (e) {
+    var r = card.getBoundingClientRect();
+    card.style.setProperty('--x', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--y', (e.clientY - r.top) + 'px');
+  });
+});
+
+/* the copy benchmark is run as a race: time goes 10 times faster, both bars grow at the same pace and stop at their own time */
+var lessMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function () {
+  var race = document.getElementById('race'), again = document.getElementById('raceAgain'), live = race.querySelector('.live');
+  var rows = [].map.call(race.querySelectorAll('.row'), function (r) {
+    var b = r.querySelector('b');
+    return { secs: +r.dataset.secs, fill: r.querySelector('.fill'), count: r.querySelector('.count'), clock: b, final: b.textContent };
+  });
+  var longest = Math.max.apply(null, rows.map(function (r) { return r.secs; }));
+  function draw(t) {
+    rows.forEach(function (r) {
+      var s = Math.min(t, r.secs), fin = s >= r.secs;
+      r.fill.style.width = (s / longest * 100) + '%';
+      r.clock.textContent = fin ? r.final : s.toFixed(1) + ' s';
+      r.count.textContent = Math.round(20000 * s / r.secs).toLocaleString('en-US') + ' files';
+      r.count.classList.toggle('fin', fin);
+    });
+    var done = rows.filter(function (r) { return t >= r.secs; }).length;
+    live.textContent = done ? 'Vixhor terminó. Windows sigue copiando…' : 'Los dos copian los mismos 20.000 archivos…';
+  }
+  function run() {
+    var start = performance.now();
+    race.classList.add('racing'); again.hidden = true;
+    (function frame(now) {
+      var t = (now - start) / 100;
+      draw(t);
+      if (t < longest) requestAnimationFrame(frame); else { race.classList.remove('racing'); again.hidden = false; }
+    })(start);
+  }
+  if (lessMotion || !('IntersectionObserver' in window)) { draw(longest); again.hidden = true; return; }
+  draw(0); race.classList.add('racing');
+  var io = new IntersectionObserver(function (list) {
+    if (list[0].isIntersecting) { io.disconnect(); setTimeout(run, 300); }
+  }, { threshold: 0.6 });
+  io.observe(race);
+  again.onclick = run;
+})();
+
+/* the live pictures of the bento cards run only while they can be seen */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var loops = [];
+  function watch(el, start, stop) {
+    new IntersectionObserver(function (list) { list[0].isIntersecting ? start() : stop(); }, { threshold: 0.3 }).observe(el);
+  }
+
+  /* Speed: a folder opens and all its files are there at once; once when it is first seen, again when the pointer comes over the card */
+  var ml = document.querySelector('.ml'), rows = ml.querySelector('.ml-rows'), html = '';
+  var kinds = ['jpg', 'pdf', 'docx', 'mp3', 'txt', 'png', 'xlsx', 'zip'];
+  for (var i = 0; i < 6; i++) {
+    var k = kinds[(i * 5 + 3) % kinds.length], num = ('0000' + (i * 833 + 17)).slice(-5);
+    html += '<div><i></i>file_' + num + '.' + k + '<span>' + ((i * 37) % 900 + 12) + ' KB</span></div>';
+  }
+  rows.innerHTML = html;
+  var mlBusy = false;
+  function mlOpen() {
+    if (mlBusy) return;
+    mlBusy = true; ml.classList.add('loading');
+    setTimeout(function () { ml.classList.remove('loading'); mlBusy = false; }, 700);
+  }
+  if (!lessMotion) {
+    ml.classList.add('loading');
+    var mlSeen = new IntersectionObserver(function (list) {
+      if (list[0].isIntersecting) { mlSeen.disconnect(); setTimeout(function () { ml.classList.remove('loading'); }, 600); }
+    }, { threshold: 0.6 });
+    mlSeen.observe(ml);
+    ml.closest('.card').addEventListener('pointerenter', mlOpen);
+  }
+
+  /* Navigation: the palette opens with Ctrl+Shift+P, "ren" is typed and the list follows */
+  var COMMANDS = ['Abrir en pestaña nueva', 'Copiar archivos al panel siguiente', 'Comparar y sincronizar carpetas', 'Convertir imágenes',
+                  'Renombrar', 'Renombrar en lote', 'Renombrar la selección en secuencia', 'Renombrar espacio de trabajo'];
+  var mp = document.querySelector('.mp'), q = mp.querySelector('.mp-q'), list = mp.querySelector('.mp-list');
+  var kbds = mp.closest('.card').querySelectorAll('.keys kbd');
+  function show(query, sel) {
+    var hits = COMMANDS.filter(function (c) { return c.toLowerCase().indexOf(query) >= 0; }).slice(0, 4);
+    q.innerHTML = query ? query : '<span class="ph">Escribe un comando</span>';
+    list.innerHTML = hits.map(function (c, i) {
+      var at = c.toLowerCase().indexOf(query), label = query ? c.slice(0, at) + '<mark>' + c.slice(at, at + query.length) + '</mark>' + c.slice(at + query.length) : c;
+      return '<li' + (i === sel ? ' class="sel"' : '') + '>' + label + '</li>';
+    }).join('');
+  }
+  var STEPS = [[0, function () { show('', 0); }], [500, function () { [].forEach.call(kbds, function (k) { k.classList.add('down'); }); }],
+               [850, function () { [].forEach.call(kbds, function (k) { k.classList.remove('down'); }); }],
+               [1500, function () { show('r', 0); }], [1750, function () { show('re', 0); }], [2000, function () { show('ren', 0); }],
+               [2900, function () { show('ren', 1); }], [4800, function () { show('', 0); }]];
+  var mpTimers = [], mpLoop = null;
+  function mpRun() { STEPS.forEach(function (st) { mpTimers.push(setTimeout(st[1], st[0])); }); }
+  function mpStart() { if (mpLoop) return; mpRun(); mpLoop = setInterval(mpRun, 5600); }
+  function mpStop() { clearInterval(mpLoop); mpLoop = null; mpTimers.forEach(clearTimeout); mpTimers = []; }
+  show(lessMotion ? 'ren' : '', lessMotion ? 1 : 0);
+  if (!lessMotion) watch(mp, mpStart, mpStop);
+
+  /* Customization: Vixhor itself in its 25 color schemes (captures in res/schemes, colors of the dots from src/scheme.c), one after another; a dot picks one */
+  var SCHEMES = [
+    ['Graphite',1,'1B1C1F','232428','1F2023','E6E7EA','A2A5AD','5B8DEF'], ['Onyx',1,'111216','15161A','1B1C21','E3E4E8','91949E','5B8DEF'],
+    ['Midnight',1,'0A1020','111A2F','0E1628','DCE5F3','8E9DB8','38B6F0'], ['Dusk',1,'16171F','1A1B25','1D1E2A','E4E2EE','A3A2B8','D69AA8'],
+    ['Cocoa',1,'1A1517','221B1E','1F191B','EDE3E1','B1A19F','7FC2B0'], ['Ink',1,'101219','13161E','161921','ECE6D8','ABA698','86A9DD'],
+    ['Heather',1,'19181C','201E23','1D1C20','E7E4EA','A9A4AF','AB9EDA'], ['Basalt',1,'161718','1C1D1E','1A1B1C','E3E2DF','A5A39E','C98B6B'],
+    ['Smoke',1,'181716','1E1D1B','1B1A19','E8E5E0','A9A59E','8DBBD8'], ['Tuff',1,'171818','1D1E1E','1B1C1C','E2E3E0','A3A5A1','6FAAB0'],
+    ['Flint',1,'181716','1E1D1B','1B1A19','ECE6D8','ABA698','86A9DD'], ['Beacon',1,'000000','000000','000000','FFFFFF','E6E6E6','FFD400'],
+    ['Signal',1,'000000','000000','000000','FFFFFF','E6E6E6','00E5FF'], ['Pearl',0,'E8EAEE','F1F2F5','FFFFFF','1D1F25','676C79','2F6FEB'],
+    ['Linen',0,'E9E1D4','F3EDE3','FCF9F3','2B241C','76695A','B4612A'], ['Blossom',0,'EEDFE4','F6EBEF','FDF8FA','2A1C22','76606A','B23A68'],
+    ['Lilac',0,'E4E1F0','EEECF7','FBFAFE','211E2E','666079','6A4FD0'], ['Oat',0,'E4DDD0','ECE6DB','F8F4ED','2E2A24','6F675B','4D6A8F'],
+    ['Fog',0,'DDE1E4','E6E8EA','F7F8F9','22262A','5F666D','B5532E'], ['Apricot',0,'EEE0D4','F4E9DF','FDF8F3','33261E','76645A','22747A'],
+    ['Chalk',0,'E3E3DE','ECECE8','FAFAF7','22231F','63645D','2F5D4A'], ['Wheat',0,'E7DEC6','F0E9D6','FBF8EF','2D2A20','6E685A','4A4F9A'],
+    ['Clay',0,'E6D8CF','EFE4DD','FBF6F3','2E2420','6F6059','2E4A6E'], ['Slate',0,'D7DAE1','E2E5EB','F6F7FA','1F232B','5D636F','B04E6A'],
+    ['Daylight',0,'FFFFFF','FFFFFF','FFFFFF','000000','1F1F1F','0037B3']];
+  var mt = document.querySelector('.mt'), dots = mt.querySelector('.mt-dots'), cur = 2, mtLoop = null, picked = false;
+  function dot(sc, i) { return '<button type="button" tabindex="-1" data-i="' + i + '" style="--a:#' + sc[4] + ';--b:#' + sc[7] + '" title="' + sc[0] + '"></button>'; }
+  dots.innerHTML = [1, 0].map(function (dark) {
+    return '<div><small>' + (dark ? 'Dark' : 'Light') + '</small>' + SCHEMES.map(function (sc, i) { return sc[1] === dark ? dot(sc, i) : ''; }).join('') + '</div>';
+  }).join('');
+  var dotList = dots.querySelectorAll('button');
+  var shots = mt.querySelectorAll('.mt-shot img'), front = 0;
+  function file(i) { return '/res/schemes/' + ('0' + i).slice(-2) + '-' + SCHEMES[i][0].toLowerCase() + '.webp'; }
+  function paint(i) {
+    var sc = SCHEMES[i], back = shots[1 - front];
+    cur = i;
+    back.onload = function () { back.classList.remove('off'); shots[front].classList.add('off'); front = 1 - front; };
+    back.alt = 'Vixhor con el esquema de color ' + sc[0];
+    back.src = file(i);
+    mt.querySelector('.mt-name').textContent = sc[0];
+    mt.querySelector('.mt-kind').textContent = sc[1] ? 'oscuro' : 'claro';
+    [].forEach.call(dotList, function (d) { d.setAttribute('aria-pressed', +d.dataset.i === i); });
+  }
+  var preloaded = false;
+  function preload() { if (preloaded) return; preloaded = true; SCHEMES.forEach(function (sc, i) { new Image().src = file(i); }); }
+  [].forEach.call(dotList, function (d) { d.onclick = function () { picked = true; mtStop(); paint(+d.dataset.i); }; });
+  function mtStart() { preload(); if (mtLoop || picked) return; mtLoop = setInterval(function () { paint((cur + 1) % SCHEMES.length); }, 1400); }
+  function mtStop() { clearInterval(mtLoop); mtLoop = null; }
+  paint(cur);
+  if (!lessMotion) watch(mt, mtStart, mtStop);
+  /* a click on the capture shows it large (/res/schemes/full); arrows go through the schemes, and the card follows */
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbBack = null;
+  function lbShow(i) {
+    i = (i + SCHEMES.length) % SCHEMES.length; paint(i);
+    var sc = SCHEMES[i]; lbImg.classList.add('wait');
+    lbImg.onload = function () { lbImg.classList.remove('wait'); };
+    lbImg.src = file(i).replace('/res/schemes/', '/res/schemes/full/'); lbImg.alt = 'Vixhor con el esquema de color ' + sc[0];
+    lb.querySelector('.lb-cap b').textContent = sc[0];
+    lb.querySelector('.lb-cap span').textContent = (sc[1] ? 'oscuro' : 'claro') + ' · ' + (i + 1) + ' of ' + SCHEMES.length;
+  }
+  function lbOpen() { picked = true; mtStop(); lbBack = document.activeElement; lb.classList.add('open'); lbShow(cur); lb.querySelector('.lb-x').focus(); }
+  function lbClose() { lb.classList.remove('open'); if (lbBack && lbBack.focus) lbBack.focus(); }
+  var shotBox = mt.querySelector('.mt-shot');
+  shotBox.addEventListener('click', lbOpen);
+  shotBox.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lbOpen(); } });
+  lb.querySelector('.lb-prev').onclick = function () { lbShow(cur - 1); };
+  lb.querySelector('.lb-next').onclick = function () { lbShow(cur + 1); };
+  lb.querySelector('.lb-x').onclick = lbClose;
+  lb.addEventListener('click', function (e) { if (e.target === lb) lbClose(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); lbClose(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); lbShow(cur - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); lbShow(cur + 1); }
+  });
+
+  /* Safe copying: the copy engine at work (src/copyengine.cpp), with its four steps; once each time the card comes into view */
+  var eng = document.getElementById('eng'), say = eng.querySelector('.eng-say'), dtag = eng.querySelector('.dst .eng-tag');
+  var steps = document.getElementById('steps').children, sOn = false, sTimers = [];
+  function engState(cls, words, tag) { eng.className = 'eng ' + cls; say.textContent = words; dtag.textContent = tag; }
+  function stepState(now) {   /* steps before "now" are done, "now" is running */
+    [].forEach.call(steps, function (li, i) { li.className = i < now ? 'on' : i === now ? 'now' : ''; });
+  }
+  var TIMELINE = [
+    [0, function () { stepState(-1); engState('', 'Listo', 'copia'); }],
+    [300, function () { stepState(0); engState('', '¿Hay espacio?', 'copia'); }],
+    [1100, function () { stepState(1); engState('copying', 'Lee \u2192 escribe, por partes', 'temporal'); }],
+    [3100, function () { stepState(2); engState('flush', 'Volcado al disco', 'temporal'); }],
+    [3900, function () { stepState(3); engState('flush', 'Renombrado', 'temporal'); }],
+    [4400, function () { stepState(4); engState('done', 'Copiado: nada a medio escribir', '\u2713 nombre real'); }]];
+  function sStart() { if (sOn) return; sOn = true; TIMELINE.forEach(function (t) { sTimers.push(setTimeout(t[1], t[0])); }); }
+  function sStop() { sOn = false; sTimers.forEach(clearTimeout); sTimers = []; TIMELINE[TIMELINE.length - 1][1](); }
+  if (lessMotion) sStop(); else watch(eng, sStart, sStop);
+})();
+
+/* numbers count up the first time they are seen */
+if (!lessMotion && 'IntersectionObserver' in window) {
+  var counter = new IntersectionObserver(function (list) {
+    list.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      counter.unobserve(e.target);
+      var el = e.target, to = +el.dataset.count, start = performance.now();
+      (function frame(now) {
+        var k = Math.min(1, (now - start) / 1200);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(frame);
+      })(start);
+    });
+  }, { threshold: 0.8 });
+  document.querySelectorAll('[data-count]').forEach(function (el) { el.textContent = '0'; counter.observe(el); });
+}
+
+/* The light theme. The choice is kept; the first time it is the one of the system. The change spreads as a circle from where it was asked
+   (View Transitions; without them it is instant). The screenshots of "See it" have a light version in res/readme/light/ with the same name:
+   it is used only if the file exists, so the theme works before those pictures do. The hero has a video for each theme (see heroSwitch). */
+var vxTheme = (function () {
+  var root = document.documentElement, meta = document.querySelector('meta[name=theme-color]'), okLight = {}, bulb = null;
+  function lessMotion() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function get() { return root.dataset.theme === 'light' ? 'light' : 'dark'; }
+  function lightFile(src) { return src.replace('/res/readme/', '/res/readme/light/'); }
+  function shots() {
+    var light = get() === 'light';
+    document.querySelectorAll('.shot').forEach(function (img) {
+      var dark = img.dataset.dark || (img.dataset.dark = img.getAttribute('src'));
+      if (!light) { if (img.getAttribute('src') !== dark) img.src = dark; return; }
+      var file = lightFile(dark);
+      if (okLight[file] === true) { img.src = file; return; }
+      if (okLight[file] !== undefined) return;
+      okLight[file] = null;
+      var t = new Image();
+      t.onload = function () { okLight[file] = true; if (get() === 'light') img.src = file; };
+      t.onerror = function () { okLight[file] = false; };
+      t.src = file;
+    });
+  }
+  function apply(t) {
+    root.dataset.theme = t;
+    if (meta) meta.content = t === 'light' ? '#f4f7fd' : '#060a14';
+    if (bulb) { bulb.setAttribute('aria-pressed', t === 'light'); bulb.title = t === 'light' ? 'Tema oscuro' : 'Tema claro'; }
+    shots();
+  }
+  /* t: 'light' or 'dark'; x, y: where the circle starts; lamp: the warm glow of a lamp that turns on. Both ways the circle is slow and its
+     edge is wide and soft (--vt-r, a registered property, moves it) */
+  function set(t, x, y, lamp) {
+    if (t === get()) return;
+    try { localStorage.setItem('vixhor-theme', t); } catch (e) {}
+    if (!document.startViewTransition || lessMotion()) { heroSwitch(t).then(function () { apply(t); }); return; }
+    var W = innerWidth, H = innerHeight, R = Math.ceil(Math.hypot(Math.max(x, W - x), Math.max(y, H - y))) + 4,
+        light = t === 'light', ms = 1200, EDGE = 260, glow = null;
+    root.style.setProperty('--vt-x', x + 'px'); root.style.setProperty('--vt-y', y + 'px'); root.classList.add('theming'); if (!light) root.classList.add('theming-off');
+    var vt = document.startViewTransition(function () { return heroSwitch(t).then(function () { apply(t); }); });
+    var spread = null;   /* the animation of the circle: it holds its end until the transition is over, then it is dropped */
+    function done() { root.classList.remove('theming', 'theming-off'); if (spread) spread.cancel(); }
+    vt.finished.then(done, done);
+    vt.ready.then(function () {
+      /* to the light the circle of the new theme grows from the bulb; to the dark the circle of the old one shrinks onto it */
+      spread = root.animate({'--vt-r': light ? [-EDGE + 'px', R + 'px'] : [R + 'px', -EDGE + 'px']},
+                   {duration: ms, fill: 'both', easing: light ? 'cubic-bezier(.45,.05,.35,1)' : 'cubic-bezier(.65,.0,.55,.95)', pseudoElement: light ? '::view-transition-new(root)' : '::view-transition-old(root)'});
+      if (lamp) {
+        glow = document.createElement('div'); glow.className = 'lampglow';
+        glow.style.background = 'radial-gradient(circle at ' + x + 'px ' + y + 'px,rgba(255,236,170,.4),transparent 46%)';
+        document.body.appendChild(glow);
+        glow.animate(light ? [{opacity: 0}, {opacity: 1, offset: .45}, {opacity: 0}] : [{opacity: 1}, {opacity: .6, offset: .5}, {opacity: 0}],   /* the bulb loses its light as the dark closes round it */
+                     {duration: ms, easing: 'ease-in-out'}).onfinish = function () { glow.remove(); };
+      }
+    }).catch(function () {});
+  }
+  shots();
+  return {
+    get: get, set: set, shots: shots,
+    bind: function (b) { bulb = b; b.setAttribute('aria-pressed', get() === 'light'); b.title = get() === 'light' ? 'Tema oscuro' : 'Tema claro'; },
+    warm: function () { /* the light pictures are asked for when the bulb is first touched, so the change finds them ready */
+      heroWarm();
+      document.querySelectorAll('.shot').forEach(function (img) {
+        var file = lightFile(img.dataset.dark || img.getAttribute('src'));
+        if (okLight[file] === undefined) { okLight[file] = null; var t = new Image(); t.onload = function () { okLight[file] = true; }; t.onerror = function () { okLight[file] = false; }; t.src = file; }
+      });
+    }
+  };
+})();
+
+/* The bulb that switches the theme: at the top left, under the bar. A thread comes out of it when the pointer is over it, and is reeled in when
+   the pointer leaves. Pull the button down and let go: it bounces and the theme changes (a click, or Enter on the bulb, pulls it too). On touch
+   screens there is nothing hanging all the time: a tap pulls the thread once. The thread is a chain of points (Verlet) drawn on a small canvas. */
+(function () {
+  var header = document.querySelector('header');
+  var bulb = document.createElement('button');
+  bulb.className = 'bulb'; bulb.type = 'button'; bulb.setAttribute('aria-label', 'Cambiar entre el tema claro y el oscuro');
+  bulb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></svg>';
+  var cv = document.createElement('canvas'); cv.className = 'chain'; cv.setAttribute('aria-hidden', 'true');
+  header.insertAdjacentElement('afterend', bulb); bulb.insertAdjacentElement('afterend', cv);
+  vxTheme.bind(bulb);
+  var ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), CW = 70, CH = 290;
+  cv.width = Math.round(CW * dpr); cv.height = Math.round(CH * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  var BX = 33, BY0 = 116;   /* the base of the bulb: where the thread comes out */
+  var N = 9, L = 8.5, TOTAL = N * L, HH = 28, G = .42, DAMP = .986, K = .09, C = .12, STIFF = .14, MAXSLIDE = 28, TRIG = 15;
+  var P = [], slide = 0, sv = 0, len = 0, drag = false, armed = true, m = {x: 0, y: 0}, want = false, leaveT = 0, running = false, visible = false, last = 0, pull = false,
+      touch = matchMedia('(hover:none)').matches;
+  /* k: the part of the thread that is out of the bulb while it is held or right after; grab: where the button was taken hold of */
+  var k = 1, grab = 0, MINLEN = 14;
+
+  function reset() { P = []; for (var i = 0; i <= N; i++) { var y = BY0 - HH + i * 1.2; P.push({x: BX, y: y, px: BX, py: y}); } slide = 0; sv = 0; k = 1; }
+  reset();
+  function flip() { vxTheme.set(vxTheme.get() === 'light' ? 'dark' : 'light', BX, BY0 - 18, true); }
+  function Lc() { return 1.2 + (L - 1.2) * len; }
+
+  function step() {
+    var lc = Lc(), total = N * lc;
+    if (pull && len > .8) { pull = false; slide = MAXSLIDE; sv = 0; }
+    var cx = 0, cy = 1, endD = total;
+    if (drag) {   /* never above the bulb; grab keeps the button where it was under the pointer */
+      cx = m.x - BX; cy = Math.max(8, m.y - BY0);
+      endD = Math.max(MINLEN, Math.hypot(cx, cy) - grab);
+      slide = Math.max(0, Math.min(MAXSLIDE, endD - total)); sv = 0;
+    } else { sv += -K * slide - C * sv; slide += sv; if (slide < -5) { slide = -5; sv = Math.abs(sv) * .25; } k += (1 - k) * .18; }
+    var pinY = BY0 + slide - HH * (1 - len);   /* the button is inside the bulb when the thread is reeled in */
+    if (armed && slide >= TRIG && len > .8) { armed = false; flip(); }
+    if (!armed && slide < 4) armed = true;
+    P[0].x = BX; P[0].y = pinY; P[0].px = BX; P[0].py = pinY;
+    if (drag) {
+      /* a held thread is a retractable cord: straight from the bulb to the hand, shorter when the button is pushed up. Left with all its
+         length it would have to fold on itself, and the button, which turns with its last part, would jump from side to side */
+      var dy = cy + BY0 - pinY, dd = Math.hypot(cx, dy) || 1, out = Math.max(MINLEN, Math.min(total, endD - slide));
+      k = out / total;
+      for (var h = 1; h <= N; h++) { var ph = P[h]; ph.x = ph.px = BX + cx / dd * out * h / N; ph.y = ph.py = pinY + dy / dd * out * h / N; }
+      return;
+    }
+    var seg = lc * k;
+    for (var i = 1; i <= N; i++) {
+      var p = P[i];
+      var vx = (p.x - p.px) * DAMP, vy = (p.y - p.py) * DAMP;
+      p.px = p.x; p.py = p.y; p.x += vx; p.y += vy + (i === N ? G * 2.4 : G);
+    }
+    for (var it = 0; it < 18; it++) {
+      for (var q = 1; q < N; q++) { var pa = P[q - 1], pb = P[q], pc = P[q + 1]; pb.x += ((pa.x + pc.x) / 2 - pb.x) * STIFF; pb.y += ((pa.y + pc.y) / 2 - pb.y) * STIFF; }
+      for (var j = 0; j < N; j++) {
+        var a = P[j], b = P[j + 1], ddx = b.x - a.x, ddy = b.y - a.y, dist = Math.hypot(ddx, ddy) || .0001, diff = (dist - seg) / dist;
+        if (j === 0) { b.x -= ddx * diff; b.y -= ddy * diff; }
+        else { a.x += ddx * diff * .5; a.y += ddy * diff * .5; b.x -= ddx * diff * .5; b.y -= ddy * diff * .5; }
+      }
+    }
+  }
+
+  function curve() {
+    ctx.beginPath(); ctx.moveTo(BX, BY0 - HH - 2); ctx.lineTo(P[0].x, P[0].y); ctx.lineTo((P[0].x + P[1].x) / 2, (P[0].y + P[1].y) / 2);
+    for (var i = 1; i < N; i++) ctx.quadraticCurveTo(P[i].x, P[i].y, (P[i].x + P[i + 1].x) / 2, (P[i].y + P[i + 1].y) / 2);
+    ctx.lineTo(P[N].x, P[N].y);
+  }
+  function draw() {
+    ctx.clearRect(0, 0, CW, CH);
+    if (len < .01 && !drag) return;
+    var light = vxTheme.get() === 'light', hair = light ? 'rgba(14,23,48,.55)' : 'rgba(238,243,255,.6)';
+    /* reeled in, the thread and the button shrink and fade into the bulb: nothing is cut */
+    var a = Math.min(1, len / .45); a = a * a * (3 - 2 * a);
+    ctx.save(); ctx.globalAlpha = a; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    /* the thread is seen from the base of the bulb down (the glass is see-through); only the line is cut, never the button */
+    ctx.save(); ctx.beginPath(); ctx.rect(0, BY0 - 7, CW, CH); ctx.clip();
+    curve(); ctx.lineWidth = 1.1; ctx.strokeStyle = hair; ctx.stroke(); ctx.restore();
+    var e = P[N], f = P[N - 1];
+    ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(Math.atan2(e.y - f.y, e.x - f.x) - Math.PI / 2); ctx.scale(.35 + .65 * a, .35 + .65 * a);
+    ctx.beginPath(); ctx.arc(0, 2, 2, 0, 6.2832); ctx.lineWidth = 1.1; ctx.strokeStyle = hair; ctx.stroke();
+    ctx.shadowColor = 'rgba(63,111,230,.65)'; ctx.shadowBlur = 14;
+    var g = ctx.createLinearGradient(-12, 3, 12, 27); g.addColorStop(0, '#2f9fd8'); g.addColorStop(.55, '#3f6fe6'); g.addColorStop(1, '#6a5ce8');
+    ctx.beginPath(); ctx.arc(0, 15, 12, 0, 6.2832); ctx.fillStyle = g; ctx.fill(); ctx.shadowBlur = 0;
+    ctx.lineWidth = .8; ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.stroke();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.6;
+    if (!light) {   /* a sun: the next theme is the light one */
+      ctx.beginPath(); ctx.arc(0, 15, 3.3, 0, 6.2832); ctx.stroke();
+      for (var i = 0; i < 8; i++) { var an = i * Math.PI / 4; ctx.beginPath(); ctx.moveTo(Math.cos(an) * 5.4, 15 + Math.sin(an) * 5.4); ctx.lineTo(Math.cos(an) * 7, 15 + Math.sin(an) * 7); ctx.stroke(); }
+    } else {        /* a moon: the next theme is the dark one */
+      ctx.beginPath(); ctx.arc(0, 15, 5.4, 0, 6.2832); ctx.arc(2.1, 13.6, 3.5, 0, 6.2832); ctx.fillStyle = '#fff'; ctx.fill('evenodd');
+    }
+    ctx.restore(); ctx.restore();
+  }
+
+  function loop(now) {
+    var dt = Math.min(64, now - (last || now)); last = now;
+    var tgt = (want || drag) ? 1 : 0;
+    if (tgt && len === 0 && !visible) { reset(); visible = true; }
+    len += (tgt - len) * (1 - Math.exp(-dt / (tgt ? 120 : 150)));   /* it comes out fast and goes in a little slower */
+    if (tgt && len > .995) len = 1;
+    if (!tgt && len < .012) { len = 0; visible = false; }
+    step(); draw();
+    if (len === 0 && !tgt && !pull) running = false;
+    if (running) requestAnimationFrame(loop); else last = 0;
+  }
+  function wake() { if (!running) { running = true; requestAnimationFrame(loop); } }
+
+  function nearEnd(p) { var e = P[N]; return Math.hypot(p.x - e.x, p.y - (e.y + 15)) < 19; }
+  function onBulb(p) { return p.x > 4 && p.x < 62 && p.y > 72 && p.y < 124; }
+  function inArea(p) { return p.x > 4 && p.x < 66 && p.y > 72 && p.y < BY0 + TOTAL + MAXSLIDE + HH + 30; }
+  function leave() { clearTimeout(leaveT); leaveT = setTimeout(function () { if (drag) return; want = false; bulb.classList.remove('near'); wake(); }, 300); }
+
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    var p = m = {x: e.clientX, y: e.clientY};
+    if (drag || (want ? inArea(p) : onBulb(p))) { clearTimeout(leaveT); if (!want) { want = true; bulb.classList.add('near'); vxTheme.warm(); } wake(); }
+    else if (want) leave();
+    document.documentElement.style.cursor = drag ? 'grabbing' : (len > .85 && nearEnd(p) ? 'grab' : '');
+  });
+  window.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch' || e.button !== 0) return;
+    var p = m = {x: e.clientX, y: e.clientY};
+    if (len > .85 && nearEnd(p)) { grab = Math.hypot(p.x - BX, p.y - BY0) - Math.hypot(P[N].x - BX, P[N].y - BY0); drag = true; document.documentElement.setPointerCapture(e.pointerId); wake(); e.preventDefault(); }
+  });
+  function release() { if (!drag) return; drag = false; wake(); }
+  window.addEventListener('pointerup', release); window.addEventListener('pointercancel', release); window.addEventListener('blur', release);
+  document.documentElement.addEventListener('mouseleave', function () { if (!drag) leave(); });
+  bulb.addEventListener('focus', function () { want = true; bulb.classList.add('near'); vxTheme.warm(); wake(); });
+  bulb.addEventListener('blur', function () { want = false; bulb.classList.remove('near'); wake(); });
+  bulb.addEventListener('click', function () {   /* a click, the keyboard or a tap: the thread comes out if it was not out, and is pulled once */
+    var shown = want; want = true; pull = true; vxTheme.warm(); wake();
+    if (!shown && document.activeElement !== bulb) { bulb.classList.add('near'); clearTimeout(leaveT); leaveT = setTimeout(function () { if (!drag) { want = false; bulb.classList.remove('near'); wake(); } }, touch ? 1500 : 900); }
+  });
+  window.__vxChain = {get: function () { return {slide: slide, len: len, want: want, end: [P[N].x, P[N].y], theme: vxTheme.get()}; }};
+})();
+
+/* The command palette of the page: Ctrl+Shift+P, like in Vixhor. The commands are those of Vixhor (CMD_NAMES and HOTKEYS in src/commands.c,
+   taken by a script), the first group jumps around the page. */
+(function () {
+  var CMDS = [["Abrir",["Enter"]],["Abrir en una pestaña nueva",["Ctrl","Enter"]],["Abrir en división derecha",["Ctrl","Shift","Enter"]],["Abrir en una ventana nueva",["Shift","Enter"]],["Copiar",["Ctrl","C"]],["Cortar",["Ctrl","X"]],["Pegar",["Ctrl","V"]],["Copiar archivos al siguiente panel",["Ctrl","F6"]],["Mover archivos al siguiente panel",["Shift","F6"]],["Mover a la Papelera de reciclaje",["Del"]],["Eliminar definitivamente",["Shift","Del"]],["Duplicar",["Ctrl","D"]],["Cambiar nombre",["F2"]],["Propiedades",["Alt","Enter"]],["Copiar como ruta",["Ctrl","Alt","C"]],["Crear carpeta",["Ctrl","Shift","N"]],["Crear archivo",["Ctrl","Alt","N"]],["Abrir barra de direcciones",["Ctrl","L"]],["Filtrar",["Ctrl","F"]],["Buscar en subcarpetas",["Ctrl","Shift","F"]],["Actualizar",["Ctrl","R"]],["Volver a la carpeta",["Alt","←"]],["Avanzar a la carpeta",["Alt","→"]],["Subir a la carpeta",["Alt","↑"]],["Vista Detalles",["Ctrl","Shift","1"]],["Vista Lista",["Ctrl","Shift","2"]],["Vista Íconos medianos",["Ctrl","Shift","3"]],["Vista Íconos grandes",["Ctrl","Shift","4"]],["Vista Íconos muy grandes",["Ctrl","Shift","5"]],["Ordenar por nombre",["Alt","1"]],["Ordenar por fecha de modificación",["Alt","2"]],["Ordenar por tipo",["Alt","3"]],["Ordenar por tamaño",["Alt","4"]],["Ordenar por fecha de creación",[]],["Quitar agrupación",[]],["Agrupar por nombre",[]],["Agrupar por tipo",[]],["Agrupar por fecha de modificación",[]],["Agrupar por tamaño",[]],["Contraer todos los grupos",[]],["Expandir todos los grupos",[]],["Vista rápida",["Space"]],["Mostrar u ocultar Vista rápida",["Ctrl","I"]],["Dividir a la derecha",["Ctrl","E"]],["Cerrar panel",["Ctrl","Shift","W"]],["Seleccionar el siguiente panel",["Ctrl","Shift","→"]],["Seleccionar el panel anterior",["Ctrl","Shift","←"]],["Igualar todos los paneles",[]],["Nueva pestaña",["Ctrl","T"]],["Duplicar pestaña",["Ctrl","Shift","D"]],["Cerrar pestaña",["Ctrl","W"]],["Cerrar las demás pestañas",[]],["Reabrir pestaña cerrada",["Ctrl","Shift","T"]],["Seleccionar la pestaña siguiente",["Ctrl","Tab"]],["Seleccionar la pestaña anterior",["Ctrl","Shift","Tab"]],["Seleccionar la 1.ª pestaña",["Ctrl","1"]],["Seleccionar la 2.ª pestaña",["Ctrl","2"]],["Seleccionar la 3.ª pestaña",["Ctrl","3"]],["Seleccionar la 4.ª pestaña",["Ctrl","4"]],["Seleccionar la 5.ª pestaña",["Ctrl","5"]],["Seleccionar la 6.ª pestaña",["Ctrl","6"]],["Seleccionar la 7.ª pestaña",["Ctrl","7"]],["Seleccionar la 8.ª pestaña",["Ctrl","8"]],["Seleccionar la última pestaña",["Ctrl","9"]],["Mover pestaña a la izquierda",["Ctrl","Shift","PgUp"]],["Mover pestaña a la derecha",["Ctrl","Shift","PgDn"]],["Nueva ventana",["Ctrl","N"]],["Agregar o quitar la carpeta de marcadores",["Ctrl","B"]],["Mostrar u ocultar barra lateral",["Ctrl","Shift","B"]],["Ir a",["Ctrl","P"]],["Paleta de comandos",["Ctrl","Shift","P"]],["Configuración",["Ctrl",","]],["Menú contextual",["Shift","F10"]],["Menú principal",["Alt","M"]],["Acercar",["Ctrl","+"]],["Alejar",["Ctrl","−"]],["Restablecer tamaño de fuente",["Ctrl","0"]],["Mostrar u ocultar archivos ocultos",["Ctrl","H"]],["Mostrar u ocultar extensiones de archivo",["Ctrl","Shift","X"]],["Seleccionar todo",["Ctrl","A"]],["Cancelar selección",[]],["Invertir selección",["Ctrl","Shift","I"]],["Abrir el Explorador de archivos",["Ctrl","Shift","O"]],["Abrir terminal aquí",["Ctrl","`"]],["Mostrar más opciones",[]],["Borrar recientes",[]],["Borrar marcadores",[]],["Alternar tema claro/oscuro",["Ctrl","Shift","L"]],["Acerca de",[]],["Cerrar ventana",[]],["Mostrar u ocultar carpetas",["Ctrl","Alt","D"]],["Mostrar u ocultar archivos",["Ctrl","Alt","F"]],["Pegar acceso directo",["Ctrl","Shift","V"]],["Copiar como ruta (inteligente)",["Ctrl","Shift","C"]],["Copiar ruta relativa",["Ctrl","Shift","Alt","C"]],["Copiar nombre",["Ctrl","Shift","Alt","N"]],["Copiar ruta contenedora",["Ctrl","Shift","Alt","P"]],["Abrir ruta contenedora en pestaña",["Ctrl","Alt","Enter"]],["Abrir ruta relativa",["Ctrl","Alt","O"]],["Agregar marcador",["Ctrl","Alt","Q"]],["Quitar marcador",[]],["Instalar la integración con el menú del Explorador",[]],["Quitar la integración con el menú del Explorador",[]],["Nuevo",["F7"]],["Nuevo archivo de texto",["Ctrl","Alt","T"]],["Nuevo archivo Markdown",["Ctrl","Alt","M"]],["Nuevo archivo con extensión",["Ctrl","Shift","Alt","F"]],["Nuevo archivo desde el portapapeles",[]],["Deshacer",["Ctrl","Z"]],["Rehacer",["Ctrl","Y"]],["Renombrar en lote",["Ctrl","M"]],["Cambiar nombre de los seleccionados en secuencia",["Shift","F2"]],["Columnas",["Ctrl","Alt","H"]],["Mover columna a la izquierda",["Shift","Alt","←"]],["Mover columna a la derecha",["Shift","Alt","→"]],["Ajustar ancho de columna",[]],["Ajustar ancho de todas las columnas",["Ctrl","Alt","0"]],["Cerrar columna",[]],["Restaurar columnas predeterminadas",["Ctrl","Alt","R"]],["Restaurar columnas de fábrica",[]],["Tipos de archivo",["Ctrl","Alt","Y"]],["Quitar filtros",["Ctrl","Alt","X"]],["Copiar lista de nombres",["Ctrl","Alt","L"]],["Copiar lista como árbol",[]],["Copiar lista como CSV",[]],["Copiar lista como Markdown",[]],["Copiar lista como HTML",[]],["Exportar lista",["Ctrl","Alt","S"]],["Imprimir lista",["Ctrl","Alt","P"]],["Seleccionar por patrón",["Ctrl","Alt","A"]],["Seleccionar todos los del mismo tipo",["Ctrl","Shift","Alt","A"]],["Abrir con",["Ctrl","Shift","Alt","O"]],["Ejecutar como administrador",["Ctrl","Shift","Alt","Enter"]],["Crear acceso directo",["Ctrl","Alt","K"]],["Crear vínculo simbólico",["Ctrl","Shift","Alt","K"]],["Crear vínculo físico",["Ctrl","Shift","Alt","H"]],["Comprimir en ZIP",["Ctrl","Alt","Z"]],["Extraer ZIP en una carpeta",["Ctrl","Shift","Alt","E"]],["Extraer ZIP aquí",["Ctrl","Shift","Alt","Z"]],["Papelera de reciclaje",["Ctrl","Alt","B"]],["Restaurar desde la Papelera de reciclaje",["Ctrl","Shift","Alt","R"]],["Vaciar la Papelera de reciclaje",[]],["Guardar columnas como predeterminadas",[]],["Vista Árbol",["Ctrl","Shift","6"]],["Vista Columnas",["Ctrl","Shift","7"]],["Vista plana (todos los archivos de las subcarpetas)",["Ctrl","Shift","8"]],["Abrir en el árbol",["Num +"]],["Cerrar en el árbol",["Num −"]],["Abrir todo en el árbol",["Num *"]],["Cerrar todo en el árbol",["Shift","Num −"]],["Asignar atajo de teclado",[]],["Restablecer atajos de teclado",[]],["Abrir terminal aquí como administrador",[]],["Abrir en terminal",[]],["Abrir en terminal como administrador",[]],["Imprimir lista de esta carpeta",[]],["Imprimir lista de la selección",[]],["Cambiar estilo del menú contextual",[]],["Exclusiones de la vista plana",[]],["Pegar solo los más nuevos",[]],["Pegar si cambia el tamaño o la fecha",[]],["Pegar y verificar",[]],["Pegado avanzado",["Ctrl","Alt","V"]],["Intercambiar paneles",["Ctrl","Shift","S"]],["Mostrar u ocultar cuadrícula de paneles",[]],["Mostrar u ocultar barra lateral extra",[]],["Mostrar u ocultar miniárbol",[]],["Color del rastro de ruta en el árbol",[]],["Fijar pestaña",[]],["Bloquear pestaña",[]],["Copiar ruta de la pestaña",[]],["Propiedades de la pestaña",[]],["Desbloquear archivo",[]],["Calcular MD5",[]],["Calcular SHA-256",[]],["Verificar suma de comprobación del portapapeles",[]],["Crear archivo .md5",[]],["Crear archivo .sha256",[]],["Verificar archivo de sumas de comprobación",[]],["Dividir archivo en partes",[]],["Unir partes de archivo",[]],["Etiqueta roja: poner o quitar",["Ctrl","Alt","1"]],["Etiqueta naranja: poner o quitar",["Ctrl","Alt","2"]],["Etiqueta amarilla: poner o quitar",["Ctrl","Alt","3"]],["Etiqueta verde: poner o quitar",["Ctrl","Alt","4"]],["Etiqueta azul: poner o quitar",["Ctrl","Alt","5"]],["Etiqueta morada: poner o quitar",["Ctrl","Alt","6"]],["Etiqueta gris: poner o quitar",["Ctrl","Alt","7"]],["Etiquetar elementos",["Ctrl","Alt","G"]],["Nueva etiqueta",[]],["Quitar todas las etiquetas",[]],["Mostrar elementos etiquetados",[]],["Eliminar etiqueta",[]],["Comentarios",[]],["Nuevo espacio de trabajo",[]],["Agregar al espacio de trabajo",["Ctrl","Alt","W"]],["Abrir espacio de trabajo",["Ctrl","Alt","J"]],["Quitar del espacio de trabajo",[]],["Cambiar nombre del espacio de trabajo",[]],["Eliminar espacio de trabajo",[]],["Guardar búsqueda",[]],["Búsquedas guardadas",["Ctrl","Alt","I"]],["Eliminar búsqueda guardada",[]],["Historial de búsqueda",[]],["Borrar historial de búsqueda",[]],["Buscar pestañas",["Ctrl","Alt","U"]],["Buscar en el contenido de los archivos",["Ctrl","Shift","G"]],["Buscar en el texto de Vista rápida",["Ctrl","Alt","E"]],["Siguiente coincidencia en Vista rápida",["F3"]],["Coincidencia anterior en Vista rápida",["Shift","F3"]],["Actualizar etiquetas y espacios de trabajo",[]],["Calcular SHA-1",[]],["Calcular CRC-32",[]],["Calcular xxHash64",[]],["Comparar y sincronizar carpetas",[]],["Deshacer sincronización",[]],["Buscar archivos duplicados",[]],["Devolver las entradas del menú contextual a su lugar",[]],["Cambiar posición de Vista rápida",["Shift","Space"]],["Vista hexadecimal en Vista rápida",[]],["Detalles del archivo en Vista rápida",[]],["Redimensionar imágenes al 50%",[]],["Redimensionar imágenes al 25%",[]],["Redimensionar imágenes a 1920 px",[]],["Redimensionar imágenes a 1280 px",[]],["Redimensionar imágenes a 800 px",[]],["Redimensionar imágenes",[]],["Convertir imágenes a JPEG",[]],["Convertir imágenes a PNG",[]],["Convertir imágenes a BMP",[]],["Convertir imágenes a TIFF",[]],["Convertir imágenes a GIF",[]],["Convertir imágenes",[]],["Imágenes a PDF",[]],["Texto a PDF",[]],["Combinar PDF",[]],["Extraer páginas de PDF",[]],["Dividir PDF",[]],["Mostrar u ocultar archivos del sistema",["Ctrl","Shift","H"]],["Mostrar u ocultar barra de herramientas",[]],["Búsqueda avanzada",[]],["Íconos de la barra de herramientas",[]],["Mostrar u ocultar árbol de carpetas",[]],["Rastro de ruta en el árbol",[]],["Marcadores en la barra lateral",[]],["Recientes en la barra lateral",[]],["Tamaños de carpeta",[]],["Tamaños de carpeta en SSD",[]],["Tamaños de carpeta en HDD",[]],["Tamaños de carpeta en red",[]],["Mostrar u ocultar casillas",[]],["Mostrar u ocultar la barra lateral de este panel",["Ctrl","Shift","A"]],["Disposiciones de paneles",[]],["Estadísticas de texto",[]],["Contar líneas y caracteres en todos los archivos",[]],["Dejar de contar líneas y caracteres",[]],["Miniaturas de documentos",[]],["Expulsar unidad",[]],["Pantalla completa",["F11"]],["Vista Íconos XXL",[]],["Agrupar por categoría",[]],["Fijar la vista para todas las carpetas",[]],["Aplicar la vista a las subcarpetas",[]],["Contar secuencias de ADN en todos los archivos",[]],["Crear archivo .sha1",[]],["Crear archivo .sfv",[]],["Crear archivo .xxh64",[]],["Formatear unidad",[]],["Comprobar unidad",[]],["Administración de discos",[]],["Fijar la columna Nombre",[]],["Comprimir en 7z",[]],["Comprimir en ZIP con contraseña",[]],["Olvidar contraseñas guardadas de comprimidos",[]],["Comprimir",[]],["Extraer",[]],["Probar comprimido",[]],["Apoyar a Vixhor en Ko-fi",[]],["Vista Mosaicos",[]],["Detalles bajo los íconos",[]],["Atajos y consejos",["F1"]],["Dividir hacia abajo",["Ctrl","Shift","E"]],["Quitar contraseña del PDF",[]],["Contraseñas guardadas",[]],["Limpiar archivos y carpetas vacíos",[]],["Editar etiquetas de audio",[]],["Cerrar pestañas a la derecha",[]],["Convertir a finales de línea Unix (LF)",[]],["Convertir a finales de línea Windows (CRLF)",[]],["Convertir a UTF-8",[]],["Convertir a UTF-8 con BOM",[]],["Convertir a UTF-16",[]],["Convertir a ANSI",[]],["Codificar en Base64",[]],["Decodificar Base64",[]],["Convertir Markdown a texto",[]],["Convertir Markdown a HTML",[]],["Convertir HTML a texto",[]],["Convertir CSV a TSV",[]],["Convertir TSV a CSV",[]],["Convertir CSV a JSON",[]],["Convertir JSON a CSV",[]],["Aplicar sangría a JSON",[]],["Minificar JSON",[]],["Convertir CSV a tabla Markdown",[]],["Convertir CSV a tabla HTML",[]],["Convertir SRT a VTT",[]],["Convertir VTT a SRT",[]],["Convertir PDF a texto",[]],["Convertir PDF a imágenes PNG",[]],["Convertir PDF a imágenes JPEG",[]],["Convertir PDF a documento de Word",[]],["Convertir PDF a libro de Excel",[]],["Convertir documento a texto",[]],["Convertir SVG a imagen PNG",[]],["Convertir imagen a ícono ICO",[]],["Sobrescribir el original al convertir (activar o desactivar)",[]],["Guardar perfil de configuración",[]],["Cargar perfil de configuración",[]],["Importar perfil de configuración",[]],["Convertir audio a WAV",[]],["Convertir audio a FLAC",[]],["Convertir audio a MP3",[]],["Convertir audio a M4A",[]],["Convertir audio",[]],["Ganancia de volumen",[]],["Quitar esta etiqueta de la selección",[]],["Mover los archivos a la Papelera de reciclaje",[]],["Etiquetas en la barra lateral",[]],["Espacios de trabajo en la barra lateral",[]],["Búsquedas guardadas en la barra lateral",[]],["Buscar actualizaciones",[]],["Usar Vixhor en lugar del Explorador de archivos",[]],["Restaurar Windows (el Explorador abre las carpetas)",[]],["Dejar de aplicar la vista a las subcarpetas nuevas",[]],["Usar esta carpeta como plantilla",[]],["Aplicar la plantilla a esta carpeta",[]],["Aplicar la plantilla a esta carpeta y sus subcarpetas",[]],["Restablecer la plantilla",[]],["Reproducir o pausar el sonido de la vista previa",["Ctrl","Space"]],["Editar como administrador",[]],["Abrir con… como administrador",[]],["Reiniciar como administrador",[]],["Reiniciar sin permisos de administrador",[]],["Página clara en Vista rápida",[]],["Comprimir cada uno en ZIP",[]],["Comprimir cada uno en 7z",[]],["Calcular SHA-384",[]],["Calcular SHA-512",[]],["Crear archivo .sha384",[]],["Crear archivo .sha512",[]],["Hacer copia de seguridad de los datos",[]],["Restaurar los datos de Vixhor",[]],["Copia de seguridad automática de los datos de Vixhor",[]],["Numerar todos los elementos",[]],["Numerar solo los archivos",[]],["Íconos de etiqueta junto a los nombres",[]],["Íconos de comentario junto a los nombres",[]],["Quitar todos los comentarios",[]]];
+  var PAGE = [['Descargar Vixhor', '#download'], ['Novedades', '#whatsnew'], ['Míralo en acción (videos)', '#videos'], ['Prueba de velocidad', '#speed'], ['Vixhor frente al Explorador de archivos', '#compare'], ['Funciones', '#features'],
+              ['Todas las funciones', '#all'], ['Privacidad', '#privacy'], ['Licencia', '#license'],
+              ['GitHub', 'https://github.com/edukode-lab/Vixhor'], ['Apoyar en Ko-fi', 'https://ko-fi.com/edukode'],
+              ['Tema: claro', 'theme:light'], ['Tema: oscuro', 'theme:dark']];
+  var pal = document.getElementById('pal'), q = document.getElementById('palQ'), list = document.getElementById('palList'),
+      say = document.getElementById('palSay'), get = document.getElementById('palGet'), rows = [], sel = 0, back = null;
+  var TOTAL = CMDS.length + ' comandos · en Vixhor, ábrela con <kbd>Ctrl</kbd><kbd>Mayús</kbd><kbd>P</kbd>';
+  function esc(t) { return t.replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+  function score(name, words) {   /* every word must be in the name; a name that starts with the first word comes first */
+    var low = name.toLowerCase(), s = 0;
+    for (var i = 0; i < words.length; i++) { var at = low.indexOf(words[i]); if (at < 0) return -1; if (at === 0 || low[at - 1] === ' ') s += i ? 1 : 3; }
+    return s;
+  }
+  function lit(name, words) {
+    var on = new Array(name.length), low = name.toLowerCase();
+    words.forEach(function (w) { var at = low.indexOf(w); for (var i = 0; i < w.length; i++) on[at + i] = true; });
+    var out = '', open = false;
+    for (var i = 0; i < name.length; i++) { if (!!on[i] !== open) { out += open ? '</mark>' : '<mark>'; open = !open; } out += esc(name[i]); }
+    return out + (open ? '</mark>' : '');
+  }
+  var KN = {"Enter": "Intro", "Shift": "Mayús", "Space": "Espacio", "Backspace": "Retroceso", "Delete": "Supr", "Insert": "Insertar", "Left": "Izquierda", "Right": "Derecha", "Up": "Arriba", "Down": "Abajo", "PgUp": "RePág", "PgDn": "AvPág", "Home": "Inicio", "End": "Fin"};
+  function keys(k) { return k.map(function (x) { return '<kbd>' + esc(KN[x] || x) + '</kbd>'; }).join(''); }
+  function render() {
+    var words = q.value.toLowerCase().split(/\s+/).filter(Boolean), html = '';
+    function pick(src, isPage) {
+      var out = [];
+      src.forEach(function (it, i) { var s = words.length ? score(it[0], words) : 0; if (s >= 0) out.push({it: it, s: s, i: i, page: isPage}); });
+      if (words.length) out.sort(function (a, b) { return b.s - a.s || a.i - b.i; });
+      return out;
+    }
+    var pg = pick(PAGE, true), cm = pick(CMDS, false);
+    rows = pg.concat(cm);
+    if (sel >= rows.length) sel = 0;
+    var n = 0;
+    function row(r) {
+      var name = lit(r.it[0], words), right = r.page ? '<em>' + (r.it[1].slice(0, 6) === 'theme:' ? (r.it[1].slice(6) === vxTheme.get() ? 'current theme' : 'changes the theme') : r.it[1][0] === '#' ? 'on this page' : 'opens a site') + '</em>' : keys(r.it[1]);
+      return '<li role="option" id="pal' + n + '" data-n="' + n + '"' + (n++ === sel ? ' class="sel" aria-selected="true"' : '') + '><span>' + name + '</span>' + right + '</li>';
+    }
+    if (pg.length) html += '<h4>En esta página</h4>' + pg.map(row).join('');
+    if (cm.length) html += '<h4>En Vixhor</h4>' + cm.map(row).join('');
+    if (!rows.length) html = '<div class="pal-none">Ningún comando coincide. Vixhor también busca entre sus más de 160 ajustes.</div>';
+    list.innerHTML = html;
+    q.setAttribute('aria-activedescendant', rows.length ? 'pal' + sel : '');
+    say.innerHTML = TOTAL; get.hidden = true;
+  }
+  function move(to) {
+    if (!rows.length) return;
+    var old = list.querySelector('.sel'); if (old) { old.className = ''; old.removeAttribute('aria-selected'); }
+    sel = (to + rows.length) % rows.length;
+    var li = document.getElementById('pal' + sel); li.className = 'sel'; li.setAttribute('aria-selected', 'true');
+    li.scrollIntoView({block: 'nearest'}); q.setAttribute('aria-activedescendant', 'pal' + sel);
+  }
+  function run(n) {
+    var r = rows[n]; if (!r) return;
+    if (r.page) {
+      close();
+      if (r.it[1].slice(0, 6) === 'theme:') {   /* the change is born at the bulb and ends at it, from here too (the middle of the window if there is no bulb) */
+        var b = document.querySelector('.bulb'), br = b ? b.getBoundingClientRect() : null;
+        if (br && br.width) vxTheme.set(r.it[1].slice(6), br.left + br.width / 2, br.top + br.height / 2, true);
+        else vxTheme.set(r.it[1].slice(6), innerWidth / 2, 40, false);
+        return;
+      }
+      if (r.it[1][0] === '#') { var t = document.querySelector(r.it[1]); if (t) t.scrollIntoView({behavior: lessMotion() ? 'auto' : 'smooth'}); history.replaceState(null, '', r.it[1]); }
+      else window.open(r.it[1], '_blank', 'noopener');
+      return;
+    }
+    say.innerHTML = '<b>' + esc(r.it[0]) + '</b> está en Vixhor' + (r.it[1].length ? ' \u00b7 ' + keys(r.it[1]) : '');
+    get.hidden = false;
+  }
+  function lessMotion() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function open(text) { if (pal.classList.contains('open')) return; back = document.activeElement; pal.classList.add('open'); q.value = text || ''; sel = 0; render(); list.scrollTop = 0; q.focus(); }
+  function close() { pal.classList.remove('open'); if (back && back.focus) back.focus(); }
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey && e.shiftKey && !e.altKey && (e.key === 'P' || e.key === 'p')) { e.preventDefault(); pal.classList.contains('open') ? close() : open(); }
+    else if (e.key === '/' && !e.ctrlKey && !e.altKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !pal.classList.contains('open')) { e.preventDefault(); open(); }
+  });
+  q.addEventListener('input', function () { sel = 0; render(); list.scrollTop = 0; });
+  q.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); move(sel + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(sel - 1); }
+    else if (e.key === 'PageDown') { e.preventDefault(); move(Math.min(rows.length - 1, sel + 8)); }
+    else if (e.key === 'PageUp') { e.preventDefault(); move(Math.max(0, sel - 8)); }
+    else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
+    else if (e.key === 'Escape') { e.preventDefault(); close(); }
+  });
+  pal.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+  list.addEventListener('mousemove', function (e) { var li = e.target.closest('li'); if (li && +li.dataset.n !== sel) move(+li.dataset.n); });
+  list.addEventListener('click', function (e) { var li = e.target.closest('li'); if (li) { move(+li.dataset.n); run(sel); q.focus(); } });
+  get.addEventListener('click', function () { close(); });
+  pal.addEventListener('mousedown', function (e) { if (e.target === pal) close(); });
+  document.getElementById('palBtn').addEventListener('click', function () { open(); });
+})();
+
+/* Vixhor vs File Explorer: the rest of the differences on request */
+(function () {
+  var cmp = document.getElementById('cmp'), more = document.getElementById('cmpMore');
+  more.addEventListener('click', function () {
+    var all = cmp.classList.toggle('all');
+    more.textContent = all ? 'Ver menos' : 'Ver las 37 diferencias';
+    more.setAttribute('aria-expanded', all);
+    if (!all) cmp.scrollIntoView({block: 'nearest'});
+  });
+})();
+
+/* the magnifier icon, the same on the pictures and on the videos */
+var LUPA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg>';
+
+/* the screenshots of "See it": a click enlarges them; arrows go through them and the tabs follow */
+(function () {
+  var shots = [].slice.call(document.querySelectorAll('.shot'));
+  if (!shots.length) return;
+  var lb = document.getElementById('lb2'), img = lb.querySelector('img'), pic = lb.querySelector('.lb-pic'), cap = lb.querySelector('.lb-cap'),
+      tabs = shots[0].closest('.gallery').querySelectorAll('.tabs button'), cur = 0;
+  function show(i) {
+    cur = (i + shots.length) % shots.length;
+    var s = shots[cur], url = s.currentSrc || s.src;
+    if (img.src !== url) { img.classList.add('wait'); img.onload = function () { img.classList.remove('wait'); }; img.src = url; }
+    img.alt = s.alt; img.classList.remove('full'); pic.scrollLeft = 0; pic.scrollTop = 0;
+    cap.querySelector('b').textContent = tabs[cur] ? tabs[cur].textContent : '';
+    caption();
+    if (tabs[cur]) tabs[cur].click();   /* the gallery behind follows, so it is on the same picture when this closes */
+  }
+  function caption() {
+    cap.querySelector('span').textContent = (cur + 1) + ' of ' + shots.length + ' · click the picture for ' + (img.classList.contains('full') ? 'the fitted view' : 'full size');
+  }
+  /* a click on the picture toggles between fitted to the window and full size, zoomed in where it was clicked */
+  img.addEventListener('click', function (e) {
+    var r = img.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+    var full = img.classList.toggle('full');
+    if (full) { pic.scrollLeft = fx * img.offsetWidth - pic.clientWidth / 2; pic.scrollTop = fy * img.offsetHeight - pic.clientHeight / 2; }
+    else { pic.scrollLeft = 0; pic.scrollTop = 0; }
+    caption();
+  });
+  function open(i) { lb.classList.add('open'); show(i); lb.querySelector('.lb-x').focus(); }
+  function close() { lb.classList.remove('open'); shots[cur].focus({ preventScroll: true }); }
+  shots.forEach(function (s, i) {
+    var wrap = document.createElement('span'); wrap.className = 'zwrap';   /* the magnifier badge needs a box around the picture */
+    s.parentNode.insertBefore(wrap, s); wrap.appendChild(s); s.classList.add('zoomable');
+    var lupa = document.createElement('span'); lupa.className = 'lupa'; lupa.setAttribute('aria-hidden', 'true'); lupa.innerHTML = LUPA_SVG;
+    lupa.addEventListener('click', function () { open(i); }); wrap.appendChild(lupa);
+    s.tabIndex = 0; s.setAttribute('role', 'button'); s.setAttribute('aria-label', 'Ampliar: ' + s.alt);
+    s.addEventListener('click', function () { open(i); });
+    s.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(i); } });
+  });
+  lb.querySelector('.lb-prev').onclick = function () { show(cur - 1); };
+  lb.querySelector('.lb-next').onclick = function () { show(cur + 1); };
+  lb.querySelector('.lb-x').onclick = close;
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === pic) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
+  });
+})();
+
+/* the videos of "Watch it work": a magnifier opens one in a large view; it keeps the point where it was, arrows go to the others and the tabs follow */
+(function () {
+  var vids = [].slice.call(document.querySelectorAll('#videos video')), tabs = document.querySelectorAll('#videos .tabs button');
+  if (!vids.length) return;
+  var lb = document.getElementById('lb3'), big = lb.querySelector('video'), pic = lb.querySelector('.lb-pic'), cap = lb.querySelector('.lb-cap'), cur = 0, zooms = [];
+  function load(i, t, play) {
+    cur = (i + vids.length) % vids.length;
+    var v = vids[cur];
+    big.poster = v.getAttribute('poster') || ''; big.src = v.getAttribute('src');
+    big.addEventListener('loadedmetadata', function f() {
+      big.removeEventListener('loadedmetadata', f);
+      if (t) big.currentTime = t;
+      if (play) big.play().catch(function () {});
+    });
+    cap.querySelector('b').textContent = tabs[cur] ? tabs[cur].textContent : '';
+    cap.querySelector('span').textContent = (cur + 1) + ' of ' + vids.length;
+    if (tabs[cur]) tabs[cur].click();   /* the gallery behind follows, and pauses its own videos */
+  }
+  function open(i) {
+    var v = vids[i], t = v.currentTime, play = !v.paused;
+    v.pause(); lb.classList.add('open'); load(i, t, play); lb.querySelector('.lb-x').focus();
+  }
+  function close() {
+    var t = big.currentTime;
+    big.pause(); big.removeAttribute('src'); big.load();   /* it stops downloading */
+    lb.classList.remove('open');
+    try { vids[cur].currentTime = t; } catch (e) {}
+    zooms[cur].focus({ preventScroll: true });
+  }
+  function other(step) { var play = !big.paused; big.pause(); load(cur + step, 0, play); }
+  vids.forEach(function (v, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'lupa'; b.innerHTML = LUPA_SVG;
+    b.setAttribute('aria-label', 'Ampliar video: ' + (tabs[i] ? tabs[i].textContent : i + 1));
+    b.addEventListener('click', function () { open(i); });
+    v.closest('.frame').appendChild(b); zooms.push(b);
+  });
+  lb.querySelector('.lb-prev').onclick = function () { other(-1); };
+  lb.querySelector('.lb-next').onclick = function () { other(1); };
+  lb.querySelector('.lb-x').onclick = close;
+  lb.querySelector('.lb-fs').onclick = function () {
+    if (big.requestFullscreen) big.requestFullscreen().catch(function () {});
+    else if (big.webkitEnterFullscreen) big.webkitEnterFullscreen();   /* iPhone */
+  };
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === pic) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if (e.key === 'ArrowLeft' && document.activeElement !== big) { e.preventDefault(); other(-1); }
+    else if (e.key === 'ArrowRight' && document.activeElement !== big) { e.preventDefault(); other(1); }
+  });
+})();
+
+/* the menu of the sections on small screens */
+(function () {
+  var btn = document.getElementById('menuBtn'), nav = document.getElementById('mnav');
+  function set(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); }
+  btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('header')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); } });
+  addEventListener('scroll', function () { if (nav.classList.contains('open')) set(false); }, { passive: true });
+  matchMedia('(min-width:901px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+  document.getElementById('palBtn').addEventListener('click', function () { set(false); });
+  document.getElementById('mnavPal').addEventListener('click', function () { set(false); document.getElementById('palBtn').click(); });
+})();
+
+/* back to the top */
+(function () {
+  var b = document.getElementById('toTop'), done = b.querySelector('.done'), L = 138.2, ticking = false;
+  function update() {
+    ticking = false;
+    var max = document.documentElement.scrollHeight - innerHeight, f = max > 0 ? Math.min(1, scrollY / max) : 0;
+    b.classList.toggle('on', scrollY > innerHeight * 0.9);
+    done.setAttribute('stroke-dashoffset', (L * (1 - f)).toFixed(1));
+  }
+  addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  b.addEventListener('click', function () {
+    scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    history.replaceState(null, '', location.pathname + location.search);
+    document.querySelector('.brand').focus({ preventScroll: true });
+  });
+  update();
+})();
+</script>
+</body>
+</html>
