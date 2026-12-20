@@ -31,7 +31,7 @@ if(t==='light')document.querySelector('meta[name=theme-color]').content='#f4f7fd
 <meta name="twitter:description" content="Pensado para la velocidad y la personalización profunda. Vista previa de casi todo con Espacio, hasta cuatro paneles con pestañas, copia segura, sin telemetría.">
 <meta name="twitter:image" content="https://vixhor.com/res/og-image.jpg">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vixhor","url":"https://vixhor.com/es/","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11 (64-bit)","softwareVersion":"0.9.4 beta","fileSize":"9 MB","downloadUrl":"https://github.com/edukode-lab/Vixhor/releases/download/v0.9.4-beta/Vixhor-0.9.4-beta-Setup.exe","image":"https://vixhor.com/res/og-image.jpg","description":"Un administrador de archivos nativo para Windows, pensado para la velocidad y la personalización profunda.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Eduardo Tovar Luque"},"featureList":["Up to four panels with tabs","Preview of almost any file with Space","Safe copy engine that never leaves half-written files","Command palette","Batch rename","Duplicate finder","Folder compare and synchronize","PDF tools and file converters","Over 160 settings and 25 color schemes"],"screenshot":["https://vixhor.com/res/player.webp","https://vixhor.com/res/readme/showcase-tidy.webp"],"license":"https://github.com/edukode-lab/Vixhor/blob/main/LICENSE.md","sameAs":["https://github.com/edukode-lab/Vixhor","https://github.com/edukode-lab"]}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vixhor","url":"https://vixhor.com/es/","inLanguage":"es","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10, Windows 11 (64-bit)","softwareVersion":"0.9.5 beta","fileSize":"9 MB","downloadUrl":"https://github.com/edukode-lab/Vixhor/releases/download/v0.9.5-beta/Vixhor-0.9.5-beta-Setup.exe","image":"https://vixhor.com/res/og-image.jpg","description":"Un administrador de archivos nativo para Windows, pensado para la velocidad y la personalización profunda.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Eduardo Tovar Luque"},"featureList":["Up to four panels with tabs","Preview of almost any file with Space","Safe copy engine that never leaves half-written files","Command palette","Batch rename","Duplicate finder","Folder compare and synchronize","PDF tools and file converters","Over 160 settings and 25 color schemes"],"screenshot":["https://vixhor.com/res/player.webp","https://vixhor.com/res/readme/showcase-tidy.webp"],"license":"https://github.com/edukode-lab/Vixhor/blob/main/LICENSE.md","sameAs":["https://github.com/edukode-lab/Vixhor","https://github.com/edukode-lab"]}
 </script>
 <style>
 :root{--bg:#060a14;--panel:rgba(255,255,255,.035);--line:rgba(148,178,255,.13);--line2:rgba(148,178,255,.28);--text:#eef3ff;--soft:#95a6cb;--cyan:#52d6ee;--blue:#3f7fe8;--violet:#8d7bff}
@@ -437,7 +437,7 @@ h1{font-size:clamp(32px,4.2vw,54px);max-width:1100px;margin-top:34px}
 /* the light theme: the same page with other values. The videos, the large views and the program's own pictures stay dark */
 :root{color-scheme:dark}
 html[data-theme=light]{color-scheme:light;--bg:#f4f7fd;--panel:rgba(20,40,90,.04);--line:rgba(40,70,140,.17);--line2:rgba(40,70,140,.30);--text:#0e1730;--soft:#52607f;--cyan:#0b86a8;--blue:#2f66d0;--violet:#6a5ce8}
-html[data-theme=light] .lbx,html[data-theme=light] .lupa{--text:#eef3ff;--soft:#95a6cb;--cyan:#52d6ee;--line:rgba(148,178,255,.13);--line2:rgba(148,178,255,.28)}
+html[data-theme=light] .lbx,html[data-theme=light] .lupa,html[data-theme=light] .langbar{--text:#eef3ff;--soft:#95a6cb;--cyan:#52d6ee;--line:rgba(148,178,255,.13);--line2:rgba(148,178,255,.28)}
 html[data-theme=light] code{background:rgba(40,70,140,.09)}
 html[data-theme=light] header .bar{background:rgba(255,255,255,.74);box-shadow:0 10px 40px rgba(30,60,130,.14)}
 html[data-theme=light] .mnav{background:rgba(255,255,255,.96);box-shadow:0 20px 50px rgba(30,60,130,.2)}
@@ -535,10 +535,10 @@ html.theming.theming-off::view-transition-new(root){z-index:1;-webkit-mask-image
     <h1>Un administrador de archivos nativo y <span class="grad">gratuito</span> para Windows</h1>
     <p class="lead">Pensado para la velocidad y la personalización profunda.</p>
     <div class="actions">
-      <a class="btn main" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.4-beta/Vixhor-0.9.4-beta-Setup.exe">Descarga gratis (9 MB)</a>
-      <a class="btn" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.4-beta/Vixhor-0.9.4-beta-Portable.zip">Zip portátil (9 MB)</a>
+      <a class="btn main" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.5-beta/Vixhor-0.9.5-beta-Setup.exe">Descarga gratis (9 MB)</a>
+      <a class="btn" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.5-beta/Vixhor-0.9.5-beta-Portable.zip">Zip portátil (9 MB)</a>
     </div>
-        <p class="meta">Versión 0.9.4 beta<span class="dot"></span><a class="wnl" href="#whatsnew">Novedades</a> · Windows 10 u 11, de 64 bits · Gratis para uso personal, educativo y sin fines de lucro</p>
+        <p class="meta">Versión 0.9.5 beta<span class="dot"></span><a class="wnl" href="#whatsnew">Novedades</a> · Windows 10 u 11, de 64 bits · Gratis para uso personal, educativo y sin fines de lucro</p>
   </div></div>
   <div class="hero-vid"><div class="frame"><video id="heroVideo" muted loop playsinline preload="auto" data-poster="/videos/hero.webp" data-src="/videos/hero.mp4" aria-label="Vixhor con varios paneles y carátulas de álbumes: Espacio abre una vista previa que se reproduce, y la paleta de comandos encuentra Renombrar"></video><video id="heroVideoLight" muted loop playsinline preload="auto" data-poster="/videos/hero-light.webp" data-src="/videos/hero-light.mp4" aria-hidden="true"></video></div></div>
   <div class="wrap">
@@ -687,32 +687,36 @@ html.theming.theming-off::view-transition-new(root){z-index:1;-webkit-mask-image
     <div class="panel rise">
       <p class="eyebrow">Consíguelo</p>
       <h2>Descargar</h2>
-      <p class="sub">Versión 0.9.4 beta. <a href="#whatsnew">Novedades</a> · todas las versiones están en <a href="https://github.com/edukode-lab/Vixhor/releases" target="_blank" rel="noopener">GitHub</a>.</p>
+      <p class="sub">Versión 0.9.5 beta. <a href="#whatsnew">Novedades</a> · todas las versiones están en <a href="https://github.com/edukode-lab/Vixhor/releases" target="_blank" rel="noopener">GitHub</a>.</p>
       <div class="two">
         <div class="card">
           <h3>Instalador</h3>
           <p>Agrega un acceso directo en el menú Inicio, y puede agregar "Open in Vixhor" al menú contextual. Al desinstalar se deshace, y pregunta si quieres borrar tus datos. El asistente habla español si Windows está en español.</p>
-          <a class="btn main" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.4-beta/Vixhor-0.9.4-beta-Setup.exe">Vixhor-0.9.4-beta-Setup.exe</a>
+          <a class="btn main" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.5-beta/Vixhor-0.9.5-beta-Setup.exe">Vixhor-0.9.5-beta-Setup.exe</a>
           <p class="small">SHA-256</p>
-          <code class="hash">CC579C52BDC2A45C127D1D15321C5FC99F7403B025534D3C0305EB51E7AB24DA</code>
+          <code class="hash">4684831823F1B164910EDF80A9A7B97696AB9AC08E2041E9D177B05FC9BBDD11</code>
         </div>
         <div class="card">
           <h3>Portátil</h3>
           <p>Sin instalador: descomprímelo y ejecuta <code>Vixhor.exe</code>. La configuración se sigue guardando en <code>%APPDATA%\Vixor</code>.</p>
-          <a class="btn" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.4-beta/Vixhor-0.9.4-beta-Portable.zip">Vixhor-0.9.4-beta-Portable.zip</a>
+          <a class="btn" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.5-beta/Vixhor-0.9.5-beta-Portable.zip">Vixhor-0.9.5-beta-Portable.zip</a>
           <p class="small">SHA-256</p>
-          <code class="hash">56A39BD19581F526CC938713708495352A4B4D1F6E8D1458905EAE842C832B28</code>
+          <code class="hash">315047DA482AA8F98897897228D1A3648A2947B3469F96C75F659411F4DDE82E</code>
         </div>
       </div>
       <div class="wn" id="whatsnew">
-        <div class="wn-head"><h3>Novedades de la 0.9.4</h3><span class="wn-date">Diciembre de 2026</span></div>
+        <div class="wn-head"><h3>Novedades de la 0.9.5</h3><span class="wn-date">Diciembre de 2026</span></div>
         <ul>
-          <li><span class="t n">Nuevo</span><span><b>Vixhor en español</b> (Latinoamérica): un ajuste de Idioma (Automático, English o Español) que se aplica cuando Vixhor vuelve a iniciarse. El instalador habla inglés y español (sigue el idioma de Windows), y el sitio web tiene una página en español.</span></li>
-          <li><span class="t i">Mejorado</span><span>El encabezado del menú contextual muestra el icono real del archivo, y el menú Perfiles ya no dibuja barras vacías cuando no hay perfiles.</span></li>
+          <li><span class="t n">Nuevo</span><span><b>Visor de imágenes</b> en su propia ventana: zoom, tira de miniaturas, detalles, girar, reflejar y eliminar con Deshacer. Las imágenes se abren en él de forma predeterminada; un ajuste lo cambia.</span></li>
+          <li><span class="t n">Nuevo</span><span><b>Red:</b> explora los equipos de tu red y sus carpetas compartidas, y conecta o desconecta unidades de red.</span></li>
+          <li><span class="t n">Nuevo</span><span><b>Archivos CSV y TSV como tabla</b> en la vista rápida: selecciona, copia y busca celdas.</span></li>
+          <li><span class="t n">Nuevo</span><span><b>Textos y tablas grandes:</b> la vista rápida recorre el archivo completo, aunque sea de varios GB, y busca en todo él.</span></li>
+          <li><span class="t i">Mejorado</span><span>Las imágenes y las miniaturas aparecen antes, y los archivos <code>.psd</code>, <code>.icns</code>, <code>.svgz</code>, <code>.emf</code> y <code>.wmf</code> ahora tienen miniatura.</span></li>
+          <li><span class="t f">Corregido</span><span>Las fotos del teléfono ya no se ven de lado, y un archivo en uso ya no puede quedarse dentro de un comprimido después de que Vixhor diga que lo eliminó.</span></li>
         </ul>
-        <div class="wn-foot"><a href="https://github.com/edukode-lab/Vixhor/releases/tag/v0.9.4-beta" target="_blank" rel="noopener">Notas completas de la versión en GitHub &rarr;</a><span>Versiones anteriores: <a href="https://github.com/edukode-lab/Vixhor/releases" target="_blank" rel="noopener">todas las versiones</a></span></div>
+        <div class="wn-foot"><a href="https://github.com/edukode-lab/Vixhor/releases/tag/v0.9.5-beta" target="_blank" rel="noopener">Notas completas de la versión en GitHub &rarr;</a><span>Versiones anteriores: <a href="https://github.com/edukode-lab/Vixhor/releases" target="_blank" rel="noopener">todas las versiones</a></span></div>
       </div>
-      <div class="note"><b>Comprueba tu descarga</b> en PowerShell, y compara el valor con el de arriba:<br><code>Get-FileHash .\Vixhor-0.9.4-beta-Setup.exe -Algorithm SHA256</code></div>
+      <div class="note"><b>Comprueba tu descarga</b> en PowerShell, y compara el valor con el de arriba:<br><code>Get-FileHash .\Vixhor-0.9.5-beta-Setup.exe -Algorithm SHA256</code></div>
       <div class="note"><b>Windows SmartScreen puede avisarte la primera vez.</b> Vixhor es un programa nuevo de un desarrollador independiente y todavía no está firmado con un certificado de firma de código. Si lo descargaste de la página oficial, elige <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</div>
       <div class="note warn"><b>Esta es una beta. Úsala bajo tu propio riesgo.</b> Copia, mueve, renombra, elimina y hasta puede formatear archivos y unidades: revisa cada operación antes de confirmarla y guarda una copia de seguridad de lo que importe. Descárgala solo de la página oficial o de sitios conocidos y de confianza. ¿Encontraste un problema? <a href="https://github.com/edukode-lab/Vixhor/issues" target="_blank" rel="noopener">Abre un issue</a>.</div>
     </div>
@@ -721,9 +725,9 @@ html.theming.theming-off::view-transition-new(root){z-index:1;-webkit-mask-image
   <section id="privacy">
     <p class="eyebrow">Tus datos</p>
     <h2>Privacidad</h2>
-    <p class="sub">Vixhor no recopila ni envía ningún dato sobre ti. No tiene telemetría ni cuentas, y todo funciona sin conexión. Usa internet solo en cuatro casos, todos iniciados o aceptados por ti:</p>
+    <p class="sub">Vixhor no recopila ni envía ningún dato sobre ti. No tiene telemetría ni cuentas, y todo funciona sin conexión. Usa internet solo en cuatro casos. Tres empiezan solo cuando tú lo pides; el cuarto, la búsqueda de actualizaciones, se hace una vez al día salvo que la desactives en Ajustes:</p>
     <div class="three four">
-      <div class="card rise"><div class="ico"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.300 6.300M20 4v7h-7"/></svg></div><h3>Buscar actualizaciones</h3><p>Si lo aceptas, le pregunta a GitHub una vez por semana la lista de versiones publicadas. Nunca descarga ni instala nada por su cuenta.</p></div>
+      <div class="card rise"><div class="ico"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.300 6.300M20 4v7h-7"/></svg></div><h3>Buscar actualizaciones</h3><p>Una vez al día, o cuando presionas el botón en Acerca de, le pregunta a GitHub la lista de versiones publicadas. Nunca descarga ni instala nada por su cuenta, y puedes desactivarla en Ajustes.</p></div>
       <div class="card rise"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="4.500"/><circle cx="12" cy="12" r=".5"/></svg></div><h3>Buscar carátula en línea</h3><p>Envía el artista y el álbum (o el título de la canción) a MusicBrainz y a Cover Art Archive.</p></div>
       <div class="card rise"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 9v6M16 4v16M20 10v4"/></svg></div><h3>Identificar</h3><p>Envía una huella de audio, nunca el archivo, a AcoustID para reconocer la canción.</p></div>
       <div class="card rise"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h10M4 18h7"/></svg></div><h3>Buscar letras</h3><p>Envía el artista, el título, el álbum y la duración de la canción, nunca el archivo, a lrclib.net, una base de datos gratuita de letras.</p></div>
