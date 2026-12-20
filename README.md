@@ -8,7 +8,7 @@
 
 [Download](#download-and-install) · [Features](#features) · [Privacy](#privacy) · [License](#license)
 
-Vixhor is a native program written in C (Win32, Direct2D/DirectWrite, WIC), with no framework to install. It needs no account and has no telemetry; it connects to the internet only when you ask it to (see [Privacy](#privacy)).
+Vixhor is a native program written in C (Win32, Direct2D/DirectWrite, WIC), with no framework to install. It needs no account and has no telemetry; it connects to the internet only when you ask it to, and once a day to check for a newer version, which you can turn off (see [Privacy](#privacy)).
 
 - **Speed.** Folders load in the background, so the window never waits for the disk: 10,000 files are drawn in 1–2 ms. Copying many small files is about three to four times faster than the Windows copy function in the project's own benchmark (see [Performance](#performance)).
 - **Customization.** Over 160 searchable settings, 25 color schemes, every shortcut can be changed, Vim keys, a view per folder, and profiles to save and share your whole setup.
@@ -18,7 +18,7 @@ Vixhor is a native program written in C (Win32, Direct2D/DirectWrite, WIC), with
 
 **Intended for** people who handle many files every day (photos, documents, music, backups) and want a faster, more configurable alternative to Explorer. It is not a replacement for specialized software such as a full PDF editor, a photo editor or a backup suite.
 
-**Status:** beta (0.9.3). **Requirements:** Windows 10 or 11, 64-bit; see [Technical details](#technical-details).
+**Status:** beta (0.9.5). **Requirements:** Windows 10 or 11, 64-bit; see [Technical details](#technical-details).
 
 ## Features
 
@@ -176,7 +176,7 @@ Vixhor is distributed with an installer, on the [Releases](https://github.com/ed
 **Check your download.** Every release lists the **SHA-256** of its installer. After downloading, compare it with the one on the Releases page. In PowerShell:
 
 ```powershell
-Get-FileHash .\Vixhor-0.9.3-beta-Setup.exe -Algorithm SHA256
+Get-FileHash .\Vixhor-0.9.5-beta-Setup.exe -Algorithm SHA256
 ```
 
 If the two values are not identical, do not run the file. Delete it and download it again from this page.
@@ -187,7 +187,7 @@ If the two values are not identical, do not run the file. Delete it and download
 > [!NOTE]
 > **Windows SmartScreen may warn you the first time.** You may see "Windows protected your PC" when you run the installer. This happens because Vixhor is a new program from an independent developer and is not yet signed with a code-signing certificate, not because anything was found in it. If you downloaded it from this page, choose **More info** and then **Run anyway**.
 
-**Vixhor is a beta (version 0.9.3). Use it at your own risk.** It has been tested carefully, but it copies, moves, renames, deletes and can even format files and drives, so expect rough edges, review each operation before you confirm it, and keep a backup of anything that matters. Vixhor is provided "as is", without warranty, as the [license](LICENSE.md) explains. If you find a problem, please [open an issue](https://github.com/edukode-lab/Vixhor/issues).
+**Vixhor is a beta (version 0.9.5). Use it at your own risk.** It has been tested carefully, but it copies, moves, renames, deletes and can even format files and drives, so expect rough edges, review each operation before you confirm it, and keep a backup of anything that matters. Vixhor is provided "as is", without warranty, as the [license](LICENSE.md) explains. If you find a problem, please [open an issue](https://github.com/edukode-lab/Vixhor/issues).
 
 ### What the installer does
 
@@ -228,9 +228,9 @@ That is about three to four times faster. The time counts until the last file is
 
 Vixhor does not collect or send any data about you. It has no telemetry and no accounts, and everything works offline.
 
-It uses the internet in only four cases, all of them started or accepted by you:
+It uses the internet in only four cases. Three start only when you ask; the fourth, the check for updates, runs once a day unless you turn it off in Settings:
 
-- **Check for updates:** the first time, Vixhor asks whether it may look once a week for a newer version. If you accept (or press **Check for updates** in About), it asks GitHub for the list of published versions and tells you if there is a newer one. It sends nothing about you or your files, and it never downloads or installs anything by itself.
+- **Check for updates:** once a day (on by default; the setting **Check for updates every day** turns it off), and whenever you press **Check for updates** in About, Vixhor asks GitHub for the list of published versions and tells you if there is a newer one. It sends nothing about you or your files, and it never downloads or installs anything by itself.
 - **Find cover online** sends the artist and album (or the song title) to MusicBrainz and the Cover Art Archive, and downloads the cover you choose.
 - **Identify** sends an audio fingerprint, never the file, to AcoustID to recognize the song.
 - **Find lyrics** sends the artist, the title, the album and the length of the song, never the file, to lrclib.net, a free lyrics database, and shows what it finds.
