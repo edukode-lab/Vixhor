@@ -18,7 +18,7 @@ Vixhor is a native program written in C (Win32, Direct2D/DirectWrite, WIC), with
 
 **Intended for** people who handle many files every day (photos, documents, music, backups) and want a faster, more configurable alternative to Explorer. It is not a replacement for specialized software such as a full PDF editor, a photo editor or a backup suite.
 
-**Status:** beta (0.9.5). **Requirements:** Windows 10 or 11, 64-bit; see [Technical details](#technical-details).
+**Status:** beta (0.9.6). **Requirements:** Windows 10 or 11, 64-bit; see [Technical details](#technical-details).
 
 ## Features
 
@@ -67,11 +67,13 @@ https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 | <kbd>Safe copy engine</kbd> | Vixhor's own, not the Windows one. Checks the free space first, writes under a temporary name and renames at the end, so a crash never leaves a half-written file. Optional verify. |
 | <kbd>Quick View</kbd> | Press Space to preview almost anything: Office, PDF, pictures, audio, video, books, e-mail messages. |
 | <kbd>Compare & sync</kbd> | Two folders side by side, three modes, and Undo, even after a restart. |
+| <kbd>Compare files</kbd> | Text, CSV and TSV tables, Word, OpenDocument, RTF and PDF side by side, with their differences. |
+| <kbd>Phones & cameras</kbd> | Connected by USB: browse them with thumbnails and copy files in both directions. |
 | <kbd>Find duplicates</kbd> | Identical files, and similar pictures that were resized or re-saved. |
 | <kbd>Smart eject</kbd> | Says which program holds the drive, and can close it for you. |
 | <kbd>Audio tags</kbd> | Identify songs by their sound, find covers online, rename from tags. |
 | <kbd>Converters</kbd> | Pictures, audio, PDF, documents and data into other formats, in one click. |
-| <kbd>PDF tools</kbd> | Merge, split, rotate and extract pages. PDF to Word and Excel. |
+| <kbd>PDF tools</kbd> | Merge, split, rotate and extract pages. PDF to Word and Excel. A lighter copy of PDF and PowerPoint files. |
 | <kbd>Archives</kbd> | Built in, no 7-Zip or WinRAR needed. ZIP, 7z, RAR and tar (also tar.gz and tar.xz) open as folders; CAB, self-extracting .exe and single .gz, .xz, .bz2 and .zst files are extracted. Extract with a password (AES) and multi-part RAR. Create ZIP and 7z with AES-256, one archive for all or one per item. Add, rename and delete files inside a ZIP or 7z, with Undo. **Remove Password in one click** for a ZIP or 7z: it uses a saved password or asks for the current one, and makes an unprotected copy; it does not crack passwords. |
 
 ## Browse
@@ -176,7 +178,7 @@ Vixhor is distributed with an installer, on the [Releases](https://github.com/ed
 **Check your download.** Every release lists the **SHA-256** of its installer. After downloading, compare it with the one on the Releases page. In PowerShell:
 
 ```powershell
-Get-FileHash .\Vixhor-0.9.5-beta-Setup.exe -Algorithm SHA256
+Get-FileHash .\Vixhor-0.9.6-beta-Setup.exe -Algorithm SHA256
 ```
 
 If the two values are not identical, do not run the file. Delete it and download it again from this page.
@@ -187,7 +189,7 @@ If the two values are not identical, do not run the file. Delete it and download
 > [!NOTE]
 > **Windows SmartScreen may warn you the first time.** You may see "Windows protected your PC" when you run the installer. This happens because Vixhor is a new program from an independent developer and is not yet signed with a code-signing certificate, not because anything was found in it. If you downloaded it from this page, choose **More info** and then **Run anyway**.
 
-**Vixhor is a beta (version 0.9.5). Use it at your own risk.** It has been tested carefully, but it copies, moves, renames, deletes and can even format files and drives, so expect rough edges, review each operation before you confirm it, and keep a backup of anything that matters. Vixhor is provided "as is", without warranty, as the [license](LICENSE.md) explains. If you find a problem, please [open an issue](https://github.com/edukode-lab/Vixhor/issues).
+**Vixhor is a beta (version 0.9.6). Use it at your own risk.** It has been tested carefully, but it copies, moves, renames, deletes and can even format files and drives, so expect rough edges, review each operation before you confirm it, and keep a backup of anything that matters. Vixhor is provided "as is", without warranty, as the [license](LICENSE.md) explains. If you find a problem, please [open an issue](https://github.com/edukode-lab/Vixhor/issues).
 
 ### What the installer does
 
@@ -262,10 +264,8 @@ Planned next:
 
 - **Smart folders:** folders that fill themselves from a search.
 - **System icon customization:** change the icons of drives, folders and file types.
-- **An image viewer** for your pictures.
 - **More interface languages.**
-- **Network folders.**
-- **File compare.**
+- **A shelf** to gather files from several folders and copy or move them together.
 - **And more...**
 
 Suggestions are welcome: [open an issue](https://github.com/edukode-lab/Vixhor/issues).
