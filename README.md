@@ -6,7 +6,7 @@
 
 **A native file manager for Windows, designed for speed and deep customization.**
 
-[Download](#download-and-install) · [Features](#features) · [Privacy](#privacy) · [License](#license)
+**[vixhor.com](https://vixhor.com)** · [Español](https://vixhor.com/es/) · [Download](#download-and-install) · [Features](#features) · [Privacy](#privacy) · [License](#license)
 
 Vixhor is a native program written in C (Win32, Direct2D/DirectWrite, WIC), with no framework to install. It needs no account and has no telemetry; it connects to the internet only when you ask it to, and once a day to check for a newer version, which you can turn off (see [Privacy](#privacy)).
 
@@ -66,6 +66,7 @@ https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 | <kbd>Command palette</kbd> | Every command one keystroke away. Every shortcut can be changed. |
 | <kbd>Safe copy engine</kbd> | Vixhor's own, not the Windows one. Checks the free space first, writes under a temporary name and renames at the end, so a crash never leaves a half-written file. Optional verify. |
 | <kbd>Quick View</kbd> | Press Space to preview almost anything: Office, PDF, pictures, audio, video, books, e-mail messages. |
+| <kbd>Picture viewer</kbd> | In its own window: zoom, a film strip, details, turn, mirror, full screen, and delete with Undo. |
 | <kbd>Compare & sync</kbd> | Two folders side by side, three modes, and Undo, even after a restart. |
 | <kbd>Compare files</kbd> | Text, CSV and TSV tables, Word, OpenDocument, RTF and PDF side by side, with their differences. |
 | <kbd>Phones & cameras</kbd> | Connected by USB: browse them with thumbnails and copy files in both directions. |
@@ -89,6 +90,8 @@ https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 | <kbd>Per-folder views</kbd> | Each folder remembers its view, sort, columns and groups. |
 | <kbd>Folder sizes</kbd> | Real sizes of folders, in the background, per kind of drive. |
 | <kbd>Long paths</kbd> | Paths up to 32,767 characters work everywhere. |
+| <kbd>Network</kbd> | The computers on your network and their shared folders. Map and disconnect network drives. |
+| <kbd>Taskbar menu</kbd> | Right-click the Vixhor icon on the taskbar for your first bookmarks, recent folders, New window and Search files. |
 
 ## Preview
 
@@ -107,6 +110,8 @@ https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 | <kbd>Hex</kbd> | The bytes of any file. |
 | <kbd>Own window</kbd> | Move the preview to another screen; it follows the selection, and opens again at once after you close it. Lock a window on its file and the next file opens in another one. |
 | <kbd>DNA files</kbd> | FASTA and FASTQ records as cards, with a band of statistics (GC, N50, quality) on a solid-state drive, and AB1 chromatograms with bases and quality. |
+| <kbd>CSV / TSV tables</kbd> | A grid with a fixed header row, search, and copying of cells, rows or columns, even for files of several GB. |
+| <kbd>Fonts</kbd> | A sample you can edit, sizes and characters. Install and uninstall fonts for your user, with no administrator rights. |
 
 ## Find and organize
 
@@ -139,6 +144,8 @@ https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 | <kbd>Print list</kbd> | A folder's contents to the printer, PDF, Excel, CSV or HTML. |
 | <kbd>Text statistics</kbd> | Lines, words, encoding and line endings of many text files at once. |
 | <kbd>Passwords</kbd> | Remember the password of an archive or a PDF and it opens by itself next time. A lock on protected files. Remove Password makes an unprotected copy of a PDF, ZIP or 7z and needs the current password (a saved one is used by itself, and for a ZIP or 7z it is one click): it does not crack or guess passwords. |
+| <kbd>Copy to / Move to</kbd> | F6 and Ctrl+Shift+F6 send the selection to a recent or bookmarked folder, or to another panel. |
+| <kbd>Reduce file size</kbd> | A lighter copy of a PDF or PowerPoint file, with its size shown before you save it. The original is never changed. |
 
 ## Convert
 
