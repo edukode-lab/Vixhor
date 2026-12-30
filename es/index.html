@@ -221,6 +221,10 @@ kbd{font:600 14px "Segoe UI",sans-serif;min-width:40px;text-align:center;padding
 .tabs button{font:inherit;font-size:14.5px;cursor:pointer;color:var(--soft);background:none;border:0;border-radius:99px;padding:8px 18px;transition:background .2s,color .2s}
 .tabs button[aria-selected="true"]{color:#fff;background:linear-gradient(100deg,#2f9fd8,#3f6fe6 60%,#6a5ce8)}
 .pane{display:none}
+.wshot{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.5)}
+html[data-theme=light] .wshot{box-shadow:0 18px 44px rgba(40,60,110,.22)}
+.wcards{margin-top:24px}
+.wget{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 .pane.on{display:block;animation:in .45s ease}
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 video{display:block;width:100%;aspect-ratio:2560/1528;background:#050a15}
@@ -525,7 +529,7 @@ html.theming.theming-off::view-transition-new(root){z-index:1;-webkit-mask-image
   <button class="menubtn" type="button" id="menuBtn" aria-label="Menú" aria-expanded="false" aria-controls="mnav"><svg class="m" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <a class="btn main" href="#download">Descarga gratis</a>
 </div>
-<div class="mnav" id="mnav" role="navigation" aria-label="Secciones"><a href="#features">Funciones</a><a href="#videos">Videos</a><a href="#speed">Velocidad</a><a href="#compare">Comparación</a><a href="#privacy">Privacidad</a><a href="#license">Licencia</a><a href="/" hreflang="en" lang="en">English</a><button class="pal" type="button" id="mnavPal">Busca entre los comandos de Vixhor</button></div>
+<div class="mnav" id="mnav" role="navigation" aria-label="Secciones"><a href="#features">Funciones</a><a href="#videos">Videos</a><a href="#widget">Widget</a><a href="#speed">Velocidad</a><a href="#compare">Comparación</a><a href="#privacy">Privacidad</a><a href="#license">Licencia</a><a href="/" hreflang="en" lang="en">English</a><button class="pal" type="button" id="mnavPal">Busca entre los comandos de Vixhor</button></div>
 </header>
 
 <div class="hero" id="top">
@@ -602,6 +606,27 @@ html.theming.theming-off::view-transition-new(root){z-index:1;-webkit-mask-image
     <div class="pane"><img class="shot" loading="lazy" src="/res/readme/showcase-inspect.webp" width="1920" height="1453" alt="Estadísticas de texto, sumas de verificación y Dividir archivo"></div>
     <div class="pane"><img class="shot" loading="lazy" src="/res/readme/showcase-convert.webp" width="1920" height="1544" alt="Convertir imágenes y páginas de PDF"></div>
     <div class="pane"><img class="shot" loading="lazy" src="/res/readme/showcase-music.webp" width="1920" height="1396" alt="Etiquetas de audio y Convertir audio"></div>
+  </section>
+
+  <section class="gallery rise" id="widget">
+    <p class="eyebrow">Widget de escritorio</p>
+    <h2>Tu PC de un vistazo</h2>
+    <p class="sub">CPU, GPU, memoria, red y unidades, siempre a la vista en el escritorio. Un programa pequeño y gratis, aparte de Vixhor, que también funciona solo.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true">Unified</button>
+      <button role="tab" aria-selected="false">Calm</button>
+      <button role="tab" aria-selected="false">Relief</button>
+    </div>
+    <div class="pane on"><img class="wshot" loading="lazy" src="/res/widget/unified.webp" width="1560" height="850" alt="El estilo Unified en sus tres tamaños: tarjetas de cristal con gráficas"></div>
+    <div class="pane"><img class="wshot" loading="lazy" src="/res/widget/calm.webp" width="1560" height="850" alt="El estilo Calm en sus tres tamaños: cifras grandes y finas"></div>
+    <div class="pane"><img class="wshot" loading="lazy" src="/res/widget/relief.webp" width="1560" height="850" alt="El estilo Relief en sus tres tamaños: teclas en relieve y medidores hundidos"></div>
+    <div class="three wcards">
+      <div class="card"><h3>Tres estilos, tres tamaños</h3><p>Unified, Calm y Relief, cada uno en tamaño mini, mediano y completo. Ponlo donde quieras, siempre visible si lo prefieres, y elige la transparencia del cristal.</p></div>
+      <div class="card"><h3>Tus unidades, vigiladas</h3><p>El espacio libre de cada unidad, también las de red. Una notificación te avisa cuando una unidad interna está casi llena, y con un clic se abre en Vixhor.</p></div>
+      <div class="card"><h3>Qué está usando tu PC</h3><p>El tamaño completo muestra los programas que más CPU, GPU o memoria usan. Abre la carpeta de cualquiera en Vixhor, o termínalo.</p></div>
+    </div>
+    <div class="wget"><a class="btn main" href="https://github.com/edukode-lab/Vixhor/releases/download/v0.9.6-beta/VixhorWidget.exe">Descargar el widget (.exe, 322 KB)</a><a class="btn" href="#download">Consigue también Vixhor</a></div>
+    <p class="fine">Se descarga aparte y no hay nada que instalar: abre el archivo y funciona. El widget nunca se conecta a internet, así que no avisa de versiones nuevas. Los menús están en inglés, y el efecto de cristal necesita Windows 11 22H2 o posterior. No está firmado, así que SmartScreen de Windows puede avisarte la primera vez. Las imágenes muestran datos de ejemplo.<br>SHA-256: <code class="hash">CF81F57CE920F1E8C425F90C08A72F781CF53A76F71DDE801A47E6503F2B2745</code></p>
   </section>
 
   <section class="rise" id="all">
