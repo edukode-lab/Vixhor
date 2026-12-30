@@ -6,7 +6,7 @@
 
 **A native file manager for Windows, designed for speed and deep customization.**
 
-**[vixhor.com](https://vixhor.com)** · [Español](https://vixhor.com/es/) · [Download](#download-and-install) · [Features](#features) · [Privacy](#privacy) · [License](#license)
+**[vixhor.com](https://vixhor.com)** · [Español](https://vixhor.com/es/) · [Download](#download-and-install) · [Features](#features) · [Widget](#desktop-widget) · [Privacy](#privacy) · [License](#license)
 
 Vixhor is a native program written in C (Win32, Direct2D/DirectWrite, WIC), with no framework to install. It needs no account and has no telemetry; it connects to the internet only when you ask it to, and once a day to check for a newer version, which you can turn off (see [Privacy](#privacy)).
 
@@ -174,6 +174,21 @@ https://github.com/user-attachments/assets/1d5c8d55-f0b8-45fe-aa01-a7ee4a3e6eb1
 | <kbd>Shortcuts and tips</kbd> | A window with every key and what is special about the program, searchable. |
 
 </details>
+
+## Desktop widget
+
+<p align="center"><img src="res/readme/widget-unified.webp" alt="The widget in the Unified style, in its three sizes: glass cards with graphs" width="100%"></p>
+<p align="center"><img src="res/readme/widget-calm.webp" alt="The widget in the Calm style, in its three sizes: large thin figures" width="49%"> <img src="res/readme/widget-relief.webp" alt="The widget in the Relief style, in its three sizes: raised keys and sunken gauges" width="49%"></p>
+
+**Your PC at a glance:** CPU, GPU, memory, network and drives, always in view on your desktop. It is a small program apart from Vixhor that also works on its own. The pictures show example data.
+
+- **Three styles, three sizes.** Unified, Calm and Relief, each in mini, medium and full size. Put it anywhere, on top if you like. In Unified and Calm you choose how transparent the glass is.
+- **An eye on your drives.** The free space of every drive, network ones included. A notification tells you when an internal drive is almost full, and a click opens it in Vixhor.
+- **What is using your PC.** The full size lists the programs that use the most CPU, GPU or memory. Open the folder of any of them in Vixhor, or end it.
+
+**How to get it:** download [`VixhorWidget.exe`](https://github.com/edukode-lab/Vixhor/releases/download/v0.9.6-beta/VixhorWidget.exe) (322 KB) and open it: there is nothing to install. It is a separate download; the Vixhor installer does not include it. Its SHA-256 is on the [release page](https://github.com/edukode-lab/Vixhor/releases/tag/v0.9.6-beta).
+
+**Good to know:** the widget never connects to the internet, so it does not tell you about new versions. Its menus are in English, and the glass effect needs Windows 11 22H2 or later. Like Vixhor, it is not code-signed yet, so SmartScreen may warn you the first time.
 
 ## Download and install
 
